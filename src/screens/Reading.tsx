@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { motion } from 'motion/react'
 import C from '../content.json'
 import type { Aura } from '../lib/score'
-import { colourLine, comboLines, moodLines } from '../lib/score'
+import { buildReading, isNone } from '../lib/reading'
 import { renderCard, tint } from '../lib/canvas'
 import Glint from '../parts/Glint'
 import Celestial, { FLAVOR_KIND, KIND } from '../parts/Celestial'
@@ -27,7 +27,7 @@ export function Result({ aura, photo, serial, name, onNext }: { name: string; se
       <motion.div className="mt-6 text-center" initial={{ opacity: 0, y: 8 }} animate={show ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.4 }}>
         <h2 className="h2" tabIndex={-1}>{aura.first} <em>{aura.accent}</em></h2>
         <p className="mt-2 text-muted">{name ? `${name}’s aura. ` : ''}{aura.Q.tagline}.</p>
-        <p className="mx-auto mt-3 max-w-[34ch] text-[17px]">{aura.A.reveal}</p>
+        {!isNone(aura) && <p className="mx-auto mt-3 max-w-[34ch] text-[17px]">{aura.A.reveal}</p>}
         <Btn className="mt-6" onClick={onNext} disabled={!show}>{copy.resultButton}</Btn>
       </motion.div>
     </Screen>
@@ -35,13 +35,8 @@ export function Result({ aura, photo, serial, name, onNext }: { name: string; se
 }
 
 export function Details({ aura, name, onNext }: { aura: Aura; name: string; onNext: () => void }) {
-  const { Q, Q2, F } = aura
-  const quads = C.quads as Record<string, { corner: string }>
-  const lvl = (C.intensity as Record<string, string>)[aura.level]
-  const band = (n: number) => (n <= 11 ? 'low' : n <= 18 ? 'mid' : 'high')
-  const trait = (k: 'E' | 'O', n: number) => fill((C.traits[k] as Record<string, string>)[band(n)], { score: n }) + (n >= 13 && n <= 17 ? ' ' + C.traits.near : '')
-  const eText = trait('E', aura.eSum), oText = trait('O', aura.oSum)
-  const notes = aura.top.map((t) => (C.wordNotes as Record<string, string>)[t.word]).filter(Boolean)
+  const { Q, F } = aura
+  const R = buildReading(aura)
   const stagger = (i: number) => ({ initial: { opacity: 0, y: 8 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.4, delay: 0.1 + i * 0.08, ease: [0.23, 1, 0.32, 1] as const } })
   return (
     <Screen id="details" center={false}>
@@ -49,10 +44,10 @@ export function Details({ aura, name, onNext }: { aura: Aura; name: string; onNe
       <p className="mt-3 text-[17px] text-muted">{name ? `${name}’s reading.` : 'Your reading.'}</p>
       <motion.div {...stagger(0)} className="sec panel mt-7">
         <h3 className="title flex items-center gap-3"><Celestial kind={KIND[aura.p]} h={22} />{copy.nowHeading}</h3>
-        {aura.top.length > 0 && <p>{fill(C.nowLines.top, { words: joinWords(aura.top.map((t) => t.word)) })} {notes.join(' ')}</p>}
-        <p>{Q.now}</p>
-        {aura.mapQuad && <p>{aura.mapQuad === aura.p ? fill(C.mapLines.match, { corner: quads[aura.mapQuad].corner }) : fill(C.mapLines.differ, { corner: quads[aura.mapQuad].corner, name: quads[aura.p].corner })}</p>}
-        <p>{lvl}{aura.s !== aura.p && <> {fill(C.nowLines.under, { undertone: Q2.undertone })}</>}</p>
+        {R.top && <p>{R.top}</p>}
+        <p>{R.now}</p>
+        {R.map && <p>{R.map}</p>}
+        {(R.level || R.under) && <p>{[R.level, R.under].filter(Boolean).join(' ')}</p>}
         <h3>{copy.helpsHeading}</h3>
         <ul>{Q.helps.map((t) => <li key={t}>{t}</li>)}</ul>
         <h3>{copy.watchHeading}</h3>
@@ -62,8 +57,8 @@ export function Details({ aura, name, onNext }: { aura: Aura; name: string; onNe
       <motion.div {...stagger(1)} className="sec panel mt-5">
         <h3 className="title flex items-center gap-3"><Celestial kind={FLAVOR_KIND[aura.fk]} h={22} />{copy.youHeading}</h3>
         <p>{F.you}</p>
-        <p>{eText}</p>
-        <p>{oText}</p>
+        <p>{R.e}</p>
+        <p>{R.o}</p>
         <h3>{copy.helpsHeading}</h3>
         <ul><li>{F.helps}</li></ul>
         <h3>{copy.watchHeading}</h3>
@@ -71,9 +66,7 @@ export function Details({ aura, name, onNext }: { aura: Aura; name: string; onNe
       </motion.div>
       <motion.div {...stagger(2)} className="sec panel mt-5">
         <h3 className="title flex items-center gap-3"><Glint h={22} />{copy.whyHeading}</h3>
-        <p>{aura.A.why}</p>
-        <p>{colourLine(aura)}</p>
-        {[...moodLines(aura), ...comboLines(aura)].map((t) => <p key={t}>{t}</p>)}
+        {R.why.map((t) => <p key={t}>{t}</p>)}
         <h3>{copy.basisHeading}</h3>
         <p className="small">{C.basis.now}</p>
         <p className="small">{C.basis.you}</p>

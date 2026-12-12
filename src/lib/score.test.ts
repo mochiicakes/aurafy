@@ -103,23 +103,23 @@ describe('combo lines', () => {
   })
   it('explains ties, close calls, mixed moods and empty ratings', () => {
     const L = C.moodLines as Record<string, string>
-    const words = (C.resultWords as Record<string, string>)
+    const w = C.resultWords as Record<string, string>
+    const fill = (t: string, v: Record<string, string | number>) => t.replace(/\{(\w+)\}/g, (_, k) => String(v[k]))
     // tie decided by the map tap
-    const tie = moodLines(computeAura(answers({ HP: 2, LN: 2 }), 'LN'))
-    expect(tie[0]).toBe(L.tieMap.replace('{tied}', `${words.HP} and ${words.LN}`).replace('{score}', '6').replace('{chosen}', words.LN))
-    // tie decided by the fixed order (tap elsewhere)
-    expect(moodLines(computeAura(answers({ HP: 2, LN: 2 }), 'HN'))[0]).toContain(words.HP)
-    expect(moodLines(computeAura(answers({ HP: 2, LN: 2 }), 'HN'))[0]).toContain('fixed order')
+    expect(moodLines(computeAura(answers({ HP: 2, LN: 2 }), 'LN'))[0]).toBe(fill(L.tieMap, { tied: `${w.HP} and ${w.LN}`, score: 6, chosen: w.LN }))
+    // tie decided by the fixed order (tap elsewhere): HP comes first
+    expect(moodLines(computeAura(answers({ HP: 2, LN: 2 }), 'HN'))[0]).toBe(fill(L.tie, { tied: `${w.HP} and ${w.LN}`, score: 6, chosen: w.HP }))
     // close call: one point apart
     const a = answers({ HP: 2, LN: 2 }); a[QUIZ.findIndex((q) => q.quad === 'HP')] = 3
-    expect(moodLines(computeAura(a))[0]).toContain('close')
+    expect(moodLines(computeAura(a))[0]).toBe(fill(L.close, { chosen: w.HP, score: 7, second: w.LN, score2: 6 }))
     // clear lead: nothing to explain
     expect(moodLines(computeAura(answers({ HP: 4, LN: 1 })))).toEqual([])
     // nothing rated
-    expect(moodLines(computeAura(answers({})))[0]).toContain('Not at all')
+    expect(moodLines(computeAura(answers({})))[0]).toBe(fill(L.none, { chosen: w.HP }))
     // mixed: all groups within 2 points
     expect(moodLines(computeAura(answers({ HP: 1, HN: 1, LP: 1, LN: 1 }), 'HP'))).toContain(L.mixed)
   })
+
   it('adds the near-middle line only when both traits are 13 to 17', () => {
     expect(comboLines(computeAura(answers({ HP: 3 }, { E: 2, O: 2 })))).toContain(combos.nearMiddleBoth)
     // Fully outgoing (reversed items answered the other way): E = 25, O = 15.

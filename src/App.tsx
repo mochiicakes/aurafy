@@ -59,6 +59,12 @@ export default function App() {
     return [...cs.slice(r), ...cs.slice(0, r)].slice(0, 4)
   }, [bg, auraCols, dark])
 
+  /* Content scale for large windows: 1 on phones and laptops, up to 1.75 on big monitors, by width and height. */
+  useEffect(() => {
+    const set = () => document.documentElement.style.setProperty('--ui-scale', String(Math.min(1.75, Math.max(1, Math.min(innerWidth / 1100, innerHeight / 820)))))
+    set(); addEventListener('resize', set); return () => removeEventListener('resize', set)
+  }, [])
+
   const date = useMemo(() => { const n = new Date(); return `${pad(n.getDate())} · ${pad(n.getMonth() + 1)} · ${n.getFullYear()}` }, [])
 
   const start = () => { setIdx(0); setAnswers([]); setMapPos(null); setAura(null); setAuraCols(null); setSerial(''); go('introNow') }
@@ -82,7 +88,7 @@ export default function App() {
       <Background colors={colors} dark={dark} />
       <div aria-hidden className="edge-label pointer-events-none fixed inset-0 z-[1] text-ink" style={{ fontSize: 12, letterSpacing: '0.24em', textTransform: 'uppercase' }}>
         <div className="absolute inset-x-4 top-[max(18px,env(safe-area-inset-top))] flex justify-between transition-opacity duration-200" style={{ opacity: edges.top ? 0 : 1 }}><span className="flex items-center gap-2"><Glint h={13} />{C.appName}</span><span>{date}</span></div>
-        <div className="absolute inset-x-4 bottom-[max(14px,env(safe-area-inset-bottom))] flex items-end justify-between">{step !== 'quiz' && step !== 'loading' && <span className="counter-label"><span className="hidden min-[480px]:inline">Aura </span>no. {serial || '––––'}</span>}</div>
+        <div className="absolute inset-x-4 bottom-[max(14px,env(safe-area-inset-bottom))] flex items-end justify-between transition-opacity duration-200" style={{ opacity: edges.bottom ? 0 : 1 }}>{step !== 'quiz' && step !== 'loading' && <span className="counter-label"><span className="hidden min-[480px]:inline">Aura </span>no. {serial || '––––'}</span>}</div>
       </div>
       <EdgeCtx.Provider value={setEdges}>
       <main className="fixed inset-0 z-10">

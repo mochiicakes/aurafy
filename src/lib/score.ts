@@ -73,8 +73,8 @@ const listWords = (ks: string[]) => { const w = ks.map(word); return w.length > 
 /* Lines explaining how the mood result was decided, so a tie or a close call is never hidden:
    - none: no feeling word rated above "Not at all";
    - tieMap / tie: two or more groups share the top score (the map tap, or else the fixed order, chose);
-   - close: the top two groups are 1 point apart;
-   - mixed (added to the above): all four groups within 2 points of each other. */
+   - close: the top two groups are 1 point apart and the second scored above zero;
+   - mixed (added to the above): at least two groups scored, and all four are within 2 points of each other. */
 export function moodLines(a: Pick<Aura, 'p' | 's' | 'counts' | 'mapQuad'>): string[] {
   const L = C.moodLines as Record<string, string>, c = a.counts, top = c[a.p]
   const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(v[k]))
@@ -82,9 +82,9 @@ export function moodLines(a: Pick<Aura, 'p' | 's' | 'counts' | 'mapQuad'>): stri
   const tied = ['HP', 'LP', 'HN', 'LN'].filter((q) => c[q] === top)
   if (top === 0) out.push(fill(L.none, { chosen: word(a.p) }))
   else if (tied.length > 1) out.push(fill(a.mapQuad && tied.includes(a.mapQuad) ? L.tieMap : L.tie, { tied: listWords(tied), score: top, chosen: word(a.p) }))
-  else if (top - c[a.s] === 1) out.push(fill(L.close, { chosen: word(a.p), score: top, second: word(a.s), score2: c[a.s] }))
+  else if (c[a.s] > 0 && top - c[a.s] === 1) out.push(fill(L.close, { chosen: word(a.p), score: top, second: word(a.s), score2: c[a.s] }))
   const vals = Object.values(c)
-  if (top > 0 && Math.max(...vals) - Math.min(...vals) <= 2) out.push(L.mixed)
+  if (vals.filter((v) => v > 0).length >= 2 && Math.max(...vals) - Math.min(...vals) <= 2) out.push(L.mixed)
   return out
 }
 

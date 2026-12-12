@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import { STAR_PATH } from '../parts/Glint'
 
 let animTimer: ReturnType<typeof setTimeout> | undefined
 
@@ -11,11 +10,6 @@ export function useDark() {
   const dark = pick ? pick === 'dark' : sys
   useEffect(() => {
     document.documentElement.classList.toggle('dark', dark)
-    /* The tab icon is the brand star, drawn in the colour of the chosen mode. */
-    const c = dark ? '%23eceadf' : '%231b2a22'
-    const href = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='${c}' d='${STAR_PATH}'/%3E%3C/svg%3E`
-    let l = document.querySelector<HTMLLinkElement>('link[rel=icon]'); if (!l) { l = document.createElement('link'); l.rel = 'icon'; document.head.appendChild(l) }
-    l.type = 'image/svg+xml'; l.href = href
   }, [dark])
   const toggle = () => {
     /* Fade text, buttons and panels into the new theme instead of snapping (skipped with reduced motion). */
