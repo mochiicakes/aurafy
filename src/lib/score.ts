@@ -41,3 +41,17 @@ export function computeAura(answers: (number | undefined)[], mapQuad?: string) {
     pal1, pal2,
   }
 }
+
+export const AURA_KEYS = Object.keys(C.auras)
+
+/* A typical result for one aura key, e.g. "HP-out-img": that quadrant's words answered "Extremely", the rest "Not at all",
+   and the two traits pushed fully one way. Used by the #preview page and the tests. */
+export function sampleAura(key: string) {
+  const [quad, e, o] = key.split('-')
+  const E = e === 'out' ? 4 : 0, O = o === 'img' ? 4 : 0
+  return computeAura(QUIZ.map((q) => {
+    if (q.kind === 'mood') return q.quad === quad ? 4 : 0
+    const v = q.axis === 'E' ? E : O
+    return q.rev ? 4 - v : v
+  }))
+}

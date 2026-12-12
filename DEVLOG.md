@@ -92,3 +92,44 @@ Owner feedback and what was done:
 - Backend: `backend/schema.sql` (tested in SQLite) and `docs/BACKEND.md`.
 - Questions checked against sources: `docs/QUESTIONS-REVIEW.md`. HAAS reuse permission not confirmed.
 - Checks: build, tsc, hit.py (0), walk.py light and dark (no errors).
+
+## Queue fixes and launch review (2026-12-12)
+- **Launch review** written: `docs/LAUNCH-REVIEW.md` (decision: not ready; P0 items listed there).
+- **Small text:** header/footer labels 9 px to 12 px; `.label`, `.sec h3` and the dial end labels 11 px to 12 px (letter-spacing reduced slightly to keep widths).
+- **Background colour change** no longer re-renders React every frame. The tween writes to a ref that Grainient reads each frame (new optional `colorSource` prop). Grainient now parses hex colours directly instead of drawing each one on a canvas, and only caches non-hex values (the cache used to grow by thousands of entries per screen change). Licence header kept; local changes noted at the top of the file.
+- **Dial:** the handle and the glow move with `transform: translateX` instead of `left`.
+- **Nickname tokens:** `{name}` and `{, name}` are replaced at every occurrence, not just the first.
+- **Test scripts** use paths relative to the repo; `walk.py` writes its test image to `shots/`.
+- Verified: typecheck and build pass; `walk.py light` and `dark` show `errors: []`; `hit.py` shows 0 covered controls; background colour still tweens between screens; no overflow at 320 px.
+- Not verified: frame rate on a real phone.
+
+## Counter API, production prep (2026-12-12)
+- Replaced the Durable Object counter (`counter/`, removed) with `backend/`: a Worker on D1 as planned in `docs/BACKEND.md`. `POST /v1/counter` adds one atomically and returns `{n}`; optional `{auraKey}` also counts per aura type per day (the app does not send it). `GET /v1/health`.
+- Safety: exact-origin allowlist (`ALLOWED_ORIGINS`, empty = closed), per-IP rate limit 20/min (IP never stored), body capped at 256 bytes and validated, `no-store`, errors logged without request data.
+- Migration `0001_counter.sql` creates only `counters` and `aura_daily`; email tables wait for the email feature.
+- Verified locally (`wrangler dev`, local D1): `test/smoke.mjs` all checks pass, including unique numbers under 15 parallel requests and 429 after the limit.
+- D1 database `aura-fy` created in the Cloudflare account. Not done: remote migration, subdomain, `ALLOWED_ORIGINS`, deploy, `counterUrl`.
+- Deployed 2026-12-12: subdomain `aura-fy`, remote migration applied, Worker live at `https://aura-fy-api.aura-fy.workers.dev`. Checked live: health 200, POST from any site 403 (no allowed origins yet), GET 405, count still 0.
+
+## Launch-review fixes and to-do round (2026-12-12)
+- **Flow:** Ready screen merged into Explain (one tap fewer); email step removed until sending exists; photo optional ("Continue without a photo", the card uses a soft base in the person's colours). Photo copy now says the photo does not change the reading.
+- **Accessibility:** focus moves to each new screen's heading and to each question's slider; dialogs trap Tab and return focus; mood map announces its position; header labels at full ink with a soft halo; links in ink; muted text slightly stronger; readability veil a little stronger at the top and bottom edges; Sources list in a panel; slider edge strengthened (colours unchanged).
+- **Trust:** no "Aura no. ––––" placeholder; Contact hidden while the address is a placeholder; Again clears the nickname; share fallback message says image(s) correctly; page description and Open Graph text.
+- **Background:** aura colours are tinted for the current mode at draw time, so toggling light/dark after the photo also blends. Jump check (headless): nothing larger than idle variation.
+- **Code:** `App.tsx` split into `src/screens/` and `src/ui.tsx`; `useDark` in `src/lib/`; `canvas.ts` fully typed (no `@ts-nocheck`); `sampleAura()` in `score.ts`.
+- **Preview:** `#preview` shows all 16 auras: card, name, tagline, angel number, meaning, message, colours; pattern picker; light/dark.
+- **Tests:** `npm test` (vitest, 14 tests: scoring, tie-breaks, reverse items, all 16 auras reachable, colours, tokens). `scripts/audit.py`: contrast on every screen plus focus/dialog/flow checks.
+- Verified: typecheck, build, 14 unit tests, `walk.py` light/dark no errors, `hit.py` 0 covered, audit over 5 light + 5 dark loads: 112 text/screen pairs, 1 below target (angel date, dark, 4.29).
+- Not verified: real devices, screen readers (only DOM focus checked), real camera.
+- Contact email set in `content.json`; the Contact icon now shows.
+
+## Owner design round (2026-12-12)
+- Slider: borderless with a soft low shadow, and now the text colour (dark ink in light mode, cream in dark) instead of white/black. Focus ring shows only for keyboard users.
+- Header: star logo before "Aura-fy"; label halo softened.
+- Back arrow moved to a fixed bottom-left button, mirroring the light/dark button.
+- Counter shown on every screen except the quiz ("No. ––––" under 480 px so it clears the icons); About/Sources/Contact icons on every screen except loading, welcome, nickname and how-it-works, hidden only while content continues below.
+- Angel screen label is just "Your message" (no name; the message already uses it).
+- Photo card: grain lowered (0.22 to 0.09), aura clears more around the middle and sits lighter over the photo.
+- Dark mode background rebuilt after reference images: mostly true black, one glowing band of two neighbouring colours; warm colours fade into deep navy instead of brown/olive; grain lighter. Dark veil kept at 0.52 to 0.6 for contrast.
+- Light/dark switch now fades (about 1.6 s): veils cross-fade, the second layer fades out to swap its blend mode, page colours transition; instant with reduced motion. Measured: brightness moves smoothly with no jump.
+- Verified: audit 4 light + 4 dark loads, 124 pairs, 0 below target (slider included); 14 unit tests; walk light/dark no errors; hit.py 0 covered.

@@ -16,26 +16,29 @@ Last updated: 2026-12-12. Specification is in `SPECS.md`; history is in `DEVLOG.
 | Footer icons and dialogs | Done | Phosphor icons; contact address is a placeholder |
 | Colour diversity | Done | Results-driven aura colours, random-hue backgrounds; 12 of 12 hue sectors reachable |
 | Email sending | **Not built** | `sendReading` is a stub |
-| Reading counter | Written, **not deployed**; label shows dashes meanwhile | `counter/` Cloudflare Worker, untested against a real deployment |
+| Reading counter | **Deployed** (`https://aura-fy-api.aura-fy.workers.dev`), closed until the site address is set; app not wired | `backend/` Worker + D1, rate limited; steps in `backend/README.md` |
 | Real-device testing | **Not done** | Camera, share sheet, touch, GPU performance |
 | Legal and naming checks | **Not done** | HAAS permission, "Aura-fy" trademark/domain/handles |
 
 ## Next steps, in order
 
-1. **Real-device pass** on one iPhone and one mid-range Android: touch dragging, camera, Web Share, background frame rate. If the two shaders stutter, drop the second layer on small screens.
-2. **Contrast across all screens.** Extend the measurement script from the welcome screen to every step and the share images.
-3. **Raise small text** (9 px and 11 px labels) to 12 px or more, checking the layout.
-4. **Move the colour tween off React state** (per-frame `setState` in `Background.tsx`). Also move the dial halo with `transform: translateX` instead of `left`.
-5. **Email**: choose a provider, add one server function, keep keys out of the client.
-6. **Counter**: deploy (`counter/README.md`), add rate limiting, set `counterUrl`.
-7. **Replace** `contactEmail` with a real address.
-8. **Ask the HAAS authors** for permission to reuse the word set on a public site; keep the Sources list in step with their answer.
-9. **Search** for conflicts with the name "Aura-fy" (trademark, domain, handles).
-10. **Split `App.tsx`** into `src/screens/` and type `canvas.ts` (remove `@ts-nocheck`).
-11. **Add automated tests** for `computeAura` (unit) alongside `walk.py` (end to end).
-12. **Optional:** subject cut-out for the aura (segmentation), offline support.
+1. **Real-device pass** on one iPhone and one mid-range Android: touch dragging, camera, Web Share, multi-file download on iOS, background frame rate. If the two shaders stutter, drop the second layer on small screens.
+2. **Hosting** (owner): choose where the site lives. Then set `ALLOWED_ORIGINS`, redeploy the API, run the smoke test, set `counterUrl`, and add `og:image` and `og:url` in `index.html`.
+3. **Owner items from the launch review:** the HAAS permission, the name/domain search.
+4. **Background: a shifting aura gradient that never stops moving and changes colour seamlessly** as the person moves through pages and questions (owner request, 2026-12-12).
+   - *Today:* two Grainient layers drift constantly. Each screen or question starts a 2.2 s colour blend that begins from whatever colour is showing, so quick answers blend into each other instead of jumping. After the photo, the colours switch to the person's aura colours, through the same blend.
+   - *To do:* review it on a real phone and fix any visible jump, pause or stutter: during screen exits and entrances, when answering quickly, at the switch to aura colours, on the light/dark toggle, and on the result and share screens. Consider making the drift more visible if it reads as static. Keep the owner rules: soft blended patches, no bands or visible shapes.
+   - *Keep:* with reduced motion turned on, the background stays still and colours change instantly. That is an accessibility setting, not a bug.
+   - *Checked 2026-12-12 (headless, software rendering):* sampling the background several times a second showed no colour change during screen changes, fast answering or the theme toggle larger than the background's own idle variation, so no jumps were found. The drift itself is slow; whether it reads as alive needs a real phone.
+   - *Done when:* a screen recording of a full run on a phone shows continuous movement and no visible colour jump at any step.
+5. **Email**: choose a provider, build `/v1/subscribe` with double opt-in (`docs/BACKEND.md`), then bring the email step back with a privacy page.
+6. **Optional:** subject cut-out for the aura (segmentation), offline support.
+
+Done on 2026-12-12 (see `DEVLOG.md`): launch-review P0-1 to P0-3 and P1-1 to P1-8, contrast on every screen, small text, colour tween off React state, dial on `transform`, `App.tsx` split into `src/screens/`, `canvas.ts` typed, unit tests, the `#preview` page.
 
 ## How contrast was measured
+
+Now automated in `scripts/audit.py` for every screen (same method, plus the slider edge at 3:1). The original welcome-screen measurement:
 
 For each of 10 random loads per mode at 390 x 844:
 1. Load the built app, hide all text and borders with CSS (`color: transparent`).
@@ -47,7 +50,7 @@ Result on the welcome screen after the readability veil was added: light mode 5.
 
 ## Open design question
 
-The slider is white in light mode and black in dark mode (owner request). Against the veiled backgrounds this has low contrast (white line on a pale background, black line on a dark one), below the 3:1 guideline for controls. It has a faint edge to stay visible. Not measured numerically yet. If it proves hard to see on real devices, the alternative is to keep the colours but make the track thicker or give it a stronger edge.
+Resolved: the slider stays white (light) and black (dark) as the owner asked, with a stronger opposite-colour edge that measures above 3:1 on every screen.
 
 ## Risks
 

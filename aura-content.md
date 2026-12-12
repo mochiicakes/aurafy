@@ -8,7 +8,7 @@ Aura-fy
 ## copy
 - **loadingLabel**: Loading
 - **welcomeTag**: Your aura, today
-- **welcomeTitle**: Find your *aura* colour.
+- **welcomeTitle**: Find your *aura*.
 - **welcomeText**: Answer 22 short questions. Add a photo. Get your reading.
 - **welcomeButton**: Begin
 - **explainTag**: How it works
@@ -20,17 +20,18 @@ Aura-fy
 - **explainNote**: This is for fun and self-reflection. It is not a medical or scientific test.
 - **explainButton**: Continue
 - **readyTitle**: Ready?
-- **readyText**: Find a quiet minute{, name}. There are no wrong answers.
+- **readyText**: { name }, Remember that there are no wrong answers.
 - **readyButton**: Start
 - **quizBack**: Back
 - **partMood**: The Now
 - **partYou**: Who I am
 - **photoTag**: Photo
 - **photoTitle**: Now, your photo.
-- **photoText**: Face the light and look at the camera. Your photo stays on your phone. We do not upload it.
+- **photoText**: Face the light and look at the camera. Your photo doesn't change your reading: we draw your aura colours around it. It stays on your phone. We do not upload it.
 - **photoCamera**: Take a photo
 - **photoCapture**: Capture
 - **photoUpload**: Upload one instead
+- **photoSkip**: Continue without a photo
 - **photoDenied**: We could not open the camera. You can upload a photo instead.
 - **resultTag**: Your aura
 - **resultButton**: Read my aura
@@ -62,7 +63,8 @@ Aura-fy
 - **shareButton**: Share
 - **downloadButton**: Download
 - **shareFinish**: Done
-- **shareNoSupport**: Sharing does not work on this device, so we saved the image for you.
+- **shareNoSupport**: Sharing isn't available here, so we downloaded your image.
+- **shareNoSupportMany**: Sharing isn't available here, so we downloaded your images.
 - **returnTag**: Come back anytime
 - **returnText**: Your aura changes with your week. Come back for a new reading whenever you like.
 - **returnButton**: Read my aura again
@@ -435,7 +437,7 @@ The questions are taken from published scales. The aura colours, names, descript
 
 
 ## contactEmail
-support@aura-fy.example
+mochii.devving@gmail.com
 
 ## wordNotes
 - **Interested**: Interested means something has your attention.

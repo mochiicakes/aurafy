@@ -1,5 +1,7 @@
 // @ts-nocheck
 /* Grainient, from React Bits (https://reactbits.dev) by David Haz. MIT + Commons Clause. Used here as part of an app. */
+/* Local changes (no visual change): optional `colorSource` ref read every frame, so colours can be tweened without
+   re-rendering; hex colours are parsed directly and only non-hex values are cached. */
 'use client';
 
 import { useEffect, useRef } from 'react';
@@ -275,6 +277,7 @@ const Grainient = ({
   intro = true,
   lightMode = false,
   dpr,
+  colorSource,
   className = '',
   style,
   ...rest
@@ -304,7 +307,8 @@ const Grainient = ({
     clickSwirl,
     intro,
     lightMode,
-    dpr
+    dpr,
+    colorSource
   };
   const settingsRef = useRef(settings);
   settingsRef.current = settings;
@@ -339,6 +343,7 @@ const Grainient = ({
     const colorCache = new Map();
     const parse = value => {
       const key = String(value);
+      if (/^#[0-9a-f]{6}$/i.test(key)) return [1, 3, 5].map(i => parseInt(key.slice(i, i + 2), 16) / 255);
       const cached = colorCache.get(key);
       if (cached) return cached;
       let rgb = [0, 0, 0];
@@ -364,6 +369,7 @@ const Grainient = ({
     const spins = [];
     const pointer = { x: 0.5, y: 0.5, sx: 0.5, sy: 0.5, vx: 0, inside: false, fresh: true };
     let paletteKey = '';
+    let paletteCount = 2;
     let time = 0;
     let introClock = settingsRef.current.intro && !reduce ? 0 : 1;
     let frameSeed = 0;
@@ -374,10 +380,13 @@ const Grainient = ({
 
     const syncPalette = () => {
       const s = settingsRef.current;
-      const key = `${s.colors.join(',')}|${s.lightMode}`;
+      const live = s.colorSource?.current;
+      const colors = Array.isArray(live) && live.length > 1 ? live.slice(0, MAX_COLORS) : s.colors;
+      const key = `${colors.join(',')}|${s.lightMode}`;
       if (key === paletteKey) return;
       paletteKey = key;
-      const labs = s.colors.map(color => toLab(parse(color)));
+      paletteCount = colors.length;
+      const labs = colors.map(color => toLab(parse(color)));
       if (!s.lightMode) {
         labs.forEach((lab, i) => ramp.set(lab, i * 3));
       } else {
@@ -402,7 +411,7 @@ const Grainient = ({
       gl.uniform1f(fu.uAspect, aspect);
       gl.uniform1f(fu.uTime, time);
       gl.uniform3fv(fu.uRamp, ramp);
-      gl.uniform1i(fu.uCount, s.colors.length);
+      gl.uniform1i(fu.uCount, paletteCount);
       const radians = (s.angle * Math.PI) / 180;
       gl.uniform1i(fu.uType, s.type);
       gl.uniform2f(fu.uDir, Math.sin(radians), Math.cos(radians));

@@ -4,7 +4,7 @@ ROOT = Path(__file__).resolve().parent
 from playwright.async_api import async_playwright
 from PIL import Image, ImageDraw
 async def run(scheme):
-    im=Image.new('RGB',(900,1200),(120,100,90)); d=ImageDraw.Draw(im); d.ellipse((300,200,600,560),fill=(225,180,150)); d.rectangle((220,560,680,1200),fill=(60,70,110)); im.save('/tmp/face.jpg')
+    im=Image.new('RGB',(900,1200),(120,100,90)); d=ImageDraw.Draw(im); d.ellipse((300,200,600,560),fill=(225,180,150)); d.rectangle((220,560,680,1200),fill=(60,70,110)); im.save(ROOT/'shots'/'face.jpg')
     async with async_playwright() as p:
         b=await p.chromium.launch(args=['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--enable-webgl'])
         ctx=await b.new_context(viewport={'width':390,'height':844},device_scale_factor=2,color_scheme=scheme,accept_downloads=True)
@@ -18,7 +18,6 @@ async def run(scheme):
         await pg.screenshot(path=S+'0-name.png')
         assert await pg.get_by_role('button',name='Continue').is_disabled()
         await pg.fill('#nick','Moki'); await pg.get_by_role('button',name='Continue').click(); await pg.wait_for_timeout(500)
-        await pg.get_by_role('button',name='Continue').click(); await pg.wait_for_timeout(500)
         await pg.get_by_role('button',name='Start').click(); await pg.wait_for_timeout(700)
         await pg.screenshot(path=S+'0b-intro-now.png')
         await pg.get_by_role('button',name='Continue').click(); await pg.wait_for_timeout(900)
@@ -40,7 +39,7 @@ async def run(scheme):
             await pg.wait_for_timeout(250)
         await pg.wait_for_timeout(300); await pg.screenshot(path=S+'2z-last.png')
         await pg.wait_for_timeout(900)
-        await pg.set_input_files('input[type=file]','/tmp/face.jpg'); await pg.wait_for_timeout(5200)
+        await pg.set_input_files('input[type=file]',str(ROOT/'shots'/'face.jpg')); await pg.wait_for_timeout(5200)
         await pg.screenshot(path=S+'3-result.png')
         await pg.get_by_role('button',name='Read my aura').click(); await pg.wait_for_timeout(1400)
         await pg.screenshot(path=S+'4-details.png')
@@ -49,9 +48,7 @@ async def run(scheme):
         await pg.get_by_role('button',name='Next').click(); await pg.wait_for_timeout(1200)
         await pg.screenshot(path=S+'5-angel.png')
         await pg.get_by_role('button',name='Next').click(); await pg.wait_for_timeout(700)
-        await pg.get_by_role('button',name='Send my reading').click(); await pg.wait_for_timeout(300)
-        await pg.screenshot(path=S+'6-email.png')
-        await pg.get_by_role('button',name='Skip').click(); await pg.wait_for_timeout(1200)
+        await pg.wait_for_timeout(600)
         await pg.get_by_role('radio',name='Image with a few words').click(); await pg.get_by_role('radio',name='Dark').click(); await pg.wait_for_timeout(1200)
         await pg.screenshot(path=S+'7-share-dark.png')
         await pg.get_by_role('radio',name='Story with 3 pages').click(); await pg.get_by_role('radio',name='Light').click(); await pg.wait_for_timeout(1200)
