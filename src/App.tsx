@@ -17,7 +17,7 @@ import { PhotoStep } from './screens/Photo'
 import { Angel, Details, Result } from './screens/Reading'
 import { Return, Share } from './screens/Share'
 
-/* The journey. Email is left out until sending exists (see docs/BACKEND.md). */
+/* The journey. Email is disabled for now; sharing uses the phone share sheet (see docs/BACKEND.md for a future email plan). */
 type Step = 'loading' | 'welcome' | 'name' | 'explain' | 'introNow' | 'map' | 'quiz' | 'introYou' | 'photo' | 'result' | 'details' | 'angel' | 'share' | 'return'
 /* The About / Sources / Contact icons stay hidden on the opening screens. */
 const NO_DOCK: Step[] = ['loading', 'welcome', 'name', 'explain']
