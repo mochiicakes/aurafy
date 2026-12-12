@@ -1,0 +1,15 @@
+name = "aura-counter"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+# Put your website address here, for example "https://yourname.com". Leave empty while testing.
+ALLOWED_ORIGIN = ""
+
+[[durable_objects.bindings]]
+name = "COUNTER"
+class_name = "Counter"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Counter"]

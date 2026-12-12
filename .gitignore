@@ -1,0 +1,9 @@
+node_modules/
+dist/
+shots/
+.env
+.env.*
+*.log
+.DS_Store
+__pycache__/
+.wrangler/

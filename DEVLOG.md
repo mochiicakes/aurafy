@@ -1,0 +1,94 @@
+# DEVLOG.md: Aura-fy development log
+
+Newest entries are at the bottom. Dates are given only where known; earlier work is grouped by phase in the order it happened. Each entry says what changed, why, and what was or was not verified.
+
+## Phase 1: Concept and research
+
+- Started from the idea of an aura-photo experience (inspired by Aura Obscura; we do not copy its brand). Goal: fun and self-enrichment, with discovery through a short test.
+- Decided the result is a combination: a mood quadrant (4) crossed with a personality flavour (4) = 16 auras, plus an angel number and message.
+- The owner asked for proven questionnaires rather than invented ones. Research settled on: Russell's circumplex model (1980), the HAAS mood scale (2023), IPIP Extraversion and Intellect items (public domain), and Forer (1949) for why readings feel personal. **No validated instrument exists for auras or angel numbers**; those texts are our own writing, and the app says so.
+- Question count went from an early mini-test to 22: 12 mood words and 10 personality statements.
+- Stack chosen: React + TypeScript + Vite + Tailwind + Motion, no backend, one inlined HTML file. Fonts self-hosted.
+
+## Phase 2: First prototype and look
+
+- Built the flow: loading, welcome, explainer, ready, mood map, quiz, photo, result, reading, angel, email, share, closing.
+- Look taken from the owner's references: serif headlines with one italic word, tracked sans labels, mono details, hairlines, an instant-film frame, an angel-number card. The owner said to ignore the references' gradients and visuals and keep only the typography and framing.
+- Fixed early issues: glitching shader background (replaced), cluttered side margins (removed), angel message below the fold (made the card responsive), weak contrast (frosted panels, darker muted text).
+- Added the two-part reading ("The Now" and "What makes YOU"), a complete editable content file (`aura-content.md`), and a Sources list.
+
+## Phase 3: Design review and brand
+
+- Ran a motion/interaction review and a UI/UX accessibility review. Applied: press feedback, easing, reduced motion, 44 px targets, labelled inputs.
+- Removed numbering, switched to frosted panels with a white outline. Replaced the 4-point sparkle (looked like an AI product mark) with an 8-point star as the brand mark. Added celestial symbols (sun, moon, planet, comet) across screens; the opening screen keeps only the star.
+- Slider: the black handle looked off, then became cream, then a real hollow star using an SVG mask so the background shows through; the track was split so no line shows through the hole.
+- Aura image: first version looked like thin halos. Rebuilt with a seeded random generator: lopsided heavy and light areas, random colour placement per reading, plumes and dust, a centre fade with no hard edge. The owner reported a visible oval frame; the fade was changed to have no plateau.
+- Dark mode added with a toggle; follows the system until tapped; the choice is saved. Dark base set to black at the owner's request.
+- Removed small uppercase eyebrow headers.
+- Counter ("Aura no.") written as a Cloudflare Worker with a Durable Object so it stores only a number. Not deployed; the app hides the number when no URL is set.
+- Chose the name **Aura-fy**. No trademark, domain or handle search was done.
+- Scrollbars hidden everywhere; layouts made flexible after the owner's desktop-window screenshots (mood map, angel card).
+
+## Phase 4: Background
+
+- Several attempts, in order: CSS blurred blobs (read as circles), Paper Design shader (owner: "became circles instead of aura"), then React Bits **Grainient**.
+- First Grainient setup produced clear bands and a rainbow look; grain too strong; dark mode not black-dominated. Tuned colours, grain and a black-based ramp for dark mode.
+- Made it random per visit: two layers with random angle, scale, seed and colour order. The owner still saw a clear pattern (banded).
+- Final approach (2026-12-12): strong domain warping (flow 2.5 to 3, small scale), two layers, 22 px blur with a slight scale-up, grain added separately as a generated noise overlay, half-resolution render. Result: soft blended patches with no bands.
+- Contrast problem found by measurement: on 10 random loads, only 5 light and 1 dark passed 4.5:1. Added a vertical veil behind the reading area (white 52% in light, black 60% in dark, lighter at the edges). After: 20 of 20 welcome-screen loads at 4.5 or higher.
+
+## Phase 5: Review round (2026-12-12)
+
+Owner feedback, 12 points plus one addition, all handled:
+
+1. Background should be blurred, blended, patchy: see Phase 4.
+2. Typography versus background: measured and fixed with the veil. Only the welcome screen has been measured so far.
+3. Slider follows the mode: the handle fill is now `var(--bg)` (cream in light, black in dark) with an ink outline. *Interpretation:* the owner wrote that in dark mode the slider should be "the black hue as well, not white".
+4. App name moved from the footer to a header (top-left). The centred name inside the quiz was removed because the header now carries it.
+5. Bullets: the explainer list now uses the 8-point star (reading bullets already did). The tab icon is the same star and switches colour with the mode.
+6. Footer icons: About, Sources, Contact appear when a screen has 260 px or more of spare height. About and Sources open a dialog; Contact is a `mailto:` link.
+7. "Part 1 / Part 2" replaced by **The Now** and **Who I am**, shown in the display font above the progress line.
+8. A separate intro page was added before each part. The Now intro comes before the mood map.
+9. Photo sparkle reduced: dust particles 1300 to 340, smaller and fainter.
+10. The two hex codes under the aura name meant nothing to users. Replaced with two colour swatches labelled "Main colour" and "Undertone". Hex codes also removed from the share page.
+11. Share: a Light / Dark background choice (defaults to the current mode).
+12. Counter moved to the bottom-left.
+13. Added: **nickname step** at the start ("What should we call you?"), used through the session and printed on the portrait caption and share pages. It is kept in memory only. It can be skipped.
+
+Clean-up in the same pass: removed unused CSS (`.spot`, `drift`), unused helpers, the unused `AuraBud` component, an obsolete shader test script and the old prototype HTML; made Electric the default build variant (no env var needed); added `typecheck`, `build` (typecheck first) and `preview` scripts.
+
+Added documentation: `README.md`, `CONTRIBUTING.md`, `SPECS.md`, `PLAN.md`, `DEVLOG.md`.
+
+Verification this round: TypeScript passes; production build passes; `walk.py light` and `walk.py dark` end with no errors across the full flow including nickname, both intros, share in light and dark, and a screenshot review of the main screens.
+Not verified: real devices, real camera, Web Share sheet, contrast outside the welcome screen, performance of two shaders on mid-range phones, the About/Sources dialogs beyond opening, and dock behaviour at very wide windows.
+
+## Phase 6: Fixes after review (2026-12-12)
+
+Owner feedback and what was done:
+
+- **Icons:** the hand-drawn About/Sources/Contact icons looked like a default pack. Compared icon libraries and chose Phosphor. Installed `@phosphor-icons/react` (light weight) behind `src/parts/Icons.tsx`. Other packs considered: Iconoir, Remix Icon, Tabler (too close to the default look), Hugeicons. Back is now an arrow icon button.
+- **Moon button could not be pressed.** Root cause, reproduced on the previous build with a hit test: the footer icon strip was a full-width fixed element above the toggle and swallowed its clicks; separately, the toggle was disabled whenever a screen could scroll. Fixed both. The strip ignores clicks except on its own buttons, and the toggle is always pressable. New `hit.py` checks every control at 7 window sizes (old build: 28 covered controls; new: 0).
+- **"Couldn't press Continue" was not reproduced.** Typing with the keyboard and clicking Continue on the nickname screen worked at 374x465 and 390x844, and no overlay covered any button other than the toggle. If it happens again, note which page.
+- **After the nickname:** the next page now reads "Hello, [name]. Here's what we'll do:".
+- **Slider:** one colour for line, ticks, handle outline and fill: white in light mode, black in dark mode. *Interpretation of the owner's note.* Contrast is low (see `PLAN.md`).
+- **Part headers** have more space above them.
+- **Colour values removed** from the reading.
+- **Palettes were repetitive.** Cause: aura colours came from four fixed quadrant palettes and the background from four fixed sets. Replaced with generated colours: aura colours from the mood circle angle, extraversion and openness; background from a random hue per visit stepped around the wheel. Checked over 5,625 answer combinations: all 12 thirty-degree hue sectors are reached and 729 distinct palettes result. The fixed Electric sets and the `VITE_VARIANT` switch were removed.
+- **Checkbox** is hollow with a tick in the text colour.
+- **Counter** stays bottom-left. It has no number because it is not deployed, so it now shows "Aura no. ––––" instead of nothing.
+
+## Decisions worth remembering
+
+- Colours are vivid ("Electric" feel) but are no longer limited to one set; they follow the results and cover the whole colour wheel.
+- Shader is configured through props only; the vendored file keeps its licence header.
+- The aura text and angel numbers are our own writing and are labelled as such.
+- Nickname and photo never leave the device.
+- Result headings still say "What makes YOU" while the quiz part is "Who I am". The owner named the quiz parts only; the result headings were left unchanged. Decide whether to align them.
+
+## Handoff round
+- Rewrote results and writing (`docs/WRITING.md`); added trait bands and one-line word notes; content exported to `aura-content.md` by script.
+- Replaced the single aura layout with 8 patterns (`AURA_PATTERNS`); contact sheet in `docs/aura-patterns-sheet.png`.
+- Nickname now appears per part, in results, message, ending and images, through `{, name}` / `{name}` tokens.
+- Backend: `backend/schema.sql` (tested in SQLite) and `docs/BACKEND.md`.
+- Questions checked against sources: `docs/QUESTIONS-REVIEW.md`. HAAS reuse permission not confirmed.
+- Checks: build, tsc, hit.py (0), walk.py light and dark (no errors).
