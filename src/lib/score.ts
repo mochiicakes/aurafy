@@ -111,7 +111,10 @@ export function colourFamily(hex: string): ColourWord {
    main = mood colour (pal1[0]), second = set moved by outgoing score (pal2[0]), accent = imagination accent (pal2[2]). */
 export function colourLine(a: Pick<Aura, 'pal1' | 'pal2'>): string {
   const main = colourFamily(a.pal1[0]), second = colourFamily(a.pal2[0]), accent = colourFamily(a.pal2[2])
-  const fill = (s: string) => s.replace('{main}', main.name).replace('{second}', second.name).replace('{accent}', accent.name).replace('{meaning}', main.meaning)
+  const cap = (w: string) => w.charAt(0).toUpperCase() + w.slice(1)
+  /* A colour name that opens a sentence is capitalised ("Teal reflects..."). */
+  const fill = (s: string) => s.replace(/(^|[.!?]\s+)\{(second|accent)\}/g, (_, p, k) => p + cap(k === 'second' ? second.name : accent.name))
+    .replace('{main}', main.name).replace('{second}', second.name).replace('{accent}', accent.name).replace('{meaning}', main.meaning)
   return second.name === main.name || second.name === accent.name ? fill(C.colourLineShort) : fill(C.colourLine)
 }
 

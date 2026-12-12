@@ -59,7 +59,7 @@
     "sourcesLabel": "Sources",
     "mapTag": "Check in",
     "mapTitle": "Where are you landing right now?",
-    "mapText": "Tap the spot on the map that feels closest to your current headspace. If two mood groups tie, your tap guides the reading.",
+    "mapText": "Go with your gut and tap where you feel you are right now. At the end, you'll see how your gut compares with your answers. If two mood groups tie, your tap decides.",
     "mapTop": "Energised",
     "mapBottom": "Calm",
     "mapLeft": "Unpleasant",
@@ -95,7 +95,9 @@
     "counterOff": "Aura no. ––––",
     "returnBye": "Until next time{, name}.",
     "whyHeading": "What this entails",
-    "nowNone": "You rated every feeling word \"Not at all\", so no single mood stood out. That can point to a flat, neutral or hard-to-name moment, which is worth noticing too."
+    "nowNone": "You rated every feeling word \"Not at all\", so no single mood stood out. That can point to a flat, neutral or hard-to-name moment, which is worth noticing too.",
+    "compareTap": "Your gut",
+    "compareWords": "Your words"
   },
   "moodIntro": "Right now, in this moment, how strongly do you feel…",
   "moodScale": [
@@ -609,8 +611,8 @@
     "LP-out": "A calm, unhurried mood gives your outgoing side room to connect without any pressure to perform.",
     "nearMiddleBoth": "Both of your personality scores sit close to the center, showing you adapt fluidly between solitude and company, and between big ideas and practical steps."
   },
-  "colourLine": "Your main colour is {main}, blended with {second} and a touch of {accent}. These three layers reflect your current mood, how outgoing you are and how imaginative you are. {meaning}",
-  "colourLineShort": "Your main colour is {main}, accented with a touch of {accent}. Your mood and your outgoing side landed on the same colour, and the accent reflects your imagination. {meaning}",
+  "colourLine": "Your main colour, {main}, comes from where your words landed. {second} reflects how outgoing you are and {accent} your imagination. {meaning}",
+  "colourLineShort": "Your main colour, {main}, comes from where your words landed, and your outgoing side landed on it too. {accent} reflects your imagination. {meaning}",
   "colourWords": {
     "red": {
       "name": "red",

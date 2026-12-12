@@ -17,6 +17,9 @@ export const isNone = (a: Pick<Aura, 'p' | 'counts'>) => a.counts[a.p] === 0
 export const isTied = (a: Pick<Aura, 'p' | 's' | 'counts'>) => a.counts[a.p] === a.counts[a.s]
 export const isMixed = (a: Pick<Aura, 'p' | 'counts'>) => { const v = Object.values(a.counts); return v.filter((x) => x > 0).length >= 2 && Math.max(...v) - Math.min(...v) <= 2 }
 
+/* The part of an aura's "why" that explains its number ("In numerology, 444 stands for..."), or the whole text if it has none. */
+export const numberLine = (why: string) => { const i = why.indexOf('In numerology'); return i >= 0 ? why.slice(i) : why }
+
 export function buildReading(a: Aura) {
   const quads = C.quads as Record<string, { corner: string; undertone: string; now: string; nowSoft: string }>
   const none = isNone(a), tied = isTied(a)
@@ -36,6 +39,9 @@ export function buildReading(a: Aura) {
     e: trait('E', a.eSum),
     o: trait('O', a.oSum),
     /* The aura's "why" describes a mood, so it is left out when no feeling was rated. */
-    why: [...(none ? [] : [a.A.why]), colourLine(a), ...moodLines(a), ...comboLines(a)],
+    /* "What this entails" ties things together: how the result was decided, where the colours came from and what the
+       number means. The aura's "why" opens by repeating the mood and style shown above, so only its numerology
+       sentence is used here. */
+    why: [...moodLines(a), colourLine(a), ...(none ? [] : [numberLine(a.A.why)]), ...comboLines(a)],
   }
 }

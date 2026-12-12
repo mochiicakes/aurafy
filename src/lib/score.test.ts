@@ -145,8 +145,8 @@ describe('colour line', () => {
   it('names the colour family of the main colour actually on the card', () => {
     for (const k of AURA_KEYS) {
       const a = sampleAura(k)
-      expect(colourLine(a)).toContain(`Your main colour is ${colourFamily(a.pal1[0]).name}`)
-      expect(colourLine(a)).toContain(colourFamily(a.pal2[2]).name)
+      expect(colourLine(a)).toContain(`Your main colour, ${colourFamily(a.pal1[0]).name},`)
+      expect(colourLine(a).toLowerCase()).toContain(colourFamily(a.pal2[2]).name)
     }
   })
   it('covers the whole colour wheel with no gaps', () => {

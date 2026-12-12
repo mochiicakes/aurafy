@@ -28,7 +28,7 @@ function headers(origin, extra = {}) {
   }
   if (origin) {
     h['access-control-allow-origin'] = origin
-    h['access-control-allow-methods'] = 'POST, OPTIONS'
+    h['access-control-allow-methods'] = 'GET, POST, OPTIONS'
     h['access-control-allow-headers'] = 'Content-Type'
     h['access-control-max-age'] = '86400'
   }
@@ -63,8 +63,13 @@ export default {
       }
 
       if (pathname === '/v1/counter') {
-        if (req.method !== 'POST') return json({ error: 'method_not_allowed' }, 405, origin, { allow: 'POST, OPTIONS' })
+        if (req.method !== 'POST' && req.method !== 'GET') return json({ error: 'method_not_allowed' }, 405, origin, { allow: 'GET, POST, OPTIONS' })
         if (!origin) return json({ error: 'origin_not_allowed' }, 403, null)
+        /* GET reads the current count without adding to it (shown when the page loads). */
+        if (req.method === 'GET') {
+          const row = await env.DB.prepare("SELECT value FROM counters WHERE name = 'readings'").first()
+          return json({ n: Number.isInteger(row?.value) ? row.value : 0 }, 200, origin)
+        }
 
         if (env.LIMITER) {
           const { success } = await env.LIMITER.limit({ key: req.headers.get('CF-Connecting-IP') || 'unknown' })

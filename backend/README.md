@@ -6,6 +6,7 @@ Version 1 serves the anonymous reading counter. The full backend plan is in `../
 | --- | --- | --- |
 | `/v1/counter` | `POST`, no body | `200 {"n": 42}`: adds one and returns the new number |
 | `/v1/counter` | `POST {"auraKey": "HP-out-img"}` | Same, and adds one to today's count for that aura type. The app does not send this yet |
+| `/v1/counter` | `GET` | `200 {"n": 42}`: the current count, without adding to it. The app shows it when the page loads |
 | `/v1/health` | `GET` | `200 {"ok": true}` |
 
 What it stores: one running number, and (only if a key is sent) a count per aura type per day. No IP addresses, no request data. The visitor's IP is used in memory as the rate-limit key (20 requests per minute) and is never written anywhere.

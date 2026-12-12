@@ -172,3 +172,10 @@ Owner feedback and what was done:
 - Screens: the scroll area spans the whole window (the dial glow is no longer clipped at the content edge); the 520 px content column is centred and scaled up on large windows with `--ui-scale` (1 to 1.75, by width and height). The quiz is vertically centred. Slider taps checked at 2576x1366 and 390x844: every stop lands correctly under the scale.
 - Panels are liquid glass: rounded 28 px, blurred and colour-boosted backdrop, bright top edge, inner glow, soft shadow; a darker variant in dark mode. Contrast audit 3+3 loads: 0 below target.
 - Counter: `counterUrl` set to the deployed API; `ALLOWED_ORIGINS` = https://aura-fy-you.vercel.app (the old aura-fy-phi address is removed). Needs `wrangler deploy` in backend/ to take effect.
+
+## Tester feedback round (2026-12-13)
+- Counter on refresh: `GET /v1/counter` (new) reads the count without adding to it; the app shows it on load ("Aura no. 0002"), then the person's own number once they finish. Cards and share images still print only the person's own number. Smoke test covers it. Needs `wrangler deploy` in backend/.
+- Reading hierarchy (emil-design-eng review): section subheadings are serif 24 px in full ink (were 12 px muted caps, smaller than the 17 px body); star bullets use a hanging indent.
+- "Aha" comparison: "What this entails" opens with a small mood map showing the gut tap (star) and where the 12 words landed overall (dot in the main aura colour), with the tap-vs-words line under it. The map screen now says it is a gut check that will be compared at the end.
+- Less repetition: the two score sentences became scales (Reserved to Outgoing, Practical to Imaginative) with the sentence kept for screen readers; "near the middle" shows once; the aura "why" shows only its number meaning (`numberLine`); the colour line is one sentence tying the main colour to where the words landed.
+- Tests stub the counter instead of calling the live API. Checks: 35 tests, build, hit.py 0, walk light/dark no errors, audit 3+3 loads 0 below target.

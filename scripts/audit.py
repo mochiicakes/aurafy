@@ -97,7 +97,8 @@ async def active(pg):
 async def journey(b, scheme, res, checks, first):
     ctx = await b.new_context(viewport={'width': 390, 'height': 844}, color_scheme=scheme, accept_downloads=True)
     pg = await ctx.new_page(); reqs = []
-    pg.on('request', lambda r: reqs.append(r.url) if not r.url.startswith(('file:', 'data:', 'blob:')) else None)
+    await pg.route('**/v1/counter', lambda r: r.fulfill(status=200, headers={'access-control-allow-origin': '*', 'content-type': 'application/json'}, body='{"n":42}'))  # stand-in for the live counter
+    pg.on('request', lambda r: reqs.append(r.url) if not r.url.startswith(('file:', 'data:', 'blob:')) and '/v1/counter' not in r.url else None)
     await pg.goto(URL); await pg.wait_for_timeout(2400)
     focus = {}
     async def step(label, click, screen):
