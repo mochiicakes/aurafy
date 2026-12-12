@@ -187,3 +187,7 @@ Owner feedback and what was done:
 - Description page: panel height fits its content; the star sits inside the panel, level with the name label; the two short descriptions are punctuated as sentences.
 - Angel page: smaller card; the message fits 3 to 4 balanced lines above the band (it used to run into the bottom overlay).
 - Checks: QR decoded with OpenCV on all 8 exported pages at full size and at 390x693 (20 of 24 including the 540 px size, where OpenCV misses light pages); 35 tests; hit.py 0; walk light/dark no errors.
+
+## Share image rhythm (2026-12-13)
+- "Photo with detailing" page: one 64 px gap between title, card, caption and bottom band (card 560 to 520 px); full aura name as the title ("Solar *Prism*"); the side hairlines and sideways text now follow the card's top, bottom and centre; lighter shadow on the QR tile.
+- Checks: QR decodes on all 8 exported pages at full and phone size (16/16); 35 tests; hit.py 0; walk light/dark no errors.
