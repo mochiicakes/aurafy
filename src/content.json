@@ -44,9 +44,9 @@
     "shareTag": "Save & Share",
     "shareTitle": "Keep your aura",
     "shareModes": [
-      "Image only",
-      "Image with a line",
-      "Three-page story"
+      "Photo only",
+      "Photo with detailing",
+      "Mini story album"
     ],
     "shareButton": "Share",
     "downloadButton": "Download",
@@ -97,7 +97,8 @@
     "whyHeading": "What this entails",
     "nowNone": "You rated every feeling word \"Not at all\", so no single mood stood out. That can point to a flat, neutral or hard-to-name moment, which is worth noticing too.",
     "compareTap": "Your gut",
-    "compareWords": "Your words"
+    "compareWords": "Your words",
+    "shareScan": "Scan to find yours"
   },
   "moodIntro": "Right now, in this moment, how strongly do you feel…",
   "moodScale": [
@@ -759,5 +760,6 @@
     "tie": "{tied} feeling groups tied at {score} each, and since your map tap sat elsewhere, your reading settled on {chosen}.",
     "close": "Your feelings were closely balanced between {chosen} ({score}) and {second} ({score2}), meaning your mood sits right on the edge between the two.",
     "mixed": "Several feelings showed up together at once, so you are carrying a layered mix rather than a single dominant mood."
-  }
+  },
+  "siteUrl": "https://aura-fy-you.vercel.app"
 }

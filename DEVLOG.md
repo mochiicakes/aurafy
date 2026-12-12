@@ -179,3 +179,11 @@ Owner feedback and what was done:
 - "Aha" comparison: "What this entails" opens with a small mood map showing the gut tap (star) and where the 12 words landed overall (dot in the main aura colour), with the tap-vs-words line under it. The map screen now says it is a gut check that will be compared at the end.
 - Less repetition: the two score sentences became scales (Reserved to Outgoing, Practical to Imaginative) with the sentence kept for screen readers; "near the middle" shows once; the aura "why" shows only its number meaning (`numberLine`); the colour line is one sentence tying the main colour to where the words landed.
 - Tests stub the counter instead of calling the live API. Checks: 35 tests, build, hit.py 0, walk light/dark no errors, audit 3+3 loads 0 below target.
+
+## Share images: framing and QR code (2026-12-13)
+- Email stays disabled (no step, no copy); sharing is the phone share sheet with story-sized images.
+- Story pages re-laid on one grid (96 px side margin, spacing 48/80/112, content between the platforms' top 250 px and bottom 340 px overlays): one top row (nickname, number, date), title 112 px below it, card, balanced caption, and one bottom band. The top-right planet and the separate bottom-left star and aura-name labels were removed (the name is already on the card).
+- Bottom band on all pages: brand mark on the left, "Scan to find yours" with the site address and a QR code on the right (`siteUrl` in content.json, library `qrcode-generator`, MIT). The QR tile keeps a 4-module quiet zone and draws dark-on-light in both themes.
+- Description page: panel height fits its content; the star sits inside the panel, level with the name label; the two short descriptions are punctuated as sentences.
+- Angel page: smaller card; the message fits 3 to 4 balanced lines above the band (it used to run into the bottom overlay).
+- Checks: QR decoded with OpenCV on all 8 exported pages at full size and at 390x693 (20 of 24 including the 540 px size, where OpenCV misses light pages); 35 tests; hit.py 0; walk light/dark no errors.

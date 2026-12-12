@@ -1,5 +1,7 @@
 /* Canvas drawing for the framed portrait and the story pages. Ported from the first prototype. */
 import type { Aura } from './score';
+import qrcode from 'qrcode-generator';
+import C from '../content.json';
 
 type Ctx = CanvasRenderingContext2D;
 /* Shared drawing state, set by the app before drawing: nickname, number, photo, share background, random seed. */
@@ -178,51 +180,116 @@ function placeCard(x: Ctx, A: Aura, width: number, cy: number) {
   x.save(); x.shadowColor = 'rgba(30,20,50,0.35)'; x.shadowBlur = 60; x.shadowOffsetY = 24; x.drawImage(card, px, py, w, h); x.restore();
   return { px, py, w, h };
 }
-function corners(x: Ctx, A: Aura) {
-  const ink = INK(); x.fillStyle = ink; x.textBaseline = 'alphabetic';
-  x.font = `500 24px ${SANS}`; spaced(x, 4);
-  x.textAlign = 'left'; { const t = [ctxState.name, ctxState.serial ? 'AURA NO. ' + ctxState.serial : ''].filter(Boolean).join(' · ').toUpperCase(); if (t) x.fillText(t, 72, SAFE_T + 30); }
-  x.textAlign = 'right'; x.fillText(dateStr(), SW_ - 72, SAFE_T + 30);
-  x.textAlign = 'left'; x.fillText(A.first.toUpperCase() + ' / ' + A.accent.toUpperCase(), 72, SAFE_B - 20);
-  x.textAlign = 'right'; x.fillText(ctxState.appName.toUpperCase(), SW_ - 72, SAFE_B - 20);
-  spaced(x, 0);
-  celestial(x, KIND[A.fk], SW_ - 90, SAFE_T + 100, 26, ink); celestial(x, 'star', 90, SAFE_B - 80, 18, ink);
-  /* sideways text + hairlines */
-  x.save(); x.fillStyle = ink; x.font = `400 24px ${SANS}`; spaced(x, 5); x.textAlign = 'center';
-  x.translate(54, SH_ / 2); x.rotate(-Math.PI / 2); x.fillText(A.A.meaning.toUpperCase() + '  ·  ' + A.A.num, 0, 0); x.restore();
-  x.save(); x.fillStyle = ink; x.font = `400 24px ${SANS}`; spaced(x, 5); x.textAlign = 'center';
-  x.translate(SW_ - 54, SH_ / 2); x.rotate(Math.PI / 2); x.fillText(A.Q.tagline.toUpperCase(), 0, 0); x.restore();
-  x.strokeStyle = ink; x.lineWidth = 1.5; [[54, SH_ / 2 - 420, SH_ / 2 - 300], [54, SH_ / 2 + 300, SH_ / 2 + 420], [SW_ - 54, SH_ / 2 - 420, SH_ / 2 - 300], [SW_ - 54, SH_ / 2 + 300, SH_ / 2 + 420]].forEach(([lx, a, b]) => { x.beginPath(); x.moveTo(lx, a); x.lineTo(lx, b); x.stroke(); });
+/* Story layout grid (1080 x 1920). Instagram and TikTok cover roughly the top 250 px and the bottom 340 px with their
+   own interface, so everything important sits between SAFE_T and SAFE_B. One side margin, one spacing scale. */
+const M = 96, TOP_Y = SAFE_T + 34, BAND_Y = 1456, TILE = 240
+
+/* Top row: nickname and number on the left, date on the right. */
+function topRow(x: Ctx) {
+  x.fillStyle = INK(); x.textBaseline = 'alphabetic'; x.font = `500 24px ${SANS}`; spaced(x, 4)
+  x.textAlign = 'left'; const t = [ctxState.name, ctxState.serial ? 'AURA NO. ' + ctxState.serial : ''].filter(Boolean).join(' · ').toUpperCase(); if (t) x.fillText(t, M, TOP_Y)
+  x.textAlign = 'right'; x.fillText(dateStr(), SW_ - M, TOP_Y)
+  spaced(x, 0)
 }
-export function pageImage(A: Aura): HTMLCanvasElement { const [c, x] = storyBase(A); placeCard(x, A, 800, SH_ / 2); return c; }
+
+/* QR code for the site, dark on a light tile in both themes so phones can scan it. */
+function qrTile(x: Ctx, left: number, top: number) {
+  const q = qrcode(0, 'M'); q.addData(String((C as { siteUrl?: string }).siteUrl ?? '')); q.make()
+  /* QR codes need a clear margin of 4 modules on every side, or scanners cannot find them */
+  const n = q.getModuleCount(), cell = Math.floor(TILE / (n + 8)), size = cell * n, off = Math.round((TILE - size) / 2)
+  x.save(); rr(x, left, top, TILE, TILE, 18); x.fillStyle = '#f6f4ec'; x.shadowColor = 'rgba(20,20,40,0.25)'; x.shadowBlur = 24; x.shadowOffsetY = 8; x.fill(); x.restore()
+  x.fillStyle = '#1b1f1d'
+  for (let r = 0; r < n; r++) for (let col = 0; col < n; col++) if (q.isDark(r, col)) x.fillRect(left + off + col * cell, top + off + r * cell, cell, cell)
+}
+
+/* Bottom band, centred on one line: brand mark on the left, "Scan to find yours" and the QR code on the right. */
+function bottomBand(x: Ctx) {
+  const ink = INK(), tileLeft = SW_ - M - TILE, tileTop = BAND_Y - TILE / 2
+  sparkle(x, M + 10, BAND_Y - 9, 12, ink)
+  x.fillStyle = ink; x.textBaseline = 'alphabetic'; x.font = `500 24px ${SANS}`; spaced(x, 4); x.textAlign = 'left'
+  x.fillText(ctxState.appName.toUpperCase(), M + 40, BAND_Y)
+  x.textAlign = 'right'; x.fillText(C.copy.shareScan.toUpperCase(), tileLeft - 28, BAND_Y - 8)
+  spaced(x, 0); x.font = `400 22px ${SANS}`; x.fillStyle = INK2()
+  x.fillText(String((C as { siteUrl?: string }).siteUrl ?? '').replace(/^https?:\/\//, ''), tileLeft - 28, BAND_Y + 26)
+  qrTile(x, tileLeft, tileTop)
+}
+
+/* Decorative frame: sideways meaning and tagline with short hairlines, on the outer edge. */
+function frame(x: Ctx, A: Aura) {
+  const ink = INK()
+  x.save(); x.fillStyle = ink; x.font = `400 24px ${SANS}`; spaced(x, 5); x.textAlign = 'center'
+  x.translate(54, SH_ / 2 - 80); x.rotate(-Math.PI / 2); x.fillText(A.A.meaning.toUpperCase() + '  ·  ' + A.A.num, 0, 0); x.restore()
+  x.save(); x.fillStyle = ink; x.font = `400 24px ${SANS}`; spaced(x, 5); x.textAlign = 'center'
+  x.translate(SW_ - 54, SH_ / 2 - 80); x.rotate(Math.PI / 2); x.fillText(A.Q.tagline.toUpperCase(), 0, 0); x.restore()
+  x.strokeStyle = ink; x.lineWidth = 1.5
+  const c = SH_ / 2 - 80;
+  [[54, c - 430, c - 330], [54, c + 330, c + 430], [SW_ - 54, c - 430, c - 330], [SW_ - 54, c + 330, c + 430]].forEach(([lx, a, b]) => { x.beginPath(); x.moveTo(lx, a); x.lineTo(lx, b); x.stroke() })
+}
+
+/* Wrap into at most `max` lines, then narrow the width as far as it goes without adding a line, so the lines come out
+   balanced and no single word is left alone on the last line. */
+function balanced(x: Ctx, text: string, maxW: number) {
+  const n = wrap(x, text, maxW).length
+  let lo = maxW * 0.5, hi = maxW
+  while (hi - lo > 4) { const mid = (lo + hi) / 2; if (wrap(x, text, mid).length > n) lo = mid; else hi = mid }
+  return wrap(x, text, hi)
+}
+
+const sentence = (s: string) => (/[.!?]$/.test(s.trim()) ? s.trim() : s.trim() + '.')
+
+export function pageImage(A: Aura): HTMLCanvasElement {
+  const [c, x] = storyBase(A); placeCard(x, A, 720, 840); bottomBand(x); return c
+}
+
 export function pageDainty(A: Aura): HTMLCanvasElement {
-  const [c, x] = storyBase(A); placeCard(x, A, 700, (SAFE_T + SAFE_B) / 2); corners(x, A);
-  x.fillStyle = INK(); x.font = `italic 400 64px ${SERIF}`; x.textAlign = 'center'; x.fillText(A.accent, SW_ / 2, SAFE_T + 92);
-  /* the share caption, up to two lines, between the card and the bottom labels */
-  x.font = `400 46px ${SERIF}`; let y = 1428; wrap(x, A.A.share, 820).slice(0, 2).forEach((l) => { x.fillText(l, SW_ / 2, y); y += 54; });
-  return c;
+  const [c, x] = storyBase(A); topRow(x); frame(x, A)
+  x.fillStyle = INK(); x.textAlign = 'center'; x.font = `italic 400 64px ${SERIF}`; x.fillText(A.accent, SW_ / 2, TOP_Y + 112)
+  const card = placeCard(x, A, 560, 790)   // 440 to 1140
+  x.font = `400 46px ${SERIF}`; x.textAlign = 'center'; let y = card.py + card.h + 80
+  balanced(x, A.A.share, 800).slice(0, 2).forEach((l) => { x.fillText(l, SW_ / 2, y); y += 54 })
+  bottomBand(x); return c
 }
+
 export function pageDesc(A: Aura): HTMLCanvasElement {
-  const [c, x] = storyBase(A); const ink = INK();
-  x.save(); rr(x, 90, 330, 900, 1180, 56); x.fillStyle = ctxState.dark ? 'rgba(0,0,0,0.5)' : 'rgba(255,255,255,0.5)'; x.fill(); x.strokeStyle = ctxState.dark ? 'rgba(255,255,255,0.5)' : 'rgba(255,255,255,0.85)'; x.lineWidth = 2; x.stroke(); x.restore();
-  x.textAlign = 'left'; x.fillStyle = ink;
-  x.font = `500 24px ${SANS}`; spaced(x, 5); x.fillText((ctxState.name ? ctxState.name.toUpperCase() + '’S AURA' : 'YOUR AURA'), 150, 420); spaced(x, 0);
-  x.font = `400 120px ${SERIF}`; x.fillText(A.first, 150, 560); x.font = `italic 400 120px ${SERIF}`; x.fillText(A.accent, 150, 680);
-  x.font = `400 40px ${SANS}`; x.fillStyle = INK2(); let y = 770; wrap(x, A.Q.short + ' ' + A.F.short, 780).slice(0, 7).forEach(l => { x.fillText(l, 150, y); y += 54; });
-  y += 36; x.font = `500 22px ${SANS}`; spaced(x, 5); x.fillStyle = ink; x.fillText('WHAT CAN HELP', 150, y); spaced(x, 0); y += 56; x.font = `400 40px ${SANS}`; x.fillStyle = INK2();
-  [A.Q.helps[0], A.F.helps].forEach(t => { wrap(x, t, 700).forEach((l, i) => { if (i === 0) sparkle(x, 160, y - 14, 8, ink); x.fillText(l, 196, y); y += 54; }); y += 14; });
-  celestial(x, KIND[A.fk], SW_ - 160, 400, 40, ink); return c;
+  const [c, x] = storyBase(A); const ink = INK()
+  const left = 90, width = 900, pad = 72, top = 300, tx = left + pad, textW = width - pad * 2
+  /* lay out first, so the panel can be exactly as tall as its content */
+  x.font = `400 40px ${SANS}`; const body = wrap(x, `${sentence(A.Q.short)} ${sentence(A.F.short)}`, textW).slice(0, 6)
+  const helps = [A.Q.helps[0], A.F.helps].map((t) => wrap(x, t, textW - 36))
+  const labelY = top + 88, firstY = labelY + 128, accentY = firstY + 112, bodyY = accentY + 84
+  const helpLabelY = bodyY + (body.length - 1) * 54 + 80
+  let end = helpLabelY + 58; helps.forEach((ls) => { end += ls.length * 54 + 14 })
+  const bottom = Math.min(end + pad - 40, BAND_Y - TILE / 2 - 40)
+  x.save(); rr(x, left, top, width, bottom - top, 56); x.fillStyle = ctxState.dark ? 'rgba(0,0,0,0.5)' : 'rgba(255,255,255,0.5)'; x.fill(); x.strokeStyle = ctxState.dark ? 'rgba(255,255,255,0.5)' : 'rgba(255,255,255,0.85)'; x.lineWidth = 2; x.stroke(); x.restore()
+  x.textAlign = 'left'; x.textBaseline = 'alphabetic'; x.fillStyle = ink
+  x.font = `500 24px ${SANS}`; spaced(x, 5); x.fillText(ctxState.name ? ctxState.name.toUpperCase() + '’S AURA' : 'YOUR AURA', tx, labelY); spaced(x, 0)
+  /* the star sits inside the panel, on the inner padding, level with the label */
+  celestial(x, KIND[A.fk], left + width - pad - 24, labelY - 10, 30, ink)
+  x.font = `400 112px ${SERIF}`; x.fillText(A.first, tx, firstY); x.font = `italic 400 112px ${SERIF}`; x.fillText(A.accent, tx, accentY)
+  x.font = `400 40px ${SANS}`; x.fillStyle = INK2(); let y = bodyY; body.forEach((l) => { x.fillText(l, tx, y); y += 54 })
+  x.font = `500 22px ${SANS}`; spaced(x, 5); x.fillStyle = ink; x.fillText('WHAT CAN HELP', tx, helpLabelY); spaced(x, 0)
+  y = helpLabelY + 58; x.font = `400 40px ${SANS}`; x.fillStyle = INK2()
+  helps.forEach((ls) => { ls.forEach((l, i) => { if (i === 0) sparkle(x, tx + 10, y - 14, 8, ink); x.fillText(l, tx + 36, y); y += 54 }); y += 14 })
+  bottomBand(x); return c
 }
+
 export function pageAngel(A: Aura): HTMLCanvasElement {
-  const [c, x] = storyBase(A); const ink = '#1c1f1d';
-  const gx = 140, gy = 330, gw = 800, gh = 1100;
-  x.save(); rr(x, gx, gy, gw, gh, 10); x.fillStyle = '#f6f4ec'; x.shadowColor = 'rgba(30,20,50,0.3)'; x.shadowBlur = 50; x.shadowOffsetY = 20; x.fill(); x.restore();
-  x.save(); rr(x, gx + 30, gy + 30, gw - 60, gh - 250, 4); x.clip();
-  const g = x.createRadialGradient(gx + gw / 2, gy + gh * 0.72, 0, gx + gw / 2, gy + gh * 0.72, gw * 0.95);
-  g.addColorStop(0, A.pal1[2]); g.addColorStop(0.24, A.pal1[0]); g.addColorStop(0.46, A.pal1[1]); g.addColorStop(0.68, A.pal2[0]); g.addColorStop(1, tint(A.pal2[2], 0.5)); x.fillStyle = g; x.fillRect(gx, gy, gw, gh);
-  grain(x, SW_, SH_, 0.2, 'overlay'); x.restore();
-  x.fillStyle = ink; x.textAlign = 'left'; x.font = `400 150px ${SERIF}`; spaced(x, -3); x.fillText(A.A.num, gx + 30, gy + gh - 44); spaced(x, 0);
-  x.textAlign = 'right'; x.font = `400 34px ${SERIF}`; spaced(x, 2); x.fillText(A.A.meaning.toUpperCase(), gx + gw - 30, gy + gh - 48); spaced(x, 0);
-  x.textAlign = 'center'; x.font = `400 60px ${SERIF}`; x.fillStyle = INK(); let y = gy + gh + 110; wrap(x, ctxState.name ? ctxState.name + ', ' + A.A.msg.charAt(0).toLowerCase() + A.A.msg.slice(1) : A.A.msg, 800).slice(0, 4).forEach(l => { x.fillText(l, SW_ / 2, y); y += 70; });
-  return c;
+  const [c, x] = storyBase(A); const ink = '#1c1f1d'
+  const gx = 160, gy = 300, gw = 760, gh = 740
+  x.save(); rr(x, gx, gy, gw, gh, 10); x.fillStyle = '#f6f4ec'; x.shadowColor = 'rgba(30,20,50,0.3)'; x.shadowBlur = 50; x.shadowOffsetY = 20; x.fill(); x.restore()
+  x.save(); rr(x, gx + 30, gy + 30, gw - 60, gh - 230, 4); x.clip()
+  const g = x.createRadialGradient(gx + gw / 2, gy + gh * 0.7, 0, gx + gw / 2, gy + gh * 0.7, gw * 0.95)
+  g.addColorStop(0, A.pal1[2]); g.addColorStop(0.24, A.pal1[0]); g.addColorStop(0.46, A.pal1[1]); g.addColorStop(0.68, A.pal2[0]); g.addColorStop(1, tint(A.pal2[2], 0.5)); x.fillStyle = g; x.fillRect(gx, gy, gw, gh)
+  grain(x, SW_, SH_, 0.2, 'overlay'); x.restore()
+  x.fillStyle = ink; x.textAlign = 'left'; x.font = `400 140px ${SERIF}`; spaced(x, -3); x.fillText(A.A.num, gx + 30, gy + gh - 44); spaced(x, 0)
+  x.textAlign = 'right'; x.font = `400 32px ${SERIF}`; spaced(x, 2); x.fillText(A.A.meaning.toUpperCase(), gx + gw - 30, gy + gh - 48); spaced(x, 0)
+  /* the message fits above the bottom band: 3 lines at 46 px, or 4 at 40 px, with an ellipsis if it is longer */
+  const msg = ctxState.name ? ctxState.name + ', ' + A.A.msg.charAt(0).toLowerCase() + A.A.msg.slice(1) : A.A.msg
+  x.textAlign = 'center'; x.fillStyle = INK()
+  let size = 46, step = 58, lines: string[]
+  x.font = `400 ${size}px ${SERIF}`; lines = balanced(x, msg, 800)
+  if (lines.length > 3) { size = 40; step = 50; x.font = `400 ${size}px ${SERIF}`; lines = balanced(x, msg, 820) }
+  if (lines.length > 4) { lines = lines.slice(0, 4); lines[3] = lines[3].replace(/[\s,.;:]*\S*$/, '') + '…' }
+  let y = gy + gh + 90; lines.forEach((l) => { x.fillText(l, SW_ / 2, y); y += step })
+  bottomBand(x); return c
 }
