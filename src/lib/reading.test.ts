@@ -99,7 +99,7 @@ describe('every line of the reading matches the person', () => {
   })
 
   it('names the colour actually used as the main colour on the card', () => {
-    for (const { p, r } of all) expect(r.why.some((l) => l.includes(`Your main colour is ${colourFamily(p.pal1[0]).name}`))).toBe(true)
+    for (const { p, r } of all) expect(r.why.some((l) => l.includes(`Your main colour, ${colourFamily(p.pal1[0]).name},`))).toBe(true)
   })
 
   it('uses the map line that matches where the person tapped', () => {

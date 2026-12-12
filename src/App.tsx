@@ -38,10 +38,16 @@ export default function App() {
   const [aura, setAura] = useState<Aura | null>(null)
   const [photo, setPhoto] = useState<HTMLCanvasElement | null>(null)
   const [serial, setSerial] = useState('')
+  const [total, setTotal] = useState('')
   /* One anonymous request per reading: it sends nothing and gets back the next number. */
   const takeNumber = useCallback(async () => {
     if (!COUNTER_URL) return
     try { const r = await fetch(COUNTER_URL, { method: 'POST', signal: AbortSignal.timeout(5000) }); const j = await r.json(); if (Number.isInteger(j.n)) setSerial(pad(j.n).padStart(4, '0')) } catch { /* no number this time */ }
+  }, [])
+  /* On load, show the current count (read only, adds nothing). The person's own number replaces it when they finish. */
+  useEffect(() => {
+    if (!COUNTER_URL) return
+    fetch(COUNTER_URL, { signal: AbortSignal.timeout(5000) }).then((r) => r.json()).then((j) => { if (Number.isInteger(j.n)) setTotal(pad(j.n).padStart(4, '0')) }).catch(() => { /* keep the dashes */ })
   }, [])
   ctxState.serial = serial; ctxState.appName = C.appName; ctxState.photo = photo; ctxState.name = name
   const nm = (s: string) => (name ? s.replace(/([.?!])$/, `, ${name}$1`) : s)
@@ -88,7 +94,7 @@ export default function App() {
       <Background colors={colors} dark={dark} />
       <div aria-hidden className="edge-label pointer-events-none fixed inset-0 z-[1] text-ink" style={{ fontSize: 12, letterSpacing: '0.24em', textTransform: 'uppercase' }}>
         <div className="absolute inset-x-4 top-[max(18px,env(safe-area-inset-top))] flex justify-between transition-opacity duration-200" style={{ opacity: edges.top ? 0 : 1 }}><span className="flex items-center gap-2"><Glint h={13} />{C.appName}</span><span>{date}</span></div>
-        <div className="absolute inset-x-4 bottom-[max(14px,env(safe-area-inset-bottom))] flex items-end justify-between transition-opacity duration-200" style={{ opacity: edges.bottom ? 0 : 1 }}>{step !== 'quiz' && step !== 'loading' && <span className="counter-label"><span className="hidden min-[480px]:inline">Aura </span>no. {serial || '––––'}</span>}</div>
+        <div className="absolute inset-x-4 bottom-[max(14px,env(safe-area-inset-bottom))] flex items-end justify-between transition-opacity duration-200" style={{ opacity: edges.bottom ? 0 : 1 }}>{step !== 'quiz' && step !== 'loading' && <span className="counter-label"><span className="hidden min-[480px]:inline">Aura </span>no. {serial || total || '––––'}</span>}</div>
       </div>
       <EdgeCtx.Provider value={setEdges}>
       <main className="fixed inset-0 z-10">
@@ -123,7 +129,7 @@ export default function App() {
           {step === 'quiz' && <Quiz key="quiz" name={name} idx={idx} answers={answers} tone={colors[1]} onPick={pick} />}
           {step === 'photo' && aura && <PhotoStep key="photo" title={nm(copy.photoTitle)} onPhoto={toResult} onSkip={() => toResult(null)} />}
           {step === 'result' && aura && <Result key="result" serial={serial} name={name} aura={aura} photo={photo} onNext={() => go('details')} />}
-          {step === 'details' && aura && <Details key="details" aura={aura} name={name} onNext={() => go('angel')} />}
+          {step === 'details' && aura && <Details key="details" aura={aura} name={name} tap={mapPos} onNext={() => go('angel')} />}
           {step === 'angel' && aura && <Angel key="angel" aura={aura} name={name} onNext={() => go('share')} />}
           {step === 'share' && aura && <Share key="share" aura={aura} photo={photo} dark={dark} onDone={() => go('return')} />}
           {step === 'return' && <Return key="return" text={copy.returnText} bye={ps(copy.returnBye)} onAgain={() => { setAura(null); setAuraCols(null); setPhoto(null); setSerial(''); setName(''); go('welcome') }} />}

@@ -9,7 +9,7 @@ async def run(scheme):
         b=await p.chromium.launch(args=['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--enable-webgl'])
         ctx=await b.new_context(viewport={'width':390,'height':844},device_scale_factor=2,color_scheme=scheme,accept_downloads=True)
         pg=await ctx.new_page(); errs=[]
-        await pg.route('https://counter.test/**', lambda r: r.fulfill(status=200, headers={'access-control-allow-origin':'*','content-type':'application/json'}, body='{"n":42}'))
+        await pg.route('**/v1/counter', lambda r: r.fulfill(status=200, headers={'access-control-allow-origin':'*','content-type':'application/json'}, body='{"n":42}'))  # never touch the live counter in tests
         pg.on('pageerror',lambda e:errs.append('PAGE '+str(e))); pg.on('console',lambda m: errs.append(m.text) if m.type=='error' else None)
         await pg.goto((ROOT/'dist'/'index.html').as_uri()); await pg.wait_for_timeout(2600)
         S=str(ROOT/'shots')+f'/{scheme}-'

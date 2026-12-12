@@ -2,7 +2,11 @@ import { useEffect, useRef, useState } from 'react'
 import { motion } from 'motion/react'
 import C from '../content.json'
 import type { Aura } from '../lib/score'
-import { buildReading, isNone } from '../lib/reading'
+import { buildReading, isNone, nearMiddle } from '../lib/reading'
+import { word } from '../lib/score'
+import MapCompare from '../parts/MapCompare'
+import TraitScale from '../parts/TraitScale'
+import type { MapPos } from '../parts/MoodMap'
 import { renderCard, tint } from '../lib/canvas'
 import Glint from '../parts/Glint'
 import Celestial, { FLAVOR_KIND, KIND } from '../parts/Celestial'
@@ -34,7 +38,7 @@ export function Result({ aura, photo, serial, name, onNext }: { name: string; se
   )
 }
 
-export function Details({ aura, name, onNext }: { aura: Aura; name: string; onNext: () => void }) {
+export function Details({ aura, name, tap, onNext }: { aura: Aura; name: string; tap: MapPos | null; onNext: () => void }) {
   const { Q, F } = aura
   const R = buildReading(aura)
   const stagger = (i: number) => ({ initial: { opacity: 0, y: 8 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.4, delay: 0.1 + i * 0.08, ease: [0.23, 1, 0.32, 1] as const } })
@@ -46,7 +50,6 @@ export function Details({ aura, name, onNext }: { aura: Aura; name: string; onNe
         <h3 className="title flex items-center gap-3"><Celestial kind={KIND[aura.p]} h={22} />{copy.nowHeading}</h3>
         {R.top && <p>{R.top}</p>}
         <p>{R.now}</p>
-        {R.map && <p>{R.map}</p>}
         {(R.level || R.under) && <p>{[R.level, R.under].filter(Boolean).join(' ')}</p>}
         <h3>{copy.helpsHeading}</h3>
         <ul>{Q.helps.map((t) => <li key={t}>{t}</li>)}</ul>
@@ -57,8 +60,9 @@ export function Details({ aura, name, onNext }: { aura: Aura; name: string; onNe
       <motion.div {...stagger(1)} className="sec panel mt-5">
         <h3 className="title flex items-center gap-3"><Celestial kind={FLAVOR_KIND[aura.fk]} h={22} />{copy.youHeading}</h3>
         <p>{F.you}</p>
-        <p>{R.e}</p>
-        <p>{R.o}</p>
+        {/* The "near the middle" note goes under a scale only when that score alone is near the middle; when both are, the one combined line in "What this entails" says it. */}
+        <TraitScale low={word('in')} high={word('out')} score={aura.eSum} text={R.e} note={nearMiddle(aura.eSum) && !nearMiddle(aura.oSum) ? C.traits.near : undefined} />
+        <TraitScale low={word('gnd')} high={word('img')} score={aura.oSum} text={R.o} note={nearMiddle(aura.oSum) && !nearMiddle(aura.eSum) ? C.traits.near : undefined} />
         <h3>{copy.helpsHeading}</h3>
         <ul><li>{F.helps}</li></ul>
         <h3>{copy.watchHeading}</h3>
@@ -66,6 +70,8 @@ export function Details({ aura, name, onNext }: { aura: Aura; name: string; onNe
       </motion.div>
       <motion.div {...stagger(2)} className="sec panel mt-5">
         <h3 className="title flex items-center gap-3"><Glint h={22} />{copy.whyHeading}</h3>
+        <MapCompare aura={aura} tap={tap} />
+        {R.map && <p>{R.map}</p>}
         {R.why.map((t) => <p key={t}>{t}</p>)}
         <h3>{copy.basisHeading}</h3>
         <p className="small">{C.basis.now}</p>
