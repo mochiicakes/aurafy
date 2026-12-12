@@ -4,31 +4,31 @@
     "loadingLabel": "Loading",
     "welcomeTag": "Your aura, today",
     "welcomeTitle": "A reading for this moment",
-    "welcomeText": "Answer 12 feeling words and 10 statements. Then, a photo: take one on the spot or upload one.",
+    "welcomeText": "Rate 12 feeling words for how you feel right now, then reflect on 10 statements about how you usually move through the world. Add a photo at the end to frame your aura.",
     "welcomeButton": "Begin",
     "explainTag": "How it works",
     "explainTitle": "Here's what we'll do",
     "explainSteps": [
-      "Tap the mood map and rate 12 words for right now.",
-      "Answer 10 statements about how you generally are. Then, a photo, taken on the spot or uploaded.",
-      "See your aura reading, colour and angel number."
+      "Tap the mood map and rate 12 words for how you feel right now.",
+      "Answer 10 statements about your usual tendencies, then take or upload a photo.",
+      "Explore your aura reading, colour layers and angel number."
     ],
-    "explainNote": "Your answers shape the reading. Colours, archetypes and numbers are creative interpretations, not science.",
+    "explainNote": "Your answers shape the reading. Colours, archetypes and numbers are creative interpretations for self-reflection, not science.",
     "explainButton": "Continue",
-    "readyTitle": "Ready?",
-    "readyText": "Take a moment{, name}. There are no wrong answers.",
+    "readyTitle": "Ready to check in?",
+    "readyText": "Take a slow breath{, name}. Answer honestly based on what feels true right now.",
     "readyButton": "Start",
     "quizBack": "Back",
     "partMood": "The Now",
     "partYou": "Who I am",
     "photoTag": "Photo",
-    "photoTitle": "Add your photo",
-    "photoText": "Your photo appears only inside the aura image. It stays on your phone and does not affect your result.",
+    "photoTitle": "Frame your aura",
+    "photoText": "Your photo sits inside your aura image as a personal keepsake. It stays strictly on your device and never changes your reading.",
     "photoCamera": "Take a photo",
     "photoCapture": "Capture",
     "photoUpload": "Upload a photo",
     "photoSkip": "Continue without a photo",
-    "photoDenied": "Camera unavailable. You can upload a photo instead.",
+    "photoDenied": "Camera unavailable. You can upload a photo from your device instead.",
     "resultTag": "Your aura is ready",
     "resultButton": "Read my aura",
     "detailsTag": "Your reading",
@@ -39,10 +39,10 @@
     "basisHeading": "You hold the pen",
     "detailsButton": "Continue",
     "angelTag": "A number for reflection",
-    "angelLabel": "Your angel number and divine guidance",
+    "angelLabel": "Your angel number and reflection",
     "angelButton": "Continue",
-    "shareTag": "Share",
-    "shareTitle": "Preview your aura",
+    "shareTag": "Save & Share",
+    "shareTitle": "Keep your aura",
     "shareModes": [
       "Image only",
       "Image with a line",
@@ -51,33 +51,33 @@
     "shareButton": "Share",
     "downloadButton": "Download",
     "shareFinish": "Done",
-    "shareNoSupport": "Sharing isn't supported here, so your image was downloaded.",
-    "shareNoSupportMany": "Sharing isn't supported here, so your images were downloaded.",
+    "shareNoSupport": "Direct sharing isn't supported here, so your image has been saved to your device.",
+    "shareNoSupportMany": "Direct sharing isn't supported here, so your images have been saved to your device.",
     "returnTag": "Come back anytime",
-    "returnText": "Your feelings can change. Return whenever you want another snapshot.",
+    "returnText": "Your inner weather shifts from day to day. Return whenever you want another quiet check-in.",
     "returnButton": "Start again",
     "sourcesLabel": "Sources",
     "mapTag": "Check in",
-    "mapTitle": "Where are you right now?",
-    "mapText": "Tap the place closest to how you feel. Your tap helps break a tie between mood groups.",
+    "mapTitle": "Where are you landing right now?",
+    "mapText": "Tap the spot on the map that feels closest to your current headspace. If two mood groups tie, your tap guides the reading.",
     "mapTop": "Energised",
     "mapBottom": "Calm",
     "mapLeft": "Unpleasant",
     "mapRight": "Pleasant",
     "mapButton": "Continue",
-    "dialHint": "Drag the glow or tap a spot to choose your rating.",
-    "dialAria": "Choose how much, from not at all to extremely",
+    "dialHint": "Slide the glow or tap a point to choose how strongly you feel this.",
+    "dialAria": "Choose intensity, from not at all to extremely",
     "nameTitle": "What should we call you?",
-    "nameText": "Add a nickname for your reading, or skip this step. It's printed under your aura image, and it isn't saved or sent anywhere.",
-    "namePlaceholder": "Nickname",
+    "nameText": "Add a name or nickname to print beneath your aura, or skip ahead. Nothing is stored or sent anywhere.",
+    "namePlaceholder": "Name or nickname",
     "nameButton": "Continue",
     "nameSkip": "Skip",
     "introNowTitle": "The Now",
-    "introNowText": "First{, name}, rate 12 words for how you feel at this moment.",
-    "introNowNote": "This is a snapshot of now, not a description of who you are.",
+    "introNowText": "First{, name}, rate 12 words based on what is present in your body and mind right now.",
+    "introNowNote": "This captures your current moment, not who you are forever.",
     "introYouTitle": "Who I am",
-    "introYouText": "Next{, name}, consider 10 statements about how you generally are.",
-    "introYouNote": "Think about most days, even if today feels different.",
+    "introYouText": "Next{, name}, reflect on 10 statements about how you usually show up on an ordinary day.",
+    "introYouNote": "Think about your baseline across most weeks, even if today feels unusual.",
     "introButton": "Continue",
     "shareBgLabel": "Background",
     "shareLight": "Light",
@@ -87,16 +87,17 @@
     "dockContact": "Contact",
     "close": "Close",
     "aboutText": [
-      "Your answers shape the reading. Colours, archetypes and numbers are creative interpretations, not science.",
-      "Your photo stays on your phone, appears only inside your aura image and does not affect the result.",
-      "Please keep in mind that Aura-fy serves as guidance alone, and should not be used for medical nor scientific means."
+      "Your answers shape the reading. Colours, archetypes and numbers are creative interpretations for self-reflection, not science.",
+      "Your photo stays on your device, appears only inside your aura image and does not affect your result.",
+      "Aura-fy is designed for personal reflection and guidance alone, and should never replace medical or clinical care."
     ],
-    "explainTitleNamed": "Hello, {name}. Here's what we'll do",
+    "explainTitleNamed": "Welcome, {name}. Here's what we'll do",
     "counterOff": "Aura no. ––––",
-    "returnBye": "See you another time{, name}.",
-    "whyHeading": "What this entails"
+    "returnBye": "Until next time{, name}.",
+    "whyHeading": "What this entails",
+    "nowNone": "You rated every feeling word \"Not at all\", so no single mood stood out. That can point to a flat, neutral or hard-to-name moment, which is worth noticing too."
   },
-  "moodIntro": "Right now, how much do you feel…",
+  "moodIntro": "Right now, in this moment, how strongly do you feel…",
   "moodScale": [
     "Not at all",
     "Slightly",
@@ -154,63 +155,63 @@
       "quad": "LN"
     }
   ],
-  "youIntro": "Describe yourself as you generally are.",
+  "youIntro": "Thinking about most days, how true is this for you?",
   "youScale": [
-    "Very inaccurate",
-    "Moderately inaccurate",
-    "Neither",
-    "Moderately accurate",
-    "Very accurate"
+    "Very untrue",
+    "Somewhat untrue",
+    "Neutral",
+    "Somewhat true",
+    "Very true"
   ],
   "youItems": [
     {
       "axis": "E",
-      "q": "I feel comfortable around people.",
+      "q": "I feel at ease when I am around other people.",
       "rev": false
     },
     {
       "axis": "O",
-      "q": "I have a vivid imagination.",
+      "q": "I have a vivid, active imagination.",
       "rev": false
     },
     {
       "axis": "E",
-      "q": "I start conversations.",
+      "q": "I naturally start conversations.",
       "rev": false
     },
     {
       "axis": "O",
-      "q": "I am full of ideas.",
+      "q": "My mind is constantly generating new ideas.",
       "rev": false
     },
     {
       "axis": "E",
-      "q": "I don't mind being the center of attention.",
+      "q": "I feel comfortable being the center of attention.",
       "rev": false
     },
     {
       "axis": "O",
-      "q": "I love to think up new ways of doing things.",
+      "q": "I enjoy coming up with fresh ways to do things.",
       "rev": false
     },
     {
       "axis": "E",
-      "q": "I don't talk a lot.",
+      "q": "I tend to be quiet around others.",
       "rev": true
     },
     {
       "axis": "O",
-      "q": "I am not interested in abstract ideas.",
+      "q": "Abstract concepts and theories rarely hold my interest.",
       "rev": true
     },
     {
       "axis": "E",
-      "q": "I keep in the background.",
+      "q": "I prefer staying in the background rather than standing out.",
       "rev": true
     },
     {
       "axis": "O",
-      "q": "I do not have a good imagination.",
+      "q": "I do not consider myself particularly imaginative.",
       "rev": true
     }
   ],
@@ -218,7 +219,7 @@
     "HP": {
       "name": "Radiant",
       "corner": "pleasant and energised",
-      "tagline": "Room to begin",
+      "tagline": "Ready to move forward",
       "pal": [
         "#FFB347",
         "#FF7A59",
@@ -226,23 +227,24 @@
       ],
       "short": "Pleasant feelings and energy lead this snapshot.",
       "about": "Interested, Active and Strong make up this group.",
-      "now": "Your answers give this group the highest score. You may have more room to begin something now.",
+      "now": "Your answers show strong upward momentum right now. You have the clarity and drive to take action on what matters to you.",
       "undertone": "a lift of interest or energy",
       "helps": [
-        "Choose one thing to begin.",
-        "Share an idea with someone if you want to.",
-        "Leave space before adding another plan."
+        "Choose one priority to begin right away.",
+        "Follow through on what genuinely excites you.",
+        "Leave breathing room before taking on another commitment."
       ],
       "watch": [
-        "Saying yes before checking your time.",
-        "Mistaking a good moment for an obligation to do more."
+        "Saying yes before checking your time and energy.",
+        "Feeling pressured to do everything at once just because you feel good."
       ],
-      "care": "An energetic moment can still include a need for rest."
+      "care": "Even an energetic day works best when you pace yourself.",
+      "nowSoft": "Your answers lean pleasant and energised right now, without being strongly one-sided. There may be some room to begin something that matters to you."
     },
     "HN": {
       "name": "Blazing",
       "corner": "unpleasant and energised",
-      "tagline": "A charged moment",
+      "tagline": "High tension and restlessness",
       "pal": [
         "#E8267A",
         "#FF5A36",
@@ -250,23 +252,24 @@
       ],
       "short": "Unpleasant feelings and energy lead this snapshot.",
       "about": "Anxious, Irritable and Guilty make up this group.",
-      "now": "Your answers give this group the highest score. Even a small decision may feel harder to leave alone right now.",
+      "now": "Your answers show a lot of internal heat and restlessness right now. Even minor decisions can feel heavier when your nerves are on edge.",
       "undertone": "a charged edge",
       "helps": [
-        "Pause before replying to a difficult message.",
-        "Step away from one source of noise for a moment.",
-        "Name the next decision that can wait."
+        "Pause before replying to a stressful message.",
+        "Step away from one source of noise or pressure.",
+        "Set your boundaries and your priorities straight."
       ],
       "watch": [
-        "Treating every urgent feeling as an urgent task.",
-        "Taking a brief reply as a full explanation."
+        "Treating every stressful feeling like an emergency.",
+        "Reading too much into someone's short reply."
       ],
-      "care": "A charged moment can change without needing an immediate answer."
+      "care": "High tension usually eases once you give yourself space to cool down.",
+      "nowSoft": "Your answers show some tension and restlessness right now, at a milder level. Small things may still feel a little heavier than usual."
     },
     "LP": {
       "name": "Serene",
       "corner": "pleasant and calm",
-      "tagline": "Room to settle",
+      "tagline": "Grounded and at ease",
       "pal": [
         "#2EC4B6",
         "#4F8BFF",
@@ -274,23 +277,24 @@
       ],
       "short": "Pleasant and calm feelings lead this snapshot.",
       "about": "Calm, Placid and Content make up this group.",
-      "now": "Your answers give this group the highest score. There may be room to notice what is already working.",
+      "now": "Your answers show a steady, peaceful baseline right now. You are in a good place to appreciate what is already working without rushing.",
       "undertone": "a quieter ease",
       "helps": [
-        "Give a pleasant task a little room.",
-        "Notice one part of the day you would keep.",
-        "Choose a comfortable stopping point."
+        "Give a meaningful task your unhurried attention.",
+        "Notice one part of your day that feels genuinely good.",
+        "Stop while things feel balanced instead of pushing past your limit."
       ],
       "watch": [
-        "Letting a useful conversation wait indefinitely.",
-        "Assuming a calm moment must stay this way."
+        "Putting off an important conversation just to keep the peace.",
+        "Expecting every single day to feel this effortless."
       ],
-      "care": "Calm can be useful without having to last."
+      "care": "Peace of mind is meant to be enjoyed while it is here.",
+      "nowSoft": "Your answers lean calm and settled right now, in a quieter way. There may be room to notice what is already working."
     },
     "LN": {
       "name": "Veiled",
       "corner": "unpleasant and calm",
-      "tagline": "A quieter moment",
+      "tagline": "Low energy and heavy hearted",
       "pal": [
         "#6C4DD9",
         "#3B3F9E",
@@ -298,24 +302,25 @@
       ],
       "short": "Unpleasant and low-energy feelings lead this snapshot.",
       "about": "Bored, Sad and Tired make up this group.",
-      "now": "Your answers give this group the highest score. Something small may take more effort right now, and that is a snapshot rather than an identity.",
+      "now": "Your answers show that your battery is running low right now. Everyday tasks naturally feel heavier when you are drained, and that is okay.",
       "undertone": "a quieter, heavier note",
       "helps": [
-        "Choose one small task or choose to rest.",
-        "Ask someone you trust for company if you want it.",
-        "Make the next task easier to start."
+        "Pick one simple task or allow yourself to rest properly.",
+        "Reach out to someone you trust if you want quiet company.",
+        "Lower the bar on what needs to get done today."
       ],
       "watch": [
-        "Expecting your usual pace from this moment.",
-        "Reading one difficult day as the whole story."
+        "Demanding your usual pace when you are already exhausted.",
+        "Treating one hard day like a permanent state."
       ],
-      "care": "If this feeling stays for weeks or gets hard to carry, talk to a doctor, a counsellor or a local crisis line."
+      "care": "If this heaviness lingers for weeks or feels too hard to carry alone, reach out to a doctor, a counsellor or a local support line.",
+      "nowSoft": "Your answers lean low on energy right now, at a milder level. It is okay to go a little easier on yourself today."
     }
   },
   "intensity": {
-    "high": "The leading group scored high in this snapshot.",
-    "mid": "The leading group scored in the middle range.",
-    "low": "The leading group scored low, so no mood group was strongly rated."
+    "high": "These feelings came through strongly in your answers, giving this snapshot a clear emotional center.",
+    "mid": "These feelings showed up at a steady, moderate level rather than overwhelming everything else.",
+    "low": "None of the feeling groups stood out strongly, pointing to a subtle or low-key moment."
   },
   "nowLines": {
     "top": "You rated {words} highest.",
@@ -332,212 +337,212 @@
       "mid": "Your imagination score is {score} out of 25, in the middle band. Your answers show a mix across the statements.",
       "high": "Your imagination score is {score} out of 25, in the higher band. Your answers lean toward imaginative ideas, though this need not fit every situation."
     },
-    "near": "This score is close to the middle; on another day you could land on the other side."
+    "near": "This score sits right near the middle, meaning your approach shifts naturally depending on who you are with and what the day asks of you."
   },
   "flavors": {
     "out-img": {
       "name": "Spark",
-      "short": "People and possibilities",
-      "you": "Your answers lean outgoing and imaginative. On most days, talking through a possibility may help you give it shape.",
-      "helps": "A conversation may give an idea a useful next step.",
-      "watch": "A promising idea can become another commitment before you have time for it."
+      "short": "Social, curious and expressive",
+      "you": "Your answers lean outgoing and imaginative. On most days, people and fresh possibilities tend to bring your energy to life, and talking things out helps.",
+      "helps": "Expressing what is on your mind helps turn instinct into momentum.",
+      "watch": "Saying yes to too many exciting directions before checking your capacity."
     },
     "out-gnd": {
       "name": "Hearth",
-      "short": "People and the tangible",
-      "you": "Your answers lean outgoing and practical. On most days, a conversation about what can be done may feel useful.",
-      "helps": "A shared task can turn discussion into something concrete.",
-      "watch": "A quick solution may leave an idea unexplored."
+      "short": "Warm, direct and action-oriented",
+      "you": "Your answers lean outgoing and practical. On most days, you may connect with people through practical action and honest conversation, and feel best when things are clear and moving forward.",
+      "helps": "Focusing on what can be built or resolved right now creates clarity.",
+      "watch": "Jumping straight into fixing mode before letting the full picture settle."
     },
     "in-img": {
       "name": "Moon",
-      "short": "Space for possibilities",
-      "you": "Your answers lean reserved and imaginative. On most days, you may prefer to give an idea room before sharing it.",
-      "helps": "A little space can help an unfinished idea develop.",
-      "watch": "An idea kept private may miss a useful response."
+      "short": "Reflective, intuitive and inward",
+      "you": "Your answers lean reserved and imaginative. On most days, quiet time may give your intuition and imagination the space they need to become clear.",
+      "helps": "Uninterrupted quiet lets your inner voice surface without outside noise.",
+      "watch": "Getting caught in endless overthinking instead of trusting your gut."
     },
     "in-gnd": {
       "name": "Root",
-      "short": "Space and the tangible",
-      "you": "Your answers lean reserved and practical. On most days, you may prefer to see the next concrete step before speaking.",
-      "helps": "A clear next step can make a task easier to approach.",
-      "watch": "A familiar approach can leave a new option untested."
+      "short": "Steady, private and pragmatic",
+      "you": "Your answers lean reserved and practical. On most days, personal space, clear priorities and dependable routines may help you feel steady.",
+      "helps": "Taking one deliberate step at a time builds quiet, lasting confidence.",
+      "watch": "Holding onto an old routine when your boundaries really need resetting."
     }
   },
   "basis": {
-    "now": "The feeling words come from the Hedonic and Arousal Affect Scale (Roca et al., 2023). They sit on the mood map by Russell (1980), which describes feelings by how pleasant they are and how much energy they carry.",
-    "you": "The statements come from the International Personality Item Pool, a public-domain set used in personality research. They measure two of the Big Five traits: being outgoing, and imagination.",
-    "ours": "The aura names, colours, flavour names and advice are our own writing."
+    "now": "The feeling words come from the Hedonic and Arousal Affect Scale (Roca et al., 2023), mapped onto Russell's (1980) circumplex model of pleasantness and energy.",
+    "you": "The personality statements are adapted from the International Personality Item Pool (Goldberg et al., 2006), reflecting two core Big Five dimensions: extraversion and openness to experience.",
+    "ours": "The aura names, colour interpretations, numerological pairings and reflection prompts are original creative writing designed for personal introspection."
   },
   "auras": {
     "HP-out-img": {
       "num": "1111",
       "meaning": "Awakening",
-      "msg": "Awakening can mean noticing an idea before deciding what to do with it.",
-      "reveal": "An open conversation meets a moment with room to begin.",
-      "why": "Your Interested, Active and Strong group led your mood scores, and your usual-style scores fell on the outgoing and imaginative sides. The aura, colour and number add creative symbolism, not a scientific conclusion.",
-      "reflect": "Which idea would become clearer if someone else heard it?",
-      "next": "Offer one unfinished idea to someone you trust.",
-      "share": "Share a new idea with someone you trust."
+      "msg": "Your energy is high, open and ready to move. Awakening happens when you stop overthinking a vision and finally act on it.",
+      "reveal": "You have the outward energy and creative spark to turn a personal vision into real momentum right now.",
+      "why": "Your answers show high, pleasant energy right now and lean outgoing and imaginative, so exploring new possibilities with others may feel natural. In numerology, 1111 signals alignment and initiating a fresh chapter.",
+      "reflect": "What have you been waiting for permission to start?",
+      "next": "Pick one bold move today and follow through before second-guessing yourself. Sometimes, you just have to get into it.",
+      "share": "You are ready to start what you have been waiting on."
     },
     "HP-out-gnd": {
       "num": "333",
-      "meaning": "Support",
-      "msg": "Support can be as simple as letting someone see the first step.",
-      "reveal": "A shared task meets a moment that feels ready to move.",
-      "why": "Your Interested, Active and Strong group led your mood scores, and your usual-style scores fell on the outgoing and practical sides. The aura, colour and number add creative symbolism, not a scientific conclusion.",
-      "reflect": "What useful thing would be more enjoyable to do together?",
-      "next": "Invite someone to join one small task.",
-      "share": "Pick a small task to do together."
+      "meaning": "Growth in Action",
+      "msg": "You have the warmth and drive to turn plans into something real. Speak up, pitch in and shape the spaces around you with intention.",
+      "reveal": "Your high energy pairs with a practical, outward drive to build and express something meaningful.",
+      "why": "Your answers show high, pleasant energy right now and lean outgoing and practical, so turning plans into something real with others may feel natural. In numerology, 333 is linked with growth, encouragement and bringing plans into tangible form.",
+      "reflect": "Where have you been holding back your voice or creative instinct?",
+      "next": "Channel your energy into building, fixing or finishing something real today. Make it exist first, make it better later.",
+      "share": "Your voice and presence carry weight when you show up fully."
     },
     "HP-in-img": {
       "num": "1212",
       "meaning": "Self-Discovery",
-      "msg": "Self-discovery can begin with noticing which ideas hold your attention.",
-      "reveal": "A private possibility has room to grow in this bright moment.",
-      "why": "Your Interested, Active and Strong group led your mood scores, and your usual-style scores fell on the reserved and imaginative sides. The aura, colour and number add creative symbolism, not a scientific conclusion.",
-      "reflect": "Which idea feels worth exploring before you explain it?",
-      "next": "Give one idea a few quiet minutes.",
-      "share": "Give yourself time to play with a new idea."
+      "msg": "You thrive when you give your inner world room to breathe. Pay close attention to what genuinely fascinates you when no one else is watching.",
+      "reveal": "Your spirit feels bright and energised, while your reserved side wants quiet space to explore what inspires you.",
+      "why": "Your answers show bright energy right now and lean reserved and imaginative, so you may prefer exploring ideas in your own space before letting anyone in. In numerology, 1212 bridges inner curiosity with personal alignment.",
+      "reflect": "Which quiet interest keeps returning to you when you are alone?",
+      "next": "Set aside an hour of uninterrupted solitude to follow your own thread.",
+      "share": "Trust the direction your curiosity is pulling you."
     },
     "HP-in-gnd": {
-      "num": "666",
-      "meaning": "Gratitude",
-      "msg": "Gratitude can be noticing a tool or routine that served you well.",
-      "reveal": "A clear next step meets a moment with energy to spare.",
-      "why": "Your Interested, Active and Strong group led your mood scores, and your usual-style scores fell on the reserved and practical sides. The aura, colour and number add creative symbolism, not a scientific conclusion.",
-      "reflect": "Which practical step feels satisfying to complete on your own?",
-      "next": "Choose one small step and finish it.",
-      "share": "Use your energy on one useful thing."
+      "num": "1234",
+      "meaning": "Momentum",
+      "msg": "You have the clarity and stamina to make real headway without rushing. Steady, deliberate effort can carry you further than frantic bursts.",
+      "reveal": "Your upbeat energy works best when channeled into clear, independent steps you can finish one by one.",
+      "why": "Your answers show upbeat energy right now and lean reserved and practical, so clear steps on your own terms may suit you best. In numerology, 1234 symbolizes step-by-step progress and ordered execution.",
+      "reflect": "What single priority would create the biggest relief once finished?",
+      "next": "Choose your most important task and see it through from start to finish.",
+      "share": "Small, deliberate steps are carrying you further than you think."
     },
     "HN-out-img": {
       "num": "555",
       "meaning": "Transformation",
-      "msg": "Transformation can begin with making room for more than one response.",
-      "reveal": "A busy moment meets a mind that often explores possibilities aloud.",
-      "why": "Your Anxious, Irritable and Guilty group led your mood scores, and your usual-style scores fell on the outgoing and imaginative sides. The aura, colour and number add creative symbolism, not a scientific conclusion.",
-      "reflect": "Which idea needs a pause before it becomes a plan?",
-      "next": "Let one idea sit before sharing it.",
-      "share": "Talk an idea through before deciding what to do."
+      "msg": "Restlessness is often your intuition telling you that an old routine has run its course. Use this friction to pivot rather than scattering your energy.",
+      "reveal": "Strong feelings are pushing you to break out of a stale routine and find a fresh way forward.",
+      "why": "Your answers show tension and restlessness right now and lean outgoing and imaginative, so you may want to talk or think your way out of it. In numerology, 555 signals major transition and releasing rigid control.",
+      "reflect": "Is there something from the past or an old habit you need to let go of?",
+      "next": "Pause before reacting and consciously choose a different response than usual.",
+      "share": "Discomfort can point to what is ready to change."
     },
     "HN-out-gnd": {
       "num": "1414",
       "meaning": "Inner Strength",
-      "msg": "Inner strength can include leaving a question open for now.",
-      "reveal": "A charged moment meets your usual interest in people and practical steps.",
-      "why": "Your Anxious, Irritable and Guilty group led your mood scores, and your usual-style scores fell on the outgoing and practical sides. The aura, colour and number add creative symbolism, not a scientific conclusion.",
-      "reflect": "Which conversation needs clarity rather than a quick solution?",
-      "next": "Draft one short reply and revisit it later.",
-      "share": "Ask someone to help you choose one next step."
+      "msg": "When tension rises around you, it is easy to start stressing out and trying to fix everything at once. True strength is knowing what is actually yours to carry.",
+      "reveal": "High stress is colliding with your instinct to step in, take responsibility and fix everything around you.",
+      "why": "Your answers show tension right now and lean outgoing and practical, which can make it tempting to take on everyone else's stress when things feel heated. In numerology, 1414 pairs self-mastery with grounded patience.",
+      "reflect": "What are you stressing out over right now that is not yours to fix?",
+      "next": "Step back from the noise, breathe deeply, and handle only what is within your means.",
+      "share": "Sometimes, all you need to do is ask or let go."
     },
     "HN-in-img": {
       "num": "999",
       "meaning": "Release",
-      "msg": "Release can mean allowing a thought to remain unfinished.",
-      "reveal": "A charged moment meets a style that gives ideas private space.",
-      "why": "Your Anxious, Irritable and Guilty group led your mood scores, and your usual-style scores fell on the reserved and imaginative sides. The aura, colour and number add creative symbolism, not a scientific conclusion.",
-      "reflect": "Which possibility would you set aside until you have more room?",
-      "next": "Put one unfinished idea somewhere you can return to.",
-      "share": "Write down one thought and leave it for later."
+      "msg": "Replaying difficult moments in your head will not change how they unfolded. Give yourself permission to close the chapter even without every answer.",
+      "reveal": "You are carrying pent-up frustration on the inside while your mind keeps replaying scenarios you cannot control.",
+      "why": "Your answers show tension right now and lean reserved and imaginative, so heavy feelings may stay inside and replay in your mind. In numerology, 999 represents completion, closure and letting go.",
+      "reflect": "What worry are you still carrying that you have no power to change tonight?",
+      "next": "Talk to a friend, write it down, and find peace.",
+      "share": "You do not have to carry everything alone and you don't have to do everything at once."
     },
     "HN-in-gnd": {
       "num": "444",
       "meaning": "Protection",
-      "msg": "Protection can be a boundary around the time you give a task.",
-      "reveal": "A charged moment meets your preference for space and concrete steps.",
-      "why": "Your Anxious, Irritable and Guilty group led your mood scores, and your usual-style scores fell on the reserved and practical sides. The aura, colour and number add creative symbolism, not a scientific conclusion.",
-      "reflect": "What small part of this situation is actually yours to choose?",
-      "next": "Set aside one decision that can wait.",
-      "share": "Give yourself a moment before tackling one task."
+      "msg": "Your energy is stretched thin because too many demands are competing for your attention. Put firm walls around your time before saying yes to anything else.",
+      "reveal": "Feeling overwhelmed is a direct sign that your personal space and boundaries need firmer protection.",
+      "why": "Your answers show tension right now and lean reserved and practical, so feeling pulled in too many directions can hit you hard. In numerology, 444 stands for stability, structure and protective boundaries.",
+      "reflect": "Where have you allowed your boundaries to slip recently?",
+      "next": "Set your boundaries and your priorities straight.",
+      "share": "Protecting your peace is never something to apologize for."
     },
     "LP-out-img": {
       "num": "222",
       "meaning": "Alignment",
-      "msg": "Alignment can be giving an idea the pace it deserves.",
-      "reveal": "A calm moment meets your usual appetite for shared possibilities.",
-      "why": "Your Calm, Placid and Content group led your mood scores, and your usual-style scores fell on the outgoing and imaginative sides. The aura, colour and number add creative symbolism, not a scientific conclusion.",
-      "reflect": "Which idea would be pleasant to explore without a deadline?",
-      "next": "Share a possibility without making it a plan.",
-      "share": "Swap ideas with someone, without making a plan."
+      "msg": "You do not have to force clarity or rush an outcome when things already feel settled. Let conversations and plans unfold at their natural pace.",
+      "reveal": "A peaceful mood lets your natural warmth and imagination flow effortlessly with the people around you.",
+      "why": "Your answers show a calm, pleasant mood right now and lean outgoing and imaginative, so warmth and ideas may flow with people without pressure. In numerology, 222 reflects harmony, patience and trust in timing.",
+      "reflect": "Where in your life can you afford to trust the timing instead of rushing?",
+      "next": "Let one conversation or plan unfold today without trying to steer it.",
+      "share": "Some things settle best when you stop forcing them."
     },
     "LP-out-gnd": {
       "num": "888",
       "meaning": "Balance",
-      "msg": "Balance can include noticing what does not need adjustment.",
-      "reveal": "A calm moment meets a practical way of connecting with people.",
-      "why": "Your Calm, Placid and Content group led your mood scores, and your usual-style scores fell on the outgoing and practical sides. The aura, colour and number add creative symbolism, not a scientific conclusion.",
-      "reflect": "What shared routine feels worth keeping as it is?",
-      "next": "Enjoy one familiar activity with someone.",
-      "share": "Share a simple task with someone you like."
+      "msg": "Knowing when enough is enough is a rare skill. Enjoy the stability you have built today instead of immediately looking for the next obligation.",
+      "reveal": "Calm contentment meets your steady, dependable nature, creating genuine balance in your day.",
+      "why": "Your answers show calm contentment right now and lean outgoing and practical, so you may bring a warm, reliable presence to the people and routines around you. In numerology, 888 symbolizes equilibrium between giving and receiving.",
+      "reflect": "What is currently working well in your life that you rarely stop to appreciate?",
+      "next": "Honour your current rhythm and resist the urge to overcommit.",
+      "share": "You are allowed to enjoy the stability you worked to build."
     },
     "LP-in-img": {
-      "num": "111",
+      "num": "777",
       "meaning": "Intuition",
-      "msg": "Intuition can be a prompt to notice, not a guarantee of an answer.",
-      "reveal": "A calm moment gives your imaginative side a little more room.",
-      "why": "Your Calm, Placid and Content group led your mood scores, and your usual-style scores fell on the reserved and imaginative sides. The aura, colour and number add creative symbolism, not a scientific conclusion.",
-      "reflect": "Which possibility feels interesting even if it goes nowhere?",
-      "next": "Follow one thought for a few minutes.",
-      "share": "Follow a curious thought without rushing it."
+      "msg": "Your inner voice speaks clearest when the noise around you finally settles. Pay attention to the quiet realizations surfacing in this stillness.",
+      "reveal": "Deep stillness gives your reflective, intuitive mind the clarity to hear what you truly feel.",
+      "why": "Your answers show calm right now and lean reserved and imaginative, so quiet reflection may feel especially clear. In numerology, 777 is tied to inner wisdom and introspection.",
+      "reflect": "What truth do you already know deep down that you have been slow to admit?",
+      "next": "Sit with your thoughts in silence without reaching for distractions.",
+      "share": "Your inner voice is often quieter than fear. Give it a moment."
     },
     "LP-in-gnd": {
-      "num": "1010",
-      "meaning": "Guidance",
-      "msg": "Guidance can be as ordinary as a clear next step.",
-      "reveal": "A calm moment meets your preference for space and useful steps.",
-      "why": "Your Calm, Placid and Content group led your mood scores, and your usual-style scores fell on the reserved and practical sides. The aura, colour and number add creative symbolism, not a scientific conclusion.",
-      "reflect": "Which familiar detail makes this part of your day easier?",
-      "next": "Keep one useful routine just as it is.",
-      "share": "Take your time with a familiar, useful task."
+      "num": "4444",
+      "meaning": "Steadiness",
+      "msg": "There is quiet strength in a simple routine that works. Trust the foundation beneath your feet and let yourself move through the day without urgency.",
+      "reveal": "Your calm mood and practical habits work together to keep you grounded and unhurried.",
+      "why": "Your answers show a settled mood right now and lean reserved and practical, so familiar habits and steady progress may feel comforting. In numerology, 4444 reinforces deep roots, discipline and stability.",
+      "reflect": "Which daily habit keeps you grounded when everything else feels unpredictable?",
+      "next": "Keep your pace simple and free of unnecessary urgency.",
+      "share": "Consistency is its own quiet form of strength."
     },
     "LN-out-img": {
-      "num": "1515",
+      "num": "2222",
       "meaning": "Gentle Company",
-      "msg": "Being near people you like can help, even if you talk very little.",
-      "reveal": "A low-energy moment meets your usual interest in people and ideas.",
-      "why": "Your Bored, Sad and Tired group led your mood scores, and your usual-style scores fell on the outgoing and imaginative sides. The aura, colour and number add creative symbolism, not a scientific conclusion.",
-      "reflect": "Which conversation could leave an idea unfinished without asking more of you?",
-      "next": "Send a short note only if it feels helpful.",
-      "share": "Share a small idea if you'd like to."
+      "msg": "You do not have to be the energetic one in the room to deserve warmth and connection. Let yourself lean on people who ask nothing of you.",
+      "reveal": "Even when your energy dips, your open heart still finds comfort in low-pressure connection.",
+      "why": "Your answers show low energy right now and lean outgoing and imaginative, so gentle company may still feel good even when your battery is low. In numerology, 2222 speaks to compassion, emotional grace and supportive bonds.",
+      "reflect": "Who in your life makes you feel safe enough to drop the mask?",
+      "next": "Reach out to someone you trust without feeling obligated to put on a brave face.",
+      "share": "You are not alone."
     },
     "LN-out-gnd": {
-      "num": "1616",
-      "meaning": "Personal Growth",
-      "msg": "Personal growth can include recognising when a smaller plan is enough.",
-      "reveal": "A low-energy moment meets your usual interest in practical company.",
-      "why": "Your Bored, Sad and Tired group led your mood scores, and your usual-style scores fell on the outgoing and practical sides. The aura, colour and number add creative symbolism, not a scientific conclusion.",
-      "reflect": "What kind of company would ask the least of you today?",
-      "next": "Ask for low-key company if you want it.",
-      "share": "Ask someone to sit with you for a while."
+      "num": "666",
+      "meaning": "Nurturing",
+      "msg": "Your exhaustion is a clear signal to stop pouring from an empty cup. Turn the practical care you always give others back toward yourself today.",
+      "reveal": "Low energy meets a practical nature that often carries too much quietly.",
+      "why": "Your answers show low energy right now and lean outgoing and practical, which can make it easy to keep caring for others until you run out of energy and motivation. In numerology, 666 is a gentle reminder to slow down, nurture yourself and restore balance.",
+      "reflect": "How would you treat a close friend if they felt as drained as you do right now?",
+      "next": "Clear one non-essential obligation today and let someone else step in.",
+      "share": "Asking for help is a way of caring for yourself too."
     },
     "LN-in-img": {
       "num": "2020",
       "meaning": "Rest and Return",
-      "msg": "Your ideas can wait while you rest. They are still yours when you come back.",
-      "reveal": "A low-energy moment meets your usual preference for space and ideas.",
-      "why": "Your Bored, Sad and Tired group led your mood scores, and your usual-style scores fell on the reserved and imaginative sides. The aura, colour and number add creative symbolism, not a scientific conclusion.",
-      "reflect": "Which idea can stay unfinished without needing your attention today?",
-      "next": "Leave one idea for another day.",
-      "share": "Leave an idea for later if you need to."
+      "msg": "Stepping back to recharge is part of your creative cycle, not a step backward. Your ideas can wait until your spirit feels full again.",
+      "reveal": "Low energy and a reflective nature mean your mind needs real rest before your next creative spark.",
+      "why": "Your answers show low energy right now and lean reserved and imaginative, so quiet time may help your imagination and energy recover. In numerology, 2020 pairs quiet patience with latent potential.",
+      "reflect": "What expectation are you placing on yourself today that can wait until you are rested?",
+      "next": "Give yourself full permission to rest without turning recovery into another task.",
+      "share": "Even the quietest seasons are preparing you for what comes next."
     },
     "LN-in-gnd": {
       "num": "1919",
-      "meaning": "New Beginnings",
-      "msg": "New beginnings need not be dramatic; a fresh page can stay blank.",
-      "reveal": "A low-energy moment meets your usual preference for space and practicality.",
-      "why": "Your Bored, Sad and Tired group led your mood scores, and your usual-style scores fell on the reserved and practical sides. The aura, colour and number add creative symbolism, not a scientific conclusion.",
-      "reflect": "What is one task that could be made smaller today?",
-      "next": "Make one next step easier, or leave it for later.",
-      "share": "Make a task smaller, or leave it for another day."
+      "meaning": "Fresh Page",
+      "msg": "A slow, heavy day does not define where you are headed. Strip your to-do list down to the bare essentials and let today simply be enough.",
+      "reveal": "When your reserves are low, simplifying your routine helps you reset before you run out of steam.",
+      "why": "Your answers show low energy right now and lean reserved and practical, so feeling depleted is a cue to simplify rather than push through. In numerology, 1919 marks closing out a draining cycle so a cleaner start can emerge.",
+      "reflect": "What can you take off your plate right now to give yourself breathing room?",
+      "next": "Focus on one essential step at a time and release the rest without guilt.",
+      "share": "Tomorrow is a clean slate and you do not have to finish everything today."
     }
   },
   "quotes": [
-    "A mood is a snapshot, not a verdict.",
-    "Your answers can tell a different story on another day.",
-    "A familiar tendency can look different in different situations.",
-    "The colour is a creative lens on your answers.",
-    "You can return when you want another snapshot.",
-    "A reading can be useful without being a fixed label."
+    "Seasons and weather change, and so do you.",
+    "Give yourself the same grace you would offer someone you love.",
+    "You do not have to have everything figured out.",
+    "Your energy is allowed to rise and fall without needing an excuse.",
+    "Come back whenever you need to check in with yourself.",
+    "Take what resonates."
   ],
   "sources": [
     {
@@ -559,98 +564,113 @@
       "cite": "Forer, B. R. (1949). The fallacy of personal validation: A classroom demonstration of gullibility. Journal of Abnormal and Social Psychology, 44(1), 118–123.",
       "url": "https://doi.org/10.1037/h0059240",
       "use": "Why general descriptions can feel personal, and why this app is for fun and reflection."
+    },
+    {
+      "cite": "Jung, C. G. (1960). Synchronicity: An Acausal Connecting Principle (R. F. C. Hull, Trans.). Princeton University Press. (Original work published 1952)",
+      "url": "https://press.princeton.edu/books/paperback/9780691150505/synchronicity",
+      "use": "The psychological framework of meaningful coincidences, explaining how recurring numbers act as mirrors for internal reflection."
+    },
+    {
+      "cite": "Attributed to Iamblichus (trans. Waterfield, R., 1988). The Theology of Arithmetic: On the Mystical, Mathematical and Cosmological Symbolism of the First Ten Numbers. Phanes Press.",
+      "url": "https://www.goodreads.com/book/show/542758.The_Theology_of_Arithmetic",
+      "use": "Classical Pythagorean number philosophy assigning symbolic archetypes to digits 1 through 9."
+    },
+    {
+      "cite": "Virtue, D., & Brown, L. (2005). Angel Numbers: The Angels Explain the Meaning of 111, 444, and Other Numbers in Your Life. Hay House.",
+      "url": "https://openlibrary.org/books/OL8369432M/Angel_Numbers",
+      "use": "Modern New Age framework interpreting repeating triple and quadruple digit sequences as reflective prompts."
     }
   ],
-  "sourcesNote": "The questions are taken from published scales. The aura colours, names, descriptions and angel numbers are original creative design, and the result is for fun and reflection, not a diagnosis.",
+  "sourcesNote": "The mood and personality questions are grounded in published psychological scales, while the aura colours, archetype names and angel numbers draw from classical numerology, Jungian synchronicity and modern reflective symbolism.",
   "mapLines": {
-    "match": "You tapped the {corner} part of the map, matching the leading group in your words.",
-    "differ": "You tapped the {corner} part of the map, while your words point to {name} feelings. A tap and word ratings can differ."
+    "match": "Where you tapped on the mood map aligns right with the feeling words you rated highest.",
+    "differ": "You tapped the {corner} part of the map, while your word ratings leaned more {name}. Both are true because you can hold two different layers at once."
   },
-  "counterUrl": "",
+  "counterUrl": "https://aura-fy-api.aura-fy.workers.dev/v1/counter",
   "contactEmail": "mochii.devving@gmail.com",
   "wordNotes": {
-    "Interested": "Interested can mean something has caught your attention.",
-    "Active": "Active can mean you feel ready to do something.",
-    "Strong": "Strong can mean feeling capable in this moment.",
-    "Calm": "Calm can mean feeling settled.",
-    "Placid": "Placid can mean feeling still or untroubled.",
-    "Content": "Content can mean feeling at ease with this moment.",
-    "Anxious": "Anxious can mean feeling uneasy about what may happen.",
-    "Irritable": "Irritable can mean things are bothering you more readily.",
-    "Guilty": "Guilty can mean feeling troubled about something you did or did not do.",
-    "Bored": "Bored can mean wanting something to hold your attention.",
-    "Sad": "Sad can mean feeling down or sorrowful.",
-    "Tired": "Tired can mean feeling low on energy."
+    "Interested": "Something has caught your curiosity and pulled your attention forward.",
+    "Active": "Your body and mind feel ready to engage, move or get things done.",
+    "Strong": "You feel capable, grounded and able to handle what is in front of you.",
+    "Calm": "Your nervous system feels settled, steady and free from urgency.",
+    "Placid": "Things feel quiet, unhurried and undisturbed inside.",
+    "Content": "You feel genuinely satisfied with where things stand right now.",
+    "Anxious": "Your mind is scanning ahead for what might go wrong or feel uncertain.",
+    "Irritable": "Your patience is wearing thin and small frustrations are landing harder.",
+    "Guilty": "You are carrying regret or second-guessing something you said or did.",
+    "Bored": "You feel understimulated and ready for something that actually engages you.",
+    "Sad": "Something feels heavy, tender or missing beneath the surface today.",
+    "Tired": "Your physical or mental battery is running low and asking for rest."
   },
   "combos": {
-    "LN-out": "A low-energy moment can sit alongside an outgoing style on most days.",
-    "HN-out": "Feeling charged now does not cancel your generally outgoing tendencies.",
-    "HP-in": "Having energy now does not require a more outgoing style.",
-    "LP-out": "A calm moment can fit comfortably with an outgoing style.",
-    "nearMiddleBoth": "Both identity scores are near the middle, so another day could put either on the other side."
+    "LN-out": "Running low on energy today does not take away from how naturally warm and outgoing you are on most days.",
+    "HN-out": "Feeling tense or stressed right now simply means your outgoing energy is overloaded, not gone.",
+    "HP-in": "Feeling upbeat and energised today does not mean you have to force yourself to be the loudest person in the room.",
+    "LP-out": "A calm, unhurried mood gives your outgoing side room to connect without any pressure to perform.",
+    "nearMiddleBoth": "Both of your personality scores sit close to the center, showing you adapt fluidly between solitude and company, and between big ideas and practical steps."
   },
-  "colourLine": "Your main colour is {main}, with {second} and a touch of {accent}. {meaning}",
-  "colourLineShort": "Your main colour is {main}, with a touch of {accent}. {meaning}",
+  "colourLine": "Your main colour is {main}, blended with {second} and a touch of {accent}. These three layers reflect your current mood, how outgoing you are and how imaginative you are. {meaning}",
+  "colourLineShort": "Your main colour is {main}, accented with a touch of {accent}. Your mood and your outgoing side landed on the same colour, and the accent reflects your imagination. {meaning}",
   "colourWords": {
     "red": {
       "name": "red",
       "from": 345,
       "to": 15,
-      "meaning": "Red can stand for heat and drive."
+      "meaning": "Red is often linked with heat, urgency and drive. In your aura, it invites you to give strong energy a clear outlet and firm boundaries so you do not wear yourself out."
     },
     "orange": {
       "name": "orange",
       "from": 15,
       "to": 40,
-      "meaning": "Orange can stand for warmth and movement."
+      "meaning": "Orange is often linked with warmth, vitality and creative movement. In your aura, it invites you to turn an instinct into real action."
     },
     "gold": {
       "name": "gold",
       "from": 40,
       "to": 65,
-      "meaning": "Gold can stand for brightness and confidence."
+      "meaning": "Gold is often linked with brightness, self-assurance and clear focus. In your aura, it invites you to trust what you already do well."
     },
     "lime": {
       "name": "lime",
       "from": 65,
       "to": 100,
-      "meaning": "Lime can stand for freshness and a new start."
+      "meaning": "Lime is often linked with fresh starts and curiosity. In your aura, it invites you to try a new approach rather than repeating an old habit."
     },
     "green": {
       "name": "green",
       "from": 100,
       "to": 150,
-      "meaning": "Green can stand for growth and steadiness."
+      "meaning": "Green is often linked with growth, balance and grounding. In your aura, it invites you to pace yourself and stay rooted."
     },
     "teal": {
       "name": "teal",
       "from": 150,
       "to": 190,
-      "meaning": "Teal can stand for clarity and ease."
+      "meaning": "Teal is often linked with clarity, openness and ease. In your aura, it invites you to let things unfold without forcing an outcome."
     },
     "blue": {
       "name": "blue",
       "from": 190,
       "to": 225,
-      "meaning": "Blue can stand for calm and room to think."
+      "meaning": "Blue is often linked with calm, honesty and breathing room. In your aura, it invites you to slow your pace and speak clearly."
     },
     "indigo": {
       "name": "indigo",
       "from": 225,
       "to": 260,
-      "meaning": "Indigo can stand for depth and looking inward."
+      "meaning": "Indigo is often linked with intuition, introspection and quiet awareness. In your aura, it invites you to listen to what your gut is telling you."
     },
     "violet": {
       "name": "violet",
       "from": 260,
       "to": 290,
-      "meaning": "Violet can stand for imagination and reflection."
+      "meaning": "Violet is often linked with imagination, reflection and release. In your aura, it invites you to make room for rest and your inner world."
     },
     "magenta": {
       "name": "magenta",
       "from": 290,
       "to": 345,
-      "meaning": "Magenta can stand for feeling and expression."
+      "meaning": "Magenta is often linked with deep feeling and heart-led expression. In your aura, it invites you to honour your feelings rather than bottle them up."
     }
   },
   "resultWords": {
@@ -666,76 +686,76 @@
   },
   "auraNames": {
     "HP-out-img": {
-      "first": "Bright",
-      "accent": "Banter"
+      "first": "Solar",
+      "accent": "Prism"
     },
     "HP-out-gnd": {
-      "first": "Busy",
-      "accent": "Hive"
+      "first": "Sunlit",
+      "accent": "Hearth"
     },
     "HP-in-img": {
-      "first": "Lively",
-      "accent": "Daydream"
+      "first": "Golden",
+      "accent": "Reverie"
     },
     "HP-in-gnd": {
-      "first": "Brisk",
-      "accent": "Tinker"
+      "first": "Amber",
+      "accent": "Compass"
     },
     "HN-out-img": {
-      "first": "Tangled",
-      "accent": "Chatter"
+      "first": "Electric",
+      "accent": "Current"
     },
     "HN-out-gnd": {
-      "first": "Ruffled",
-      "accent": "Huddle"
+      "first": "Flare",
+      "accent": "Lantern"
     },
     "HN-in-img": {
-      "first": "Restless",
-      "accent": "Wonder"
+      "first": "Ember",
+      "accent": "Orbit"
     },
     "HN-in-gnd": {
-      "first": "Restless",
-      "accent": "Hands"
+      "first": "Crackle",
+      "accent": "Stone"
     },
     "LP-out-img": {
-      "first": "Gentle",
-      "accent": "Banter"
+      "first": "Lucid",
+      "accent": "Stream"
     },
     "LP-out-gnd": {
-      "first": "Cosy",
-      "accent": "Table"
+      "first": "Velvet",
+      "accent": "Harbour"
     },
     "LP-in-img": {
-      "first": "Quiet",
-      "accent": "Wonder"
+      "first": "Still",
+      "accent": "Mirage"
     },
     "LP-in-gnd": {
-      "first": "Settled",
-      "accent": "Ground"
+      "first": "Misty",
+      "accent": "Root"
     },
     "LN-out-img": {
-      "first": "Hushed",
+      "first": "Silver",
       "accent": "Chorus"
     },
     "LN-out-gnd": {
-      "first": "Muted",
-      "accent": "Huddle"
+      "first": "Dusk",
+      "accent": "Haven"
     },
     "LN-in-img": {
-      "first": "Hushed",
-      "accent": "Daydream"
+      "first": "Lunar",
+      "accent": "Drift"
     },
     "LN-in-gnd": {
-      "first": "Slower",
-      "accent": "Steps"
+      "first": "Quiet",
+      "accent": "Anchor"
     }
   },
   "moodLines": {
     "_note": "Shown in 'What this entails'. Words in {braces} come from resultWords. Only one of none / tieMap / tie / close is shown; mixed can be added to it.",
-    "none": "You didn't rate any feeling word above \"Not at all\", so no mood group led. A fixed order chose {chosen}.",
-    "tieMap": "{tied} feelings tied at {score} each. Your tap on the map chose {chosen}.",
-    "tie": "{tied} feelings tied at {score} each. Your map tap was in another part, so a fixed order chose {chosen}.",
-    "close": "It was close: {chosen} feelings scored {score} and {second} {score2}. Another moment could tip it the other way.",
-    "mixed": "Your feelings were mixed: no group stood far above the others."
+    "none": "You rated every feeling word \"Not at all\", so no mood group led and your map tap chose where the reading starts: {chosen}.",
+    "tieMap": "{tied} feeling groups landed at an equal score of {score}, so where you tapped on the mood map tipped the balance toward {chosen}.",
+    "tie": "{tied} feeling groups tied at {score} each, and since your map tap sat elsewhere, your reading settled on {chosen}.",
+    "close": "Your feelings were closely balanced between {chosen} ({score}) and {second} ({score2}), meaning your mood sits right on the edge between the two.",
+    "mixed": "Several feelings showed up together at once, so you are carrying a layered mix rather than a single dominant mood."
   }
 }

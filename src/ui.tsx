@@ -41,8 +41,10 @@ export function Screen({ id, children, center = true }: { id: string; children: 
       initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
       transition={{ duration: 0.28, ease: [0.23, 1, 0.32, 1] }}
       style={{ maskImage: FADE, WebkitMaskImage: FADE }}
-      className="absolute inset-0 z-10 mx-auto flex w-full max-w-[520px] flex-col overflow-y-auto px-7 pt-[max(56px,calc(env(safe-area-inset-top)+30px))] pb-[max(56px,calc(env(safe-area-inset-bottom)+30px))]">
-      <div className={center ? 'my-auto' : ''}>{children}</div>
+      className="absolute inset-0 z-10 flex w-full flex-col overflow-y-auto overflow-x-hidden pt-[max(56px,calc(env(safe-area-inset-top)+30px))] pb-[max(56px,calc(env(safe-area-inset-bottom)+30px))]">
+      {/* The scroll area spans the whole window so glows are never clipped; the content column stays 520 px wide
+          and is scaled up on large screens (--ui-scale, set in App). */}
+      <div className={`ui-zoom mx-auto w-full max-w-[520px] px-7 ${center ? 'my-auto' : ''}`}>{children}</div>
     </motion.section>
   )
 }

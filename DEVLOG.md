@@ -150,3 +150,25 @@ Owner feedback and what was done:
 - Display names come from `auraNames` with a fallback to group + style name; canvas, reading and preview use `first` / `accent`.
 - Only `src/content.json` remains as content: `aura-content.md`, the export script, the archive and the merged Notion JSON were removed.
 - Checks: 22 unit tests, build, `hit.py` 0, `walk.py` light/dark no errors, audit 2+2 loads 0 below target, preview 16 cards at 1280 and 390 with no overflow.
+
+## Content v5 (2026-12-13)
+- Owner content v5 applied as written (`src/content.json`): new screen copy, reworded personality statements and answer scale (axis and reverse scoring unchanged), richer mood, style, colour and decision lines, three new sources (Jung, Iamblichus, Virtue) and new angel numbers for five auras.
+- "Burn out" softened in three places to energy and motivation wording (666 why, 1919 reveal, red colour meaning).
+- Tab icon: a fixed amber to magenta to violet gradient star, visible on light and dark browser tab bars (it no longer follows the app's light/dark mode).
+- Slider hint line spacing tightened for the longer two-line hint.
+- Tests: the mood-line test now compares against the text in content.json instead of fixed phrases.
+- Checks: 22 unit tests, build, hit.py 0, walk.py light/dark no errors; quiz and result fit at 375x667.
+
+## Accuracy audit and fixes (2026-12-13)
+- New `src/lib/reading.ts`: every line of a reading is built in one function used by the screen and the tests. New `src/lib/reading.test.ts`: all 28,561 mood totals x every map tap, all 441 trait-score pairs, and 20,000 simulated people, checked line by line. 35 tests pass.
+- Bug fixed: the undertone line showed even when the second group scored 0.
+- Reading rules: neutral text (`copy.nowNone`) and no aura "why" or reveal when no feeling was rated; softer mood text (`quads.*.nowSoft`) unless the lead is clear and high; no intensity line for ties; "close" needs the second group to have scored; "mixed" needs at least two groups to have scored.
+- Writing (only lines flagged as inaccurate): style and "why" lines now follow the scores ("Your answers lean..."); colour line names what each layer comes from (mood, outgoing, imagination) and colour meanings are symbolism, not mood claims; 222 next step; 333 reworded for a practical style ("Growth in Action"); predictions and promises softened (1111, 555, 222, 777 captions, 1234 and 2020 messages, Uneasy care line); 666 caption no longer near-duplicates 1414; grammar in 1212 and 1919.
+- Citations checked: Virtue & Brown (2005) full title and co-author; Jung 1960 English edition (original 1952); Theology of Arithmetic attributed to Iamblichus.
+- Counter label fades only while content scrolls under it (it overlapped the angel screen's button in dark mode).
+- Checks: build, hit.py 0, walk.py light/dark no errors, audit 3+3 loads 0 below target.
+
+## Layout, glass panels and counter wiring (2026-12-13)
+- Screens: the scroll area spans the whole window (the dial glow is no longer clipped at the content edge); the 520 px content column is centred and scaled up on large windows with `--ui-scale` (1 to 1.75, by width and height). The quiz is vertically centred. Slider taps checked at 2576x1366 and 390x844: every stop lands correctly under the scale.
+- Panels are liquid glass: rounded 28 px, blurred and colour-boosted backdrop, bright top edge, inner glow, soft shadow; a darker variant in dark mode. Contrast audit 3+3 loads: 0 below target.
+- Counter: `counterUrl` set to the deployed API; `ALLOWED_ORIGINS` = https://aura-fy-you.vercel.app (the old aura-fy-phi address is removed). Needs `wrangler deploy` in backend/ to take effect.

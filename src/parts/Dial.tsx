@@ -28,7 +28,7 @@ export default function Dial({ value, scale, tone, hint, label, onCommit, autoFo
   }
   return (
     <div>
-      <p className="font-display mt-3 min-h-[44px] text-center text-[34px] leading-[1.1]" aria-live="polite">{v === null ? <span className="text-muted text-[20px]">{hint}</span> : scale[v]}</p>
+      <p className="font-display mt-3 min-h-[44px] text-center text-[34px] leading-[1.1]" aria-live="polite">{v === null ? <span className="block text-[20px] leading-[1.3] text-muted">{hint}</span> : scale[v]}</p>
       <div ref={track} className="relative mt-4 h-24 select-none" style={{ touchAction: 'none' }}
         onPointerDown={(e) => { drag.current = true; e.currentTarget.setPointerCapture(e.pointerId); setV(at(e.clientX)) }}
         onPointerMove={(e) => { if (drag.current) setV(at(e.clientX)) }}
