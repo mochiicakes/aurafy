@@ -14,8 +14,8 @@ type Step = 'loading' | 'welcome' | 'name' | 'explain' | 'ready' | 'introNow' | 
 const copy = C.copy
 const PART2 = QUIZ.findIndex((q) => q.kind !== 'mood')
 const em = (s: string): ReactNode[] => s.split('*').map((p, i) => (i % 2 ? <em key={i}>{p}</em> : p))
-/* "{, name}" becomes ", Moki" or nothing; "{name}" becomes the nickname. */
-const personal = (s: string, name: string) => s.replace('{, name}', name ? `, ${name}` : '').replace('{name}', name)
+/* "{, name}" becomes ", Moki" or nothing; "{name}" becomes the nickname. Every occurrence is replaced. */
+const personal = (s: string, name: string) => s.split('{, name}').join(name ? `, ${name}` : '').split('{name}').join(name)
 const lowerFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1)
 const pad = (n: number) => String(n).padStart(2, '0')
 /* Follows the phone setting until the person taps the sun or moon. Their choice is remembered on this device. */
@@ -98,7 +98,7 @@ export default function App() {
   return (
     <>
       <Background colors={colors} dark={dark} />
-      <div aria-hidden className="pointer-events-none fixed inset-0 z-[1] text-ink/80" style={{ fontSize: 9, letterSpacing: '0.3em', textTransform: 'uppercase' }}>
+      <div aria-hidden className="pointer-events-none fixed inset-0 z-[1] text-ink/80" style={{ fontSize: 12, letterSpacing: '0.24em', textTransform: 'uppercase' }}>
         <div className="absolute inset-x-4 top-[max(18px,env(safe-area-inset-top))] flex justify-between transition-opacity duration-200" style={{ opacity: edges.top ? 0 : 1 }}><span>{C.appName}</span><span>{date}</span></div>
         <div className="absolute inset-x-4 bottom-[max(14px,env(safe-area-inset-bottom))] flex items-end justify-between transition-opacity duration-200" style={{ opacity: edges.bottom ? 0 : 1 }}><span>{serial ? `Aura no. ${serial}` : (C as any).counterUrl ? '' : copy.counterOff}</span></div>
       </div>

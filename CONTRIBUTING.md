@@ -4,7 +4,7 @@ Read this first, then `SPECS.md` (what the app must do) and `PLAN.md` (status an
 
 ## What this is
 
-Aura-fy is a mobile-first, single-page web app: nickname, 22 questions, photo, aura portrait, reading, angel number, share image. React 19 + TypeScript + Vite + Tailwind v4 + Motion. Built to one self-contained `dist/index.html`. No backend (the optional counter in `counter/` is separate and not deployed).
+Aura-fy is a mobile-first, single-page web app: nickname, 22 questions, photo, aura portrait, reading, angel number, share image. React 19 + TypeScript + Vite + Tailwind v4 + Motion. Built to one self-contained `dist/index.html`. The only backend is the anonymous counter API in `backend/` (Cloudflare Worker + D1), deployed separately.
 
 ## Commands
 

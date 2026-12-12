@@ -45,9 +45,7 @@ Intensity label: primary score 9 or more = high, 5 to 8 = mid, below 5 = low. Im
 
 ## 4. Visual design
 
-**Typography:** Instrument Serif (headlines, large numerals, italic accent word), DM Sans (body), DM Mono (small details). Body text 17 px base. Minimum 11 px; header/footer micro-labels are 9 px (known exception, to be raised).
-
-**Colour:** vivid and covering the whole colour wheel (saturation about 84 to 98%). Background: random base hue per visit, then a golden-angle (137.5 degrees) hue step per screen, four colours per screen (`stepPalette`). Aura image, angel card and share pages: colours come from the person's results (`auraColours`): the mood circle angle sets the main hue (amber for energised and pleasant, rose for energised and unpleasant, indigo for calm and unpleasant, teal for calm and pleasant, blending continuously in between); extraversion shifts the second set; openness shifts the accent. Light mode ink `#1b2a22`; dark mode black base, cream ink `#eceadf`. Tokens: `--bg`, `--ink`, `--muted`, `--line`.
+**Typography:** Instrument Serif (headlines, large numerals, italic accent word), DM Sans (body), DM Mono (small details). Body text 17 px base. Minimum 12 px, including header/footer labels and section labels. Background: random base hue per visit, then a golden-angle (137.5 degrees) hue step per screen, four colours per screen (`stepPalette`). Aura image, angel card and share pages: colours come from the person's results (`auraColours`): the mood circle angle sets the main hue (amber for energised and pleasant, rose for energised and unpleasant, indigo for calm and unpleasant, teal for calm and pleasant, blending continuously in between); extraversion shifts the second set; openness shifts the accent. Light mode ink `#1b2a22`; dark mode black base, cream ink `#eceadf`. Tokens: `--bg`, `--ink`, `--muted`, `--line`.
 
 **Background (Owner):**
 - Aura-like: blurred, blended, patchy; no bands or visible shapes; fine film grain.
@@ -96,7 +94,7 @@ Intensity label: primary score 9 or more = high, 5 to 8 = mid, below 5 = low. Im
 - Photo, answers and nickname are processed in the browser and are not sent anywhere.
 - The only optional network call is the counter: one anonymous POST, no body, response is a number.
 - Email step: validation and consent are in the client; sending must be done by a server function. No provider key in the client.
-- Known counter limits are in `counter/README.md`.
+- The counter stores only a running number. The visitor's IP is used in memory as the rate-limit key and is never stored. Details in `backend/README.md`.
 
 ## 7. Content rules
 

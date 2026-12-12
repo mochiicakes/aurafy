@@ -30,7 +30,7 @@ The test scripts need Playwright with Chromium. WebGL flags are inside the scrip
 | `docs/WRITING.md` | Writing rules for all copy |
 | `docs/QUESTIONS-REVIEW.md` | Question check and open source questions |
 | `docs/BACKEND.md`, `backend/schema.sql` | Backend plan and tested schema |
-| `counter/` | Old Durable Object counter. Replaced by the plan in BACKEND.md. Not deployed |
+| `backend/` | API Worker (D1): reading counter. Run and deploy steps in `backend/README.md` |
 | `README.md`, `CONTRIBUTING.md`, `SPECS.md`, `PLAN.md`, `DEVLOG.md` | Project docs |
 
 ## Done and checked (this round)
@@ -48,7 +48,7 @@ The test scripts need Playwright with Chromium. WebGL flags are inside the scrip
 | HAAS permission | Not confirmed. Article is CC BY-NC-ND; no stated permission to reuse the scale. Ask the authors before a public or commercial launch |
 | 3 IPIP items | "I feel comfortable around people", "I don't mind being the center of attention", "I am not interested in abstract ideas" not checked on ipip.ori.org |
 | Email sending | Stub. Nothing is sent |
-| Counter | Not deployed. Shows dashes until `counterUrl` is set |
+| Counter | Deployed at `https://aura-fy-api.aura-fy.workers.dev`, closed until `ALLOWED_ORIGINS` is set. Shows dashes until `counterUrl` is set |
 | Contact email | Placeholder `support@aura-fy.example` |
 | Real devices | Not tested. Only desktop Chromium at phone sizes |
 | Contrast | Measured only on the welcome screen. Other screens not measured |

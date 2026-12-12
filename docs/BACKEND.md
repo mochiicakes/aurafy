@@ -6,7 +6,7 @@ Status: **planned, not built.** The app runs with no backend today. This documen
 
 | Feature | Why it cannot be client-only | Status |
 | --- | --- | --- |
-| Reading counter ("Aura no.") | A shared number needs one place that counts | Worker written (`counter/`), not deployed. Superseded by the D1 version below |
+| Reading counter ("Aura no.") | A shared number needs one place that counts | **Deployed** at `https://aura-fy-api.aura-fy.workers.dev` (D1, tables created). Closed until `ALLOWED_ORIGINS` is set; app not wired yet |
 | Email the reading | Sending needs a secret key and a verified sender domain | Client stub only |
 | Unsubscribe and bounce handling | Legal duty once you email people | Not built |
 | Anonymous aura statistics (optional) | Counts per aura type | Not built |
@@ -21,7 +21,7 @@ Status: **planned, not built.** The app runs with no backend today. This documen
 - **Email provider**: choose one of Resend, Postmark or Amazon SES. Needs a verified sending domain (SPF, DKIM, DMARC). The provider choice is open.
 - **Optional:** Cloudflare Queues to send email outside the request.
 
-Why D1 and not the existing Durable Object counter: `UPDATE counters SET value = value + 1 WHERE name = 'readings' RETURNING value` is a single atomic statement in SQLite, so two people can never get the same number, and one database holds everything. This was tested in SQLite (`backend/schema.sql`). The Durable Object Worker in `counter/` can be deleted once this is built.
+Why D1 and not the existing Durable Object counter: `UPDATE counters SET value = value + 1 WHERE name = 'readings' RETURNING value` is a single atomic statement in SQLite, so two people can never get the same number, and one database holds everything. This was tested in SQLite (`backend/schema.sql`). The old Durable Object Worker (`counter/`) has been removed.
 
 ## 3. Schema
 
@@ -90,7 +90,7 @@ The reading email is text plus a CSS gradient built from the six colours. **The 
 
 ## 8. Build order
 
-1. D1 database and `schema.sql`; `/v1/counter`; set `counterUrl`; remove the old Durable Object Worker.
+1. ~~D1 database; `/v1/counter`; remove the old Durable Object Worker.~~ Done (`backend/`). Deployed 2026-12-12. Remaining: `ALLOWED_ORIGINS`, set `counterUrl`.
 2. Domain, email provider, SPF/DKIM/DMARC.
 3. `/v1/subscribe`, `/v1/confirm`, `/v1/unsubscribe`, provider webhook, templates.
 4. Turnstile and rate limits.

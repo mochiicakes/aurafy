@@ -44,7 +44,7 @@ The question sources are listed in the app (Sources) and in `SPECS.md`.
 | `src/lib/canvas.ts` | Canvas drawing for the framed portrait and the share pages |
 | `src/content.json` | **All text** shown in the app |
 | `aura-content.md` | Readable copy of the text for editing; can lag behind `content.json` |
-| `counter/` | Optional anonymous reading counter (Cloudflare Worker). Not deployed |
+| `backend/` | API: anonymous reading counter (Cloudflare Worker + D1). Not deployed yet |
 | `walk.py` | End-to-end browser test (Playwright) |
 | `CONTRIBUTING.md`, `PLAN.md`, `SPECS.md`, `DEVLOG.md` | Contributor rules, plan, specification, history |
 
@@ -66,7 +66,7 @@ It writes screenshots to `shots/`. The script needs WebGL2; it launches Chromium
 
 - **Email is a stub.** `sendReading` in `App.tsx` does nothing. Wire it to a server function; never put a provider key in the client.
 - **Contact email is a placeholder** (`contactEmail` in `content.json` is `support@aura-fy.example`, which cannot receive mail).
-- **Counter is not deployed.** `counterUrl` is empty, so the bottom-left label shows "Aura no. ––––" (no number) instead of a count. See `counter/README.md` for deployment and its limits.
+- **Counter is not deployed.** `counterUrl` is empty, so the bottom-left label shows "Aura no. ––––" (no number) instead of a count. See `backend/README.md` for deployment.
 - **Questionnaire permission.** The 12 mood words are adapted from the HAAS (Roca, Vázquez & Ondé, 2023). Reuse permission on a public site has not been confirmed. Ask the authors before launch. The 10 personality items come from the IPIP, which is public domain.
 - **Name and domain not checked.** No trademark, domain or social-handle search has been done for "Aura-fy".
 - **The aura is drawn over the photo, not around a cut-out of the person.** There is no subject segmentation.

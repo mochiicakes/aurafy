@@ -92,3 +92,21 @@ Owner feedback and what was done:
 - Backend: `backend/schema.sql` (tested in SQLite) and `docs/BACKEND.md`.
 - Questions checked against sources: `docs/QUESTIONS-REVIEW.md`. HAAS reuse permission not confirmed.
 - Checks: build, tsc, hit.py (0), walk.py light and dark (no errors).
+
+## Queue fixes and launch review (2026-12-12)
+- **Launch review** written: `docs/LAUNCH-REVIEW.md` (decision: not ready; P0 items listed there).
+- **Small text:** header/footer labels 9 px to 12 px; `.label`, `.sec h3` and the dial end labels 11 px to 12 px (letter-spacing reduced slightly to keep widths).
+- **Background colour change** no longer re-renders React every frame. The tween writes to a ref that Grainient reads each frame (new optional `colorSource` prop). Grainient now parses hex colours directly instead of drawing each one on a canvas, and only caches non-hex values (the cache used to grow by thousands of entries per screen change). Licence header kept; local changes noted at the top of the file.
+- **Dial:** the handle and the glow move with `transform: translateX` instead of `left`.
+- **Nickname tokens:** `{name}` and `{, name}` are replaced at every occurrence, not just the first.
+- **Test scripts** use paths relative to the repo; `walk.py` writes its test image to `shots/`.
+- Verified: typecheck and build pass; `walk.py light` and `dark` show `errors: []`; `hit.py` shows 0 covered controls; background colour still tweens between screens; no overflow at 320 px.
+- Not verified: frame rate on a real phone.
+
+## Counter API, production prep (2026-12-12)
+- Replaced the Durable Object counter (`counter/`, removed) with `backend/`: a Worker on D1 as planned in `docs/BACKEND.md`. `POST /v1/counter` adds one atomically and returns `{n}`; optional `{auraKey}` also counts per aura type per day (the app does not send it). `GET /v1/health`.
+- Safety: exact-origin allowlist (`ALLOWED_ORIGINS`, empty = closed), per-IP rate limit 20/min (IP never stored), body capped at 256 bytes and validated, `no-store`, errors logged without request data.
+- Migration `0001_counter.sql` creates only `counters` and `aura_daily`; email tables wait for the email feature.
+- Verified locally (`wrangler dev`, local D1): `test/smoke.mjs` all checks pass, including unique numbers under 15 parallel requests and 429 after the limit.
+- D1 database `aura-fy` created in the Cloudflare account. Not done: remote migration, subdomain, `ALLOWED_ORIGINS`, deploy, `counterUrl`.
+- Deployed 2026-12-12: subdomain `aura-fy`, remote migration applied, Worker live at `https://aura-fy-api.aura-fy.workers.dev`. Checked live: health 200, POST from any site 403 (no allowed origins yet), GET 405, count still 0.

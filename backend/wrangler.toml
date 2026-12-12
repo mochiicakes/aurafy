@@ -1,0 +1,24 @@
+name = "aura-fy-api"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+workers_dev = true
+
+[vars]
+# Exact site origins allowed to call the API, comma-separated, e.g. "https://aura-fy.com,https://www.aura-fy.com".
+# Empty means no site can call it (safe default). For local testing, put ALLOWED_ORIGINS=* in .dev.vars instead.
+ALLOWED_ORIGINS = ""
+
+[[d1_databases]]
+binding = "DB"
+database_name = "aura-fy"
+database_id = "44e3c98b-1fbd-428d-866b-849756ed83e8"
+migrations_dir = "migrations"
+
+# Per-IP limit at the edge. The IP is the key in memory only; it is never stored.
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "1001"
+simple = { limit = 20, period = 60 }
+
+[observability]
+enabled = true

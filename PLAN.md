@@ -16,7 +16,7 @@ Last updated: 2026-12-12. Specification is in `SPECS.md`; history is in `DEVLOG.
 | Footer icons and dialogs | Done | Phosphor icons; contact address is a placeholder |
 | Colour diversity | Done | Results-driven aura colours, random-hue backgrounds; 12 of 12 hue sectors reachable |
 | Email sending | **Not built** | `sendReading` is a stub |
-| Reading counter | Written, **not deployed**; label shows dashes meanwhile | `counter/` Cloudflare Worker, untested against a real deployment |
+| Reading counter | **Deployed** (`https://aura-fy-api.aura-fy.workers.dev`), closed until the site address is set; app not wired | `backend/` Worker + D1, rate limited; steps in `backend/README.md` |
 | Real-device testing | **Not done** | Camera, share sheet, touch, GPU performance |
 | Legal and naming checks | **Not done** | HAAS permission, "Aura-fy" trademark/domain/handles |
 
@@ -24,16 +24,21 @@ Last updated: 2026-12-12. Specification is in `SPECS.md`; history is in `DEVLOG.
 
 1. **Real-device pass** on one iPhone and one mid-range Android: touch dragging, camera, Web Share, background frame rate. If the two shaders stutter, drop the second layer on small screens.
 2. **Contrast across all screens.** Extend the measurement script from the welcome screen to every step and the share images.
-3. **Raise small text** (9 px and 11 px labels) to 12 px or more, checking the layout.
-4. **Move the colour tween off React state** (per-frame `setState` in `Background.tsx`). Also move the dial halo with `transform: translateX` instead of `left`.
-5. **Email**: choose a provider, add one server function, keep keys out of the client.
-6. **Counter**: deploy (`counter/README.md`), add rate limiting, set `counterUrl`.
-7. **Replace** `contactEmail` with a real address.
-8. **Ask the HAAS authors** for permission to reuse the word set on a public site; keep the Sources list in step with their answer.
-9. **Search** for conflicts with the name "Aura-fy" (trademark, domain, handles).
-10. **Split `App.tsx`** into `src/screens/` and type `canvas.ts` (remove `@ts-nocheck`).
-11. **Add automated tests** for `computeAura` (unit) alongside `walk.py` (end to end).
-12. **Optional:** subject cut-out for the aura (segmentation), offline support.
+3. **Launch review fixes:** P0 items in `docs/LAUNCH-REVIEW.md` (remove the email step, real or hidden Contact, focus on screen change).
+4. ~~Raise small text; move the colour tween off React state; move the dial with `transform`.~~ Done 2026-12-12, see `DEVLOG.md`.
+5. **Background: a shifting aura gradient that never stops moving and changes colour seamlessly** as the person moves through pages and questions (owner request, 2026-12-12).
+   - *Today:* two Grainient layers drift constantly. Each screen or question starts a 2.2 s colour blend that begins from whatever colour is showing, so quick answers blend into each other instead of jumping. After the photo, the colours switch to the person's aura colours, through the same blend.
+   - *To do:* review it on a real phone and fix any visible jump, pause or stutter: during screen exits and entrances, when answering quickly, at the switch to aura colours, on the light/dark toggle, and on the result and share screens. Consider making the drift more visible if it reads as static. Keep the owner rules: soft blended patches, no bands or visible shapes.
+   - *Keep:* with reduced motion turned on, the background stays still and colours change instantly. That is an accessibility setting, not a bug.
+   - *Done when:* a screen recording of a full run on a phone shows continuous movement and no visible colour jump at any step.
+6. **Email**: choose a provider, add one server function, keep keys out of the client.
+7. **Counter**: deployed. Remaining: set `ALLOWED_ORIGINS` to the site address, redeploy, run the smoke test, set `counterUrl` (`backend/README.md`, steps 3 to 7).
+8. **Replace** `contactEmail` with a real address.
+9. **Ask the HAAS authors** for permission to reuse the word set on a public site; keep the Sources list in step with their answer.
+10. **Search** for conflicts with the name "Aura-fy" (trademark, domain, handles).
+11. **Split `App.tsx`** into `src/screens/` and type `canvas.ts` (remove `@ts-nocheck`).
+12. **Add automated tests** for `computeAura` (unit) alongside `walk.py` (end to end).
+13. **Optional:** subject cut-out for the aura (segmentation), offline support.
 
 ## How contrast was measured
 

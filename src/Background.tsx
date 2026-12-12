@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { animate } from 'motion/react'
 import GrainientRaw from './parts/Grainient'
 import { stepPalette } from './lib/color'
@@ -22,17 +22,19 @@ const shuffle = <T,>(a: T[]) => { const r = [...a]; for (let i = r.length - 1; i
 const makeLayer = () => ({ angle: rnd(0, 360), scale: rnd(0.32, 0.55), variation: rnd(1, 40), flow: rnd(2.5, 3), speed: rnd(0.25, 0.5), order: shuffle([0, 1, 2, 3]) })
 
 function Layer({ colors, dark, reduce, cfg, style }: any) {
-  const [cols, setCols] = useState(() => ramp(cfg.order.map((i: number) => colors[i]), dark))
+  const target: string[] = ramp(cfg.order.map((i: number) => colors[i]), dark)
+  /* The tween writes into a ref that the shader reads every frame, so React does not re-render 60 times a second. */
+  const live = useRef<string[]>(target)
+  if (reduce) live.current = target
   useEffect(() => {
-    const next = ramp(cfg.order.map((i: number) => colors[i]), dark)
-    const from = cols.map(toRgb), to = next.map(toRgb)
-    if (reduce) { setCols(next); return }
-    const ctl = animate(0, 1, { duration: 2.2, ease: 'easeInOut', onUpdate: (t) => setCols(to.map((c, i) => toHex(c.map((v, j) => from[i][j] + (v - from[i][j]) * t)))) })
+    if (reduce) return
+    const from = live.current.map(toRgb), to = target.map(toRgb)
+    const ctl = animate(0, 1, { duration: 2.2, ease: 'easeInOut', onUpdate: (t) => { live.current = to.map((c, i) => toHex(c.map((v, j) => from[i][j] + (v - from[i][j]) * t))) } })
     return () => ctl.stop()
   }, [colors.join(''), dark])
   return (
     <div className="absolute inset-0" style={style}>
-      <Grainient colors={cols} type="linear" angle={cfg.angle} bands={1} speed={reduce ? 0 : cfg.speed} flow={cfg.flow} scale={cfg.scale} softness={1} silk={0}
+      <Grainient colors={live.current} colorSource={live} type="linear" angle={cfg.angle} bands={1} speed={reduce ? 0 : cfg.speed} flow={cfg.flow} scale={cfg.scale} softness={1} silk={0}
         variation={cfg.variation} grainAmount={0} dpr={0.5} interactive={false} clickSwirl={false} intro={false} saturation={1.35} />
     </div>
   )
