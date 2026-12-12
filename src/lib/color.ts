@@ -46,3 +46,12 @@ export function stepPalette(step: number): string[] {
   const h = BASE_HUE + step * 137.508
   return [hslHex(h, 96, 54), hslHex(h + 52, 96, 56), hslHex(h + 150, 94, 56), hslHex(h + 215, 96, 54)]
 }
+
+/* Hue (0 to 360) of a #rrggbb colour. */
+export function hexHue(hex: string): number {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255), mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn
+  if (!d) return 0
+  const h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4
+  return (h * 60 + 360) % 360
+}
+

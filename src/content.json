@@ -3,106 +3,98 @@
   "copy": {
     "loadingLabel": "Loading",
     "welcomeTag": "Your aura, today",
-    "welcomeTitle": "Find your *aura* colour.",
-    "welcomeText": "Answer 22 short questions. Add a photo. Get your reading.",
+    "welcomeTitle": "A reading for this moment",
+    "welcomeText": "Answer 12 feeling words and 10 statements. Then, a photo: take one on the spot or upload one.",
     "welcomeButton": "Begin",
     "explainTag": "How it works",
-    "explainTitle": "Hello. Here's what we'll do:",
+    "explainTitle": "Here's what we'll do",
     "explainSteps": [
-      "Answer 22 short questions. Go with your first answer.",
-      "Take or upload one photo. It stays on your phone.",
-      "Read your aura, angel number and message."
+      "Tap the mood map and rate 12 words for right now.",
+      "Answer 10 statements about how you generally are. Then, a photo, taken on the spot or uploaded.",
+      "See your aura reading, colour and angel number."
     ],
-    "explainNote": "This is for fun and self-reflection. It is not a medical or scientific test.",
+    "explainNote": "Your answers shape the reading. Colours, archetypes and numbers are creative interpretations, not science.",
     "explainButton": "Continue",
     "readyTitle": "Ready?",
-    "readyText": "Find a quiet minute{, name}. There are no wrong answers.",
+    "readyText": "Take a moment{, name}. There are no wrong answers.",
     "readyButton": "Start",
     "quizBack": "Back",
     "partMood": "The Now",
     "partYou": "Who I am",
     "photoTag": "Photo",
-    "photoTitle": "Now, your photo.",
-    "photoText": "Face the light and look at the camera. Your photo doesn't change your reading: we draw your aura colours around it. It stays on your phone. We do not upload it.",
+    "photoTitle": "Add your photo",
+    "photoText": "Your photo appears only inside the aura image. It stays on your phone and does not affect your result.",
     "photoCamera": "Take a photo",
     "photoCapture": "Capture",
-    "photoUpload": "Upload one instead",
+    "photoUpload": "Upload a photo",
     "photoSkip": "Continue without a photo",
-    "photoDenied": "We could not open the camera. You can upload a photo instead.",
-    "resultTag": "Your aura",
+    "photoDenied": "Camera unavailable. You can upload a photo instead.",
+    "resultTag": "Your aura is ready",
     "resultButton": "Read my aura",
     "detailsTag": "Your reading",
     "nowHeading": "The Now",
-    "youHeading": "What makes YOU",
-    "helpsHeading": "What can help",
+    "youHeading": "Who I am",
+    "helpsHeading": "What may help",
     "watchHeading": "What to watch",
-    "basisHeading": "Where this comes from",
-    "detailsButton": "Next",
-    "angelTag": "Angel number",
-    "angelLabel": "Your message",
-    "angelButton": "Next",
-    "emailTag": "Email",
-    "emailTitle": "Where should we send your reading?",
-    "emailLabel": "Email",
-    "emailConsent": "Email me my reading. I can unsubscribe any time.",
-    "emailButton": "Send my reading",
-    "emailSkip": "Skip",
-    "emailBad": "Please enter a valid email.",
-    "emailNoConsent": "Please tick the box so we can send it.",
-    "emailNote": "Prototype: nothing is sent yet.",
+    "basisHeading": "You hold the pen",
+    "detailsButton": "Continue",
+    "angelTag": "A number for reflection",
+    "angelLabel": "Your angel number and divine guidance",
+    "angelButton": "Continue",
     "shareTag": "Share",
-    "shareTitle": "Share your *colours.*",
+    "shareTitle": "Preview your aura",
     "shareModes": [
-      "Just the image",
-      "Image with a few words",
-      "Story with 3 pages"
+      "Image only",
+      "Image with a line",
+      "Three-page story"
     ],
     "shareButton": "Share",
     "downloadButton": "Download",
     "shareFinish": "Done",
-    "shareNoSupport": "Sharing isn't available here, so we downloaded your image.",
-    "shareNoSupportMany": "Sharing isn't available here, so we downloaded your images.",
+    "shareNoSupport": "Sharing isn't supported here, so your image was downloaded.",
+    "shareNoSupportMany": "Sharing isn't supported here, so your images were downloaded.",
     "returnTag": "Come back anytime",
-    "returnText": "Your aura changes with your week. Come back for a new reading whenever you like.",
-    "returnButton": "Read my aura again",
+    "returnText": "Your feelings can change. Return whenever you want another snapshot.",
+    "returnButton": "Start again",
     "sourcesLabel": "Sources",
     "mapTag": "Check in",
     "mapTitle": "Where are you right now?",
-    "mapText": "Tap the spot that feels closest. There is no right place.",
+    "mapText": "Tap the place closest to how you feel. Your tap helps break a tie between mood groups.",
     "mapTop": "Energised",
     "mapBottom": "Calm",
     "mapLeft": "Unpleasant",
     "mapRight": "Pleasant",
-    "mapButton": "Next",
-    "dialHint": "Drag the glow, or tap a spot.",
+    "mapButton": "Continue",
+    "dialHint": "Drag the glow or tap a spot to choose your rating.",
     "dialAria": "Choose how much, from not at all to extremely",
     "nameTitle": "What should we call you?",
-    "nameText": "A nickname is fine. We use it in your reading and print it on your image. It is not saved or sent anywhere.",
-    "namePlaceholder": "Your nickname",
+    "nameText": "Add a nickname for your reading, or skip this step. It's printed under your aura image, and it isn't saved or sent anywhere.",
+    "namePlaceholder": "Nickname",
     "nameButton": "Continue",
     "nameSkip": "Skip",
     "introNowTitle": "The Now",
-    "introNowText": "First{, name}: 12 words about how you feel at this moment. Answer for right now, not for your whole life.",
-    "introNowNote": "Your mood changes through the day, so this part shows today.",
+    "introNowText": "First{, name}, rate 12 words for how you feel at this moment.",
+    "introNowNote": "This is a snapshot of now, not a description of who you are.",
     "introYouTitle": "Who I am",
-    "introYouText": "Next{, name}: 10 statements about how you usually are. Answer for most days, not for today.",
-    "introYouNote": "This part shows what stays steady about you.",
+    "introYouText": "Next{, name}, consider 10 statements about how you generally are.",
+    "introYouNote": "Think about most days, even if today feels different.",
     "introButton": "Continue",
     "shareBgLabel": "Background",
     "shareLight": "Light",
     "shareDark": "Dark",
     "dockAbout": "About",
     "dockSources": "Sources",
-    "dockContact": "Contact the creator",
+    "dockContact": "Contact",
     "close": "Close",
     "aboutText": [
-      "Aura-fy is a game of self-reflection. It is for fun and for thinking about yourself.",
-      "It is not a medical or psychology test. The questions come from published questionnaires. The aura colours and angel numbers are our own writing, and they are not science.",
-      "Your photo stays on your phone. We do not upload it."
+      "Your answers shape the reading. Colours, archetypes and numbers are creative interpretations, not science.",
+      "Your photo stays on your phone, appears only inside your aura image and does not affect the result.",
+      "Please keep in mind that Aura-fy serves as guidance alone, and should not be used for medical nor scientific means."
     ],
-    "explainTitleNamed": "Hello, {name}. Here's what we'll do:",
+    "explainTitleNamed": "Hello, {name}. Here's what we'll do",
     "counterOff": "Aura no. ––––",
-    "returnBye": "See you soon{, name}."
+    "returnBye": "See you another time{, name}.",
+    "whyHeading": "What this entails"
   },
   "moodIntro": "Right now, how much do you feel…",
   "moodScale": [
@@ -226,241 +218,326 @@
     "HP": {
       "name": "Radiant",
       "corner": "pleasant and energised",
-      "tagline": "Bright, active, open",
+      "tagline": "Room to begin",
       "pal": [
         "#FFB347",
         "#FF7A59",
         "#FFE08A"
       ],
-      "short": "You feel good and you have energy to use.",
-      "about": "On the mood map, this corner holds feelings that are pleasant and high in energy. Words like interested, active and strong sit here.",
-      "now": "Your answers point to a good mood with plenty of energy. This mix often makes starting things feel easy and saying yes feel natural.",
-      "undertone": "some energy and interest",
+      "short": "Pleasant feelings and energy lead this snapshot.",
+      "about": "Interested, Active and Strong make up this group.",
+      "now": "Your answers give this group the highest score. You may have more room to begin something now.",
+      "undertone": "a lift of interest or energy",
       "helps": [
-        "Pick the one thing that matters most and give it your first hour",
-        "Tell someone about something good from today"
+        "Choose one thing to begin.",
+        "Share an idea with someone if you want to.",
+        "Leave space before adding another plan."
       ],
       "watch": [
-        "Saying yes to more than you can finish",
-        "Skipping sleep because you feel fine"
+        "Saying yes before checking your time.",
+        "Mistaking a good moment for an obligation to do more."
       ],
-      "care": ""
+      "care": "An energetic moment can still include a need for rest."
     },
     "HN": {
       "name": "Blazing",
       "corner": "unpleasant and energised",
-      "tagline": "Charged, tense, alert",
+      "tagline": "A charged moment",
       "pal": [
         "#E8267A",
         "#FF5A36",
         "#8E2DE2"
       ],
-      "short": "You feel tense and wound up. Something is on your mind.",
-      "about": "On the mood map, this corner holds feelings that are unpleasant and high in energy. Words like anxious, irritable and guilty sit here.",
-      "now": "Your answers point to high energy that does not feel good: tense, wound up, maybe worried or guilty. Your body is ready to act, but the feeling has no clear place to go.",
-      "undertone": "some tension",
+      "short": "Unpleasant feelings and energy lead this snapshot.",
+      "about": "Anxious, Irritable and Guilty make up this group.",
+      "now": "Your answers give this group the highest score. Even a small decision may feel harder to leave alone right now.",
+      "undertone": "a charged edge",
       "helps": [
-        "Write the worry in one sentence. A written worry is smaller than a loose one",
-        "Move for ten minutes: walk fast, stretch or climb stairs"
+        "Pause before replying to a difficult message.",
+        "Step away from one source of noise for a moment.",
+        "Name the next decision that can wait."
       ],
       "watch": [
-        "Snapping at people who did not cause it",
-        "Scrolling bad news to calm down"
+        "Treating every urgent feeling as an urgent task.",
+        "Taking a brief reply as a full explanation."
       ],
-      "care": ""
+      "care": "A charged moment can change without needing an immediate answer."
     },
     "LP": {
       "name": "Serene",
       "corner": "pleasant and calm",
-      "tagline": "Calm, settled, content",
+      "tagline": "Room to settle",
       "pal": [
         "#2EC4B6",
         "#4F8BFF",
         "#A8EBD0"
       ],
-      "short": "You feel good and calm.",
-      "about": "On the mood map, this corner holds feelings that are pleasant and low in energy. Words like calm, placid and content sit here.",
-      "now": "Your answers point to a good mood with low energy: calm, settled, at ease. Nothing is pushing you right now.",
-      "undertone": "some calm",
+      "short": "Pleasant and calm feelings lead this snapshot.",
+      "about": "Calm, Placid and Content make up this group.",
+      "now": "Your answers give this group the highest score. There may be room to notice what is already working.",
+      "undertone": "a quieter ease",
       "helps": [
-        "Spend this time on something slow that you like",
-        "Notice what helped you get here, so you can do it again"
+        "Give a pleasant task a little room.",
+        "Notice one part of the day you would keep.",
+        "Choose a comfortable stopping point."
       ],
       "watch": [
-        "Letting small tasks pile up because waiting feels so easy"
+        "Letting a useful conversation wait indefinitely.",
+        "Assuming a calm moment must stay this way."
       ],
-      "care": ""
+      "care": "Calm can be useful without having to last."
     },
     "LN": {
       "name": "Veiled",
       "corner": "unpleasant and calm",
-      "tagline": "Low, tired, inward",
+      "tagline": "A quieter moment",
       "pal": [
         "#6C4DD9",
         "#3B3F9E",
         "#C9A7FF"
       ],
-      "short": "You feel low and your energy is down.",
-      "about": "On the mood map, this corner holds feelings that are unpleasant and low in energy. Words like bored, sad and tired sit here.",
-      "now": "Your answers point to low energy and a heavy mood: tired, flat or sad. That is a sign to slow down. It does not mean something is wrong with you.",
-      "undertone": "some tiredness",
+      "short": "Unpleasant and low-energy feelings lead this snapshot.",
+      "about": "Bored, Sad and Tired make up this group.",
+      "now": "Your answers give this group the highest score. Something small may take more effort right now, and that is a snapshot rather than an identity.",
+      "undertone": "a quieter, heavier note",
       "helps": [
-        "Pick one small thing and do only that",
-        "Send one line to someone you trust",
-        "Get daylight and a glass of water before anything else"
+        "Choose one small task or choose to rest.",
+        "Ask someone you trust for company if you want it.",
+        "Make the next task easier to start."
       ],
       "watch": [
-        "Pulling away from people for days"
+        "Expecting your usual pace from this moment.",
+        "Reading one difficult day as the whole story."
       ],
-      "care": "If this feeling lasts for weeks, or you think about hurting yourself, please talk to a doctor or counsellor, or contact a local crisis line."
+      "care": "If this feeling stays for weeks or gets hard to carry, talk to a doctor, a counsellor or a local crisis line."
     }
   },
   "intensity": {
-    "high": "This feeling is strong right now.",
-    "mid": "This feeling is clear, but it is not the only one.",
-    "low": "This feeling is mild. Your answers were spread out."
+    "high": "The leading group scored high in this snapshot.",
+    "mid": "The leading group scored in the middle range.",
+    "low": "The leading group scored low, so no mood group was strongly rated."
   },
   "nowLines": {
     "top": "You rated {words} highest.",
-    "under": "Under that, there is also {undertone}."
+    "under": "Your next-highest group adds {undertone}."
   },
   "traits": {
     "E": {
-      "low": "You scored {score} out of 25 on being outgoing, which is on the quiet side. You said you tend to stay in the background and do not talk much. That is a way of being, not a flaw.",
-      "mid": "You scored {score} out of 25 on being outgoing, which is near the middle. You are comfortable in company and fine alone. Which side shows depends on the day.",
-      "high": "You scored {score} out of 25 on being outgoing, which is high. You said you feel comfortable around people, start conversations and do not mind being the centre of attention."
+      "low": "Your outgoing score is {score} out of 25, in the lower band. Your answers lean toward a more reserved style; that says nothing about confidence.",
+      "mid": "Your outgoing score is {score} out of 25, in the middle band. Your answers show a mix rather than a strongly one-sided pattern.",
+      "high": "Your outgoing score is {score} out of 25, in the higher band. Your answers lean toward a more outgoing style, though this need not fit every situation."
     },
     "O": {
-      "low": "You scored {score} out of 25 on imagination, which is on the practical side. You said abstract ideas do not interest you much, and you prefer what is real and clear.",
-      "mid": "You scored {score} out of 25 on imagination, which is near the middle. You can enjoy a new idea and you also like things to be practical.",
-      "high": "You scored {score} out of 25 on imagination, which is high. You said you have a vivid imagination and like coming up with new ideas."
+      "low": "Your imagination score is {score} out of 25, in the lower band. Your answers lean toward the practical side; that does not mean you lack imagination.",
+      "mid": "Your imagination score is {score} out of 25, in the middle band. Your answers show a mix across the statements.",
+      "high": "Your imagination score is {score} out of 25, in the higher band. Your answers lean toward imaginative ideas, though this need not fit every situation."
     },
-    "near": "This is close to the middle, so on another day you could land on the other side."
+    "near": "This score is close to the middle; on another day you could land on the other side."
   },
   "flavors": {
     "out-img": {
       "name": "Spark",
-      "short": "You like people and you like ideas.",
-      "you": "Your answers say you like company and you like ideas. You said you start conversations, and you picture how things could be different.",
-      "helps": "You can get other people excited about an idea",
-      "watch": "You may start more things than you finish. Pick one to finish first."
+      "short": "People and possibilities",
+      "you": "Your answers lean outgoing and imaginative. On most days, talking through a possibility may help you give it shape.",
+      "helps": "A conversation may give an idea a useful next step.",
+      "watch": "A promising idea can become another commitment before you have time for it."
     },
     "out-gnd": {
       "name": "Hearth",
-      "short": "You like people and you like what works.",
-      "you": "Your answers say you like company and you like what is real and useful. You are at ease in a group, and you like solving practical problems.",
-      "helps": "You look after people in practical ways",
-      "watch": "You may give more than you have. Check on yourself first."
+      "short": "People and the tangible",
+      "you": "Your answers lean outgoing and practical. On most days, a conversation about what can be done may feel useful.",
+      "helps": "A shared task can turn discussion into something concrete.",
+      "watch": "A quick solution may leave an idea unexplored."
     },
     "in-img": {
       "name": "Moon",
-      "short": "You like time alone and you like ideas.",
-      "you": "Your answers say you recharge alone and you have a busy inner world. You think before you talk, and you enjoy ideas for their own sake.",
-      "helps": "You notice small details and feelings that other people miss",
-      "watch": "You may stay in your head too long. Say one thought out loud to someone."
+      "short": "Space for possibilities",
+      "you": "Your answers lean reserved and imaginative. On most days, you may prefer to give an idea room before sharing it.",
+      "helps": "A little space can help an unfinished idea develop.",
+      "watch": "An idea kept private may miss a useful response."
     },
     "in-gnd": {
       "name": "Root",
-      "short": "You like time alone and you like what is steady.",
-      "you": "Your answers say you recharge alone and you trust what is tested and steady. You like routines and clear ways of doing things.",
-      "helps": "People can count on you",
-      "watch": "You may keep old ways too long. Try one small change this month."
+      "short": "Space and the tangible",
+      "you": "Your answers lean reserved and practical. On most days, you may prefer to see the next concrete step before speaking.",
+      "helps": "A clear next step can make a task easier to approach.",
+      "watch": "A familiar approach can leave a new option untested."
     }
   },
   "basis": {
     "now": "The feeling words come from the Hedonic and Arousal Affect Scale (Roca et al., 2023). They sit on the mood map by Russell (1980), which describes feelings by how pleasant they are and how much energy they carry.",
     "you": "The statements come from the International Personality Item Pool, a public-domain set used in personality research. They measure two of the Big Five traits: being outgoing, and imagination.",
-    "ours": "The aura names, colours, flavour names and advice are our own writing. They are for fun and are not a diagnosis."
+    "ours": "The aura names, colours, flavour names and advice are our own writing."
   },
   "auras": {
     "HP-out-img": {
       "num": "1111",
       "meaning": "Awakening",
-      "msg": "A new idea is asking for attention. Pick the one that makes you most curious and spend 20 minutes on it today."
+      "msg": "Awakening can mean noticing an idea before deciding what to do with it.",
+      "reveal": "An open conversation meets a moment with room to begin.",
+      "why": "Your Interested, Active and Strong group led your mood scores, and your usual-style scores fell on the outgoing and imaginative sides. The aura, colour and number add creative symbolism, not a scientific conclusion.",
+      "reflect": "Which idea would become clearer if someone else heard it?",
+      "next": "Offer one unfinished idea to someone you trust.",
+      "share": "Share a new idea with someone you trust."
     },
     "HP-out-gnd": {
       "num": "333",
       "meaning": "Support",
-      "msg": "You have energy and people around you. Ask someone for one small thing, and offer one small thing back."
+      "msg": "Support can be as simple as letting someone see the first step.",
+      "reveal": "A shared task meets a moment that feels ready to move.",
+      "why": "Your Interested, Active and Strong group led your mood scores, and your usual-style scores fell on the outgoing and practical sides. The aura, colour and number add creative symbolism, not a scientific conclusion.",
+      "reflect": "What useful thing would be more enjoyable to do together?",
+      "next": "Invite someone to join one small task.",
+      "share": "Pick a small task to do together."
     },
     "HP-in-img": {
       "num": "1212",
       "meaning": "Self-Discovery",
-      "msg": "Notice what you enjoy when no one is watching. It shows you what you want more of."
+      "msg": "Self-discovery can begin with noticing which ideas hold your attention.",
+      "reveal": "A private possibility has room to grow in this bright moment.",
+      "why": "Your Interested, Active and Strong group led your mood scores, and your usual-style scores fell on the reserved and imaginative sides. The aura, colour and number add creative symbolism, not a scientific conclusion.",
+      "reflect": "Which idea feels worth exploring before you explain it?",
+      "next": "Give one idea a few quiet minutes.",
+      "share": "Give yourself time to play with a new idea."
     },
     "HP-in-gnd": {
       "num": "666",
       "meaning": "Gratitude",
-      "msg": "Write down three things that went well this week. It takes two minutes."
+      "msg": "Gratitude can be noticing a tool or routine that served you well.",
+      "reveal": "A clear next step meets a moment with energy to spare.",
+      "why": "Your Interested, Active and Strong group led your mood scores, and your usual-style scores fell on the reserved and practical sides. The aura, colour and number add creative symbolism, not a scientific conclusion.",
+      "reflect": "Which practical step feels satisfying to complete on your own?",
+      "next": "Choose one small step and finish it.",
+      "share": "Use your energy on one useful thing."
     },
     "HN-out-img": {
       "num": "555",
       "meaning": "Transformation",
-      "msg": "You feel restless because something wants to change. Pick one thing and change it this week, even slightly."
+      "msg": "Transformation can begin with making room for more than one response.",
+      "reveal": "A busy moment meets a mind that often explores possibilities aloud.",
+      "why": "Your Anxious, Irritable and Guilty group led your mood scores, and your usual-style scores fell on the outgoing and imaginative sides. The aura, colour and number add creative symbolism, not a scientific conclusion.",
+      "reflect": "Which idea needs a pause before it becomes a plan?",
+      "next": "Let one idea sit before sharing it.",
+      "share": "Talk an idea through before deciding what to do."
     },
     "HN-out-gnd": {
       "num": "1414",
       "meaning": "Inner Strength",
-      "msg": "You are carrying a lot. Choose one thing to put down today, and tell someone you did."
+      "msg": "Inner strength can include leaving a question open for now.",
+      "reveal": "A charged moment meets your usual interest in people and practical steps.",
+      "why": "Your Anxious, Irritable and Guilty group led your mood scores, and your usual-style scores fell on the outgoing and practical sides. The aura, colour and number add creative symbolism, not a scientific conclusion.",
+      "reflect": "Which conversation needs clarity rather than a quick solution?",
+      "next": "Draft one short reply and revisit it later.",
+      "share": "Ask someone to help you choose one next step."
     },
     "HN-in-img": {
       "num": "999",
       "meaning": "Release",
-      "msg": "One thought keeps coming back. Write it down, close the page, and leave it alone until tomorrow."
+      "msg": "Release can mean allowing a thought to remain unfinished.",
+      "reveal": "A charged moment meets a style that gives ideas private space.",
+      "why": "Your Anxious, Irritable and Guilty group led your mood scores, and your usual-style scores fell on the reserved and imaginative sides. The aura, colour and number add creative symbolism, not a scientific conclusion.",
+      "reflect": "Which possibility would you set aside until you have more room?",
+      "next": "Put one unfinished idea somewhere you can return to.",
+      "share": "Write down one thought and leave it for later."
     },
     "HN-in-gnd": {
       "num": "444",
       "meaning": "Protection",
-      "msg": "Say no to one thing this week. Protecting your time is part of looking after yourself."
+      "msg": "Protection can be a boundary around the time you give a task.",
+      "reveal": "A charged moment meets your preference for space and concrete steps.",
+      "why": "Your Anxious, Irritable and Guilty group led your mood scores, and your usual-style scores fell on the reserved and practical sides. The aura, colour and number add creative symbolism, not a scientific conclusion.",
+      "reflect": "What small part of this situation is actually yours to choose?",
+      "next": "Set aside one decision that can wait.",
+      "share": "Give yourself a moment before tackling one task."
     },
     "LP-out-img": {
       "num": "222",
       "meaning": "Alignment",
-      "msg": "What you want and what you are doing match right now. Keep it that way. Do not add more."
+      "msg": "Alignment can be giving an idea the pace it deserves.",
+      "reveal": "A calm moment meets your usual appetite for shared possibilities.",
+      "why": "Your Calm, Placid and Content group led your mood scores, and your usual-style scores fell on the outgoing and imaginative sides. The aura, colour and number add creative symbolism, not a scientific conclusion.",
+      "reflect": "Which idea would be pleasant to explore without a deadline?",
+      "next": "Share a possibility without making it a plan.",
+      "share": "Swap ideas with someone, without making a plan."
     },
     "LP-out-gnd": {
       "num": "888",
       "meaning": "Balance",
-      "msg": "You have enough right now. Stay here a while before you start the next thing."
+      "msg": "Balance can include noticing what does not need adjustment.",
+      "reveal": "A calm moment meets a practical way of connecting with people.",
+      "why": "Your Calm, Placid and Content group led your mood scores, and your usual-style scores fell on the outgoing and practical sides. The aura, colour and number add creative symbolism, not a scientific conclusion.",
+      "reflect": "What shared routine feels worth keeping as it is?",
+      "next": "Enjoy one familiar activity with someone.",
+      "share": "Share a simple task with someone you like."
     },
     "LP-in-img": {
       "num": "111",
       "meaning": "Intuition",
-      "msg": "Trust the first answer that comes to you today. You usually know already."
+      "msg": "Intuition can be a prompt to notice, not a guarantee of an answer.",
+      "reveal": "A calm moment gives your imaginative side a little more room.",
+      "why": "Your Calm, Placid and Content group led your mood scores, and your usual-style scores fell on the reserved and imaginative sides. The aura, colour and number add creative symbolism, not a scientific conclusion.",
+      "reflect": "Which possibility feels interesting even if it goes nowhere?",
+      "next": "Follow one thought for a few minutes.",
+      "share": "Follow a curious thought without rushing it."
     },
     "LP-in-gnd": {
       "num": "1010",
       "meaning": "Guidance",
-      "msg": "Nothing needs forcing. Do the next small step and see what comes."
+      "msg": "Guidance can be as ordinary as a clear next step.",
+      "reveal": "A calm moment meets your preference for space and useful steps.",
+      "why": "Your Calm, Placid and Content group led your mood scores, and your usual-style scores fell on the reserved and practical sides. The aura, colour and number add creative symbolism, not a scientific conclusion.",
+      "reflect": "Which familiar detail makes this part of your day easier?",
+      "next": "Keep one useful routine just as it is.",
+      "share": "Take your time with a familiar, useful task."
     },
     "LN-out-img": {
       "num": "1515",
-      "meaning": "Embrace Change",
-      "msg": "A small change is enough. Move a chair, call a friend, take a different way home."
+      "meaning": "Gentle Company",
+      "msg": "Being near people you like can help, even if you talk very little.",
+      "reveal": "A low-energy moment meets your usual interest in people and ideas.",
+      "why": "Your Bored, Sad and Tired group led your mood scores, and your usual-style scores fell on the outgoing and imaginative sides. The aura, colour and number add creative symbolism, not a scientific conclusion.",
+      "reflect": "Which conversation could leave an idea unfinished without asking more of you?",
+      "next": "Send a short note only if it feels helpful.",
+      "share": "Share a small idea if you'd like to."
     },
     "LN-out-gnd": {
       "num": "1616",
       "meaning": "Personal Growth",
-      "msg": "Rest counts as progress. Take one day off from fixing things."
+      "msg": "Personal growth can include recognising when a smaller plan is enough.",
+      "reveal": "A low-energy moment meets your usual interest in practical company.",
+      "why": "Your Bored, Sad and Tired group led your mood scores, and your usual-style scores fell on the outgoing and practical sides. The aura, colour and number add creative symbolism, not a scientific conclusion.",
+      "reflect": "What kind of company would ask the least of you today?",
+      "next": "Ask for low-key company if you want it.",
+      "share": "Ask someone to sit with you for a while."
     },
     "LN-in-img": {
       "num": "2020",
-      "meaning": "Trust the Journey",
-      "msg": "You do not need to see the whole plan. Do only the next step."
+      "meaning": "Rest and Return",
+      "msg": "Your ideas can wait while you rest. They are still yours when you come back.",
+      "reveal": "A low-energy moment meets your usual preference for space and ideas.",
+      "why": "Your Bored, Sad and Tired group led your mood scores, and your usual-style scores fell on the reserved and imaginative sides. The aura, colour and number add creative symbolism, not a scientific conclusion.",
+      "reflect": "Which idea can stay unfinished without needing your attention today?",
+      "next": "Leave one idea for another day.",
+      "share": "Leave an idea for later if you need to."
     },
     "LN-in-gnd": {
       "num": "1919",
       "meaning": "New Beginnings",
-      "msg": "You can start again when you are ready. Until then, be kind to yourself."
+      "msg": "New beginnings need not be dramatic; a fresh page can stay blank.",
+      "reveal": "A low-energy moment meets your usual preference for space and practicality.",
+      "why": "Your Bored, Sad and Tired group led your mood scores, and your usual-style scores fell on the reserved and practical sides. The aura, colour and number add creative symbolism, not a scientific conclusion.",
+      "reflect": "What is one task that could be made smaller today?",
+      "next": "Make one next step easier, or leave it for later.",
+      "share": "Make a task smaller, or leave it for another day."
     }
   },
   "quotes": [
-    "Your aura is not a verdict. It is how you feel this week. Come back when things change.",
-    "You were a different colour last month. Come back and see who you are now.",
-    "Nothing about you is fixed. That is good news.",
-    "Come back after a good week and after a hard one. Compare the colours.",
-    "Change does not wait until you feel ready. Keep going anyway.",
-    "A mood is weather. It passes, and it can be read."
+    "A mood is a snapshot, not a verdict.",
+    "Your answers can tell a different story on another day.",
+    "A familiar tendency can look different in different situations.",
+    "The colour is a creative lens on your answers.",
+    "You can return when you want another snapshot.",
+    "A reading can be useful without being a fixed label."
   ],
   "sources": [
     {
@@ -486,23 +563,179 @@
   ],
   "sourcesNote": "The questions are taken from published scales. The aura colours, names, descriptions and angel numbers are original creative design, and the result is for fun and reflection, not a diagnosis.",
   "mapLines": {
-    "match": "On the mood map you tapped the {corner} corner. That matches your words.",
-    "differ": "On the mood map you tapped the {corner} corner, but your words pointed to {name}. Both feelings are in the mix."
+    "match": "You tapped the {corner} part of the map, matching the leading group in your words.",
+    "differ": "You tapped the {corner} part of the map, while your words point to {name} feelings. A tap and word ratings can differ."
   },
   "counterUrl": "",
   "contactEmail": "mochii.devving@gmail.com",
   "wordNotes": {
-    "Interested": "Interested means something has your attention.",
-    "Active": "Active means your body is switched on and wants to do something.",
-    "Strong": "Strong means you feel able to handle what is in front of you.",
-    "Calm": "Calm means your body has settled.",
-    "Placid": "Placid means very still and unbothered.",
-    "Content": "Content means you would not change much about this moment.",
-    "Anxious": "Anxious means your mind is looking ahead for something that could go wrong.",
-    "Irritable": "Irritable means small things bother you more than usual.",
-    "Guilty": "Guilty means you feel you did, or did not do, something you should have.",
-    "Bored": "Bored means you want something to hold your attention and nothing does.",
-    "Sad": "Sad means something matters to you and feels lost or out of reach.",
-    "Tired": "Tired means your body or mind is asking for rest."
+    "Interested": "Interested can mean something has caught your attention.",
+    "Active": "Active can mean you feel ready to do something.",
+    "Strong": "Strong can mean feeling capable in this moment.",
+    "Calm": "Calm can mean feeling settled.",
+    "Placid": "Placid can mean feeling still or untroubled.",
+    "Content": "Content can mean feeling at ease with this moment.",
+    "Anxious": "Anxious can mean feeling uneasy about what may happen.",
+    "Irritable": "Irritable can mean things are bothering you more readily.",
+    "Guilty": "Guilty can mean feeling troubled about something you did or did not do.",
+    "Bored": "Bored can mean wanting something to hold your attention.",
+    "Sad": "Sad can mean feeling down or sorrowful.",
+    "Tired": "Tired can mean feeling low on energy."
+  },
+  "combos": {
+    "LN-out": "A low-energy moment can sit alongside an outgoing style on most days.",
+    "HN-out": "Feeling charged now does not cancel your generally outgoing tendencies.",
+    "HP-in": "Having energy now does not require a more outgoing style.",
+    "LP-out": "A calm moment can fit comfortably with an outgoing style.",
+    "nearMiddleBoth": "Both identity scores are near the middle, so another day could put either on the other side."
+  },
+  "colourLine": "Your main colour is {main}, with {second} and a touch of {accent}. {meaning}",
+  "colourLineShort": "Your main colour is {main}, with a touch of {accent}. {meaning}",
+  "colourWords": {
+    "red": {
+      "name": "red",
+      "from": 345,
+      "to": 15,
+      "meaning": "Red can stand for heat and drive."
+    },
+    "orange": {
+      "name": "orange",
+      "from": 15,
+      "to": 40,
+      "meaning": "Orange can stand for warmth and movement."
+    },
+    "gold": {
+      "name": "gold",
+      "from": 40,
+      "to": 65,
+      "meaning": "Gold can stand for brightness and confidence."
+    },
+    "lime": {
+      "name": "lime",
+      "from": 65,
+      "to": 100,
+      "meaning": "Lime can stand for freshness and a new start."
+    },
+    "green": {
+      "name": "green",
+      "from": 100,
+      "to": 150,
+      "meaning": "Green can stand for growth and steadiness."
+    },
+    "teal": {
+      "name": "teal",
+      "from": 150,
+      "to": 190,
+      "meaning": "Teal can stand for clarity and ease."
+    },
+    "blue": {
+      "name": "blue",
+      "from": 190,
+      "to": 225,
+      "meaning": "Blue can stand for calm and room to think."
+    },
+    "indigo": {
+      "name": "indigo",
+      "from": 225,
+      "to": 260,
+      "meaning": "Indigo can stand for depth and looking inward."
+    },
+    "violet": {
+      "name": "violet",
+      "from": 260,
+      "to": 290,
+      "meaning": "Violet can stand for imagination and reflection."
+    },
+    "magenta": {
+      "name": "magenta",
+      "from": 290,
+      "to": 345,
+      "meaning": "Magenta can stand for feeling and expression."
+    }
+  },
+  "resultWords": {
+    "_note": "Plain words for each part of a result, shown on the #preview page instead of codes like LN-in-img.",
+    "HP": "Upbeat",
+    "HN": "Uneasy",
+    "LP": "Calm",
+    "LN": "Low",
+    "out": "Outgoing",
+    "in": "Reserved",
+    "img": "Imaginative",
+    "gnd": "Practical"
+  },
+  "auraNames": {
+    "HP-out-img": {
+      "first": "Bright",
+      "accent": "Banter"
+    },
+    "HP-out-gnd": {
+      "first": "Busy",
+      "accent": "Hive"
+    },
+    "HP-in-img": {
+      "first": "Lively",
+      "accent": "Daydream"
+    },
+    "HP-in-gnd": {
+      "first": "Brisk",
+      "accent": "Tinker"
+    },
+    "HN-out-img": {
+      "first": "Tangled",
+      "accent": "Chatter"
+    },
+    "HN-out-gnd": {
+      "first": "Ruffled",
+      "accent": "Huddle"
+    },
+    "HN-in-img": {
+      "first": "Restless",
+      "accent": "Wonder"
+    },
+    "HN-in-gnd": {
+      "first": "Restless",
+      "accent": "Hands"
+    },
+    "LP-out-img": {
+      "first": "Gentle",
+      "accent": "Banter"
+    },
+    "LP-out-gnd": {
+      "first": "Cosy",
+      "accent": "Table"
+    },
+    "LP-in-img": {
+      "first": "Quiet",
+      "accent": "Wonder"
+    },
+    "LP-in-gnd": {
+      "first": "Settled",
+      "accent": "Ground"
+    },
+    "LN-out-img": {
+      "first": "Hushed",
+      "accent": "Chorus"
+    },
+    "LN-out-gnd": {
+      "first": "Muted",
+      "accent": "Huddle"
+    },
+    "LN-in-img": {
+      "first": "Hushed",
+      "accent": "Daydream"
+    },
+    "LN-in-gnd": {
+      "first": "Slower",
+      "accent": "Steps"
+    }
+  },
+  "moodLines": {
+    "_note": "Shown in 'What this entails'. Words in {braces} come from resultWords. Only one of none / tieMap / tie / close is shown; mixed can be added to it.",
+    "none": "You didn't rate any feeling word above \"Not at all\", so no mood group led. A fixed order chose {chosen}.",
+    "tieMap": "{tied} feelings tied at {score} each. Your tap on the map chose {chosen}.",
+    "tie": "{tied} feelings tied at {score} each. Your map tap was in another part, so a fixed order chose {chosen}.",
+    "close": "It was close: {chosen} feelings scored {score} and {second} {score2}. Another moment could tip it the other way.",
+    "mixed": "Your feelings were mixed: no group stood far above the others."
   }
 }

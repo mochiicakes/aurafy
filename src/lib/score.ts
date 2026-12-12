@@ -1,5 +1,5 @@
 import C from '../content.json'
-import { auraColours } from './color'
+import { auraColours, hexHue } from './color'
 
 export type Item = { kind: 'mood' | 'you'; text: string; lead: string; scale: string[]; quad?: string; axis?: string; rev?: boolean }
 
@@ -9,6 +9,9 @@ export const QUIZ: Item[] = [
 ]
 
 export type Aura = ReturnType<typeof computeAura>
+/* Per-aura writing: angel number, meaning and message, plus the reveal line, "why" text,
+   a reflection question, a next step and the share caption. */
+export type AuraText = { num: string; meaning: string; msg: string; reveal: string; why: string; reflect: string; next: string; share: string }
 
 // answers[i] is the index of the chosen scale option: 0 to 4
 export function computeAura(answers: (number | undefined)[], mapQuad?: string) {
@@ -27,15 +30,19 @@ export function computeAura(answers: (number | undefined)[], mapQuad?: string) {
   const o = oSum > 15 ? 'img' : 'gnd'
   const quads = C.quads as Record<string, (typeof C.quads)['HP']>
   const flavors = C.flavors as Record<string, (typeof C.flavors)['out-img']>
-  const auras = C.auras as Record<string, { num: string; meaning: string; msg: string }>
+  const auras = C.auras as Record<string, AuraText>
   const Q = quads[p], Q2 = quads[s], F = flavors[e + '-' + o], A = auras[`${p}-${e}-${o}`]
+  /* Display name: an optional per-aura name from content.json "auraNames" (first word + italic accent word),
+     otherwise the mood group name + the style name, e.g. "Veiled Root". */
+  const own = (C as { auraNames?: Record<string, { first: string; accent: string }> }).auraNames?.[`${p}-${e}-${o}`]
+  const first = own?.first || Q.name, accent = own?.accent || F.name
   const top = rated.filter((r) => r.quad === p && r.v > 0).sort((a, b) => b.v - a.v).slice(0, 2)
   const level = c[p] >= 9 ? 'high' : c[p] >= 5 ? 'mid' : 'low'
   const valence = (c.HP + c.LP - c.HN - c.LN) / 24, arousal = (c.HP + c.HN - c.LP - c.LN) / 24
   const { pal1, pal2 } = auraColours(valence, arousal, eSum, oSum)
   return {
     key: `${p}-${e}-${o}`, fk: `${e}-${o}`, p, s, mapQuad, counts: c, e, o, eSum, oSum, top, level, Q, Q2, F, A,
-    name: `${Q.name} ${F.name}`,
+    first, accent, name: `${first} ${accent}`,
     valence, arousal,
     intensity: 0.5 + 0.5 * (c[p] / 12),
     pal1, pal2,
@@ -55,3 +62,56 @@ export function sampleAura(key: string) {
     return q.rev ? 4 - v : v
   }))
 }
+
+/* Bridging lines between today's mood and the usual style, keyed by mood + outgoing/reserved, e.g. "LN-out". */
+export const comboKey = (a: Pick<Aura, 'p' | 'e'>) => `${a.p}-${a.e}`
+
+/* Plain word for a mood group or style part, e.g. HP -> "Upbeat" (content.json "resultWords"). */
+export const word = (k: string) => (C.resultWords as Record<string, string>)[k] ?? k
+const listWords = (ks: string[]) => { const w = ks.map(word); return w.length > 1 ? `${w.slice(0, -1).join(', ')} and ${w[w.length - 1]}` : w[0] }
+
+/* Lines explaining how the mood result was decided, so a tie or a close call is never hidden:
+   - none: no feeling word rated above "Not at all";
+   - tieMap / tie: two or more groups share the top score (the map tap, or else the fixed order, chose);
+   - close: the top two groups are 1 point apart;
+   - mixed (added to the above): all four groups within 2 points of each other. */
+export function moodLines(a: Pick<Aura, 'p' | 's' | 'counts' | 'mapQuad'>): string[] {
+  const L = C.moodLines as Record<string, string>, c = a.counts, top = c[a.p]
+  const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(v[k]))
+  const out: string[] = []
+  const tied = ['HP', 'LP', 'HN', 'LN'].filter((q) => c[q] === top)
+  if (top === 0) out.push(fill(L.none, { chosen: word(a.p) }))
+  else if (tied.length > 1) out.push(fill(a.mapQuad && tied.includes(a.mapQuad) ? L.tieMap : L.tie, { tied: listWords(tied), score: top, chosen: word(a.p) }))
+  else if (top - c[a.s] === 1) out.push(fill(L.close, { chosen: word(a.p), score: top, second: word(a.s), score2: c[a.s] }))
+  const vals = Object.values(c)
+  if (top > 0 && Math.max(...vals) - Math.min(...vals) <= 2) out.push(L.mixed)
+  return out
+}
+
+/* Bridging lines for a reading: the mood + style bridge if one is written for this pair (e.g. "LN-out"),
+   then "nearMiddleBoth" when both trait scores are 13 to 17, the band that adds "another day could differ". */
+export function comboLines(a: Pick<Aura, 'p' | 'e' | 'eSum' | 'oSum'>): string[] {
+  const combos = C.combos as Record<string, string>
+  const out: string[] = []
+  const bridge = combos[comboKey(a)]
+  if (bridge) out.push(bridge)
+  const near = (n: number) => n >= 13 && n <= 17
+  if (near(a.eSum) && near(a.oSum) && combos.nearMiddleBoth) out.push(combos.nearMiddleBoth)
+  return out
+}
+
+type ColourWord = { name: string; from: number; to: number; meaning: string }
+/* The colour family a hue falls in, from content.json "colourWords" (red wraps round 0). */
+export function colourFamily(hex: string): ColourWord {
+  const h = hexHue(hex), words = Object.values(C.colourWords as Record<string, ColourWord>)
+  return words.find((w) => (w.from > w.to ? h >= w.from || h < w.to : h >= w.from && h < w.to)) ?? words[0]
+}
+
+/* One line naming the colours actually on this person's card, so the words always match the picture:
+   main = mood colour (pal1[0]), second = set moved by outgoing score (pal2[0]), accent = imagination accent (pal2[2]). */
+export function colourLine(a: Pick<Aura, 'pal1' | 'pal2'>): string {
+  const main = colourFamily(a.pal1[0]), second = colourFamily(a.pal2[0]), accent = colourFamily(a.pal2[2])
+  const fill = (s: string) => s.replace('{main}', main.name).replace('{second}', second.name).replace('{accent}', accent.name).replace('{meaning}', main.meaning)
+  return second.name === main.name || second.name === accent.name ? fill(C.colourLineShort) : fill(C.colourLine)
+}
+

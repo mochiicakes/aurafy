@@ -105,17 +105,17 @@ async def journey(b, scheme, res, checks, first):
     await measure(pg, 'welcome', res)
     await step('Begin', lambda: pg.get_by_role('button', name='Begin').click(), 'name')
     await pg.fill('#nick', 'Testy')
-    await step('Continue', lambda: pg.get_by_role('button', name='Continue').click(), 'explain')
+    await step('Continue', lambda: pg.get_by_role('button', name='Continue', exact=True).click(), 'explain')
     await step('Start', lambda: pg.get_by_role('button', name='Start').click(), 'introNow')
-    await step('Continue', lambda: pg.get_by_role('button', name='Continue').click(), 'map')
+    await step('Continue', lambda: pg.get_by_role('button', name='Continue', exact=True).click(), 'map')
     m = pg.locator('[role=application]'); await m.focus(); await pg.keyboard.press('ArrowRight'); await pg.keyboard.press('ArrowUp'); await pg.wait_for_timeout(200)
     if first: checks['map announces position'] = await pg.locator('[aria-live]').filter(has_text='and').first.inner_text()
     await pg.mouse.click(*(lambda bb: (bb['x'] + bb['width'] * 0.7, bb['y'] + bb['height'] * 0.3))(await m.bounding_box()))
-    await step('Next', lambda: pg.get_by_role('button', name='Next').click(), 'quiz')
+    await step('Next', lambda: pg.get_by_role('button', name='Continue', exact=True).click(), 'quiz')
     for i in range(22):
         if i == 12:
             await pg.wait_for_timeout(500); focus['introYou'] = await active(pg); await measure(pg, 'introYou', res)
-            await step('Continue', lambda: pg.get_by_role('button', name='Continue').click(), 'quiz part 2')
+            await step('Continue', lambda: pg.get_by_role('button', name='Continue', exact=True).click(), 'quiz part 2')
         await pg.wait_for_function(f"document.body.textContent.includes('Question {i+1} of 22')"); await pg.wait_for_timeout(350)
         if i == 1: focus['quiz next question'] = await active(pg)
         t = await pg.locator('[role=slider]').locator('..').bounding_box()
@@ -130,8 +130,8 @@ async def journey(b, scheme, res, checks, first):
     if first: await pg.screenshot(path=OUT / f'audit-nophoto-{scheme}.png')
     await step('Read', lambda: pg.get_by_role('button', name='Read my aura').click(), 'details')
     await pg.evaluate("document.querySelector('section').scrollTo(0, 99999)"); await pg.wait_for_timeout(400); await measure(pg, 'details (end)', res)
-    await step('Next', lambda: pg.get_by_role('button', name='Next').click(), 'angel')
-    await step('Next', lambda: pg.get_by_role('button', name='Next').click(), 'share (no email step before it)')
+    await step('Next', lambda: pg.get_by_role('button', name='Continue', exact=True).click(), 'angel')
+    await step('Next', lambda: pg.get_by_role('button', name='Continue', exact=True).click(), 'share (no email step before it)')
     if first:
         checks['email step gone'] = await pg.locator('#email').count() == 0
         dl = []; pg.on('download', lambda d: dl.append(d.suggested_filename))
@@ -139,9 +139,9 @@ async def journey(b, scheme, res, checks, first):
         checks['share fallback message'] = await pg.locator('section [role=alert]').inner_text()
     await step('Done', lambda: pg.get_by_role('button', name='Done').click(), 'return')
     if first:
-        checks['counter placeholder hidden'] = 'AURA NO.' not in (await pg.evaluate("[...document.querySelectorAll('#root > div[aria-hidden]')].map(e => e.innerText).join(' ')")).upper()
-        checks['contact link hidden (placeholder address)'] = await pg.locator('a[href^="mailto:"]').count() == 0
-        await pg.get_by_role('button', name='Read my aura again').click(); await pg.wait_for_timeout(600)
+        checks['counter shown (outside the quiz)'] = await pg.locator('.counter-label').count() == 1
+        checks['contact link shown (real address set)'] = await pg.locator('a[href^="mailto:"]').count() == 1
+        await pg.get_by_role('button', name='Start again').click(); await pg.wait_for_timeout(600)
         await pg.get_by_role('button', name='Begin').click(); await pg.wait_for_timeout(600)
         checks['again clears nickname'] = (await pg.input_value('#nick')) == ''
         checks['focus after screen changes'] = focus

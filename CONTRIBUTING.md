@@ -21,7 +21,7 @@ python3 scripts/audit.py 3   # text contrast on every screen, slider contrast, f
 
 ## Where things are
 
-- All user-facing text: `src/content.json`. Do not hard-code copy in components. Use `{, name}` / `{name}` tokens for the nickname. Run `python3 scripts/export_content.py` after changes to regenerate `aura-content.md`. Follow `docs/WRITING.md`.
+- All user-facing text: `src/content.json`. Do not hard-code copy in components. Use `{, name}` / `{name}` tokens for the nickname. It is the only content file: there is no separate copy to keep in step. Follow `docs/WRITING.md`.
 - Flow and state: `src/App.tsx` (steps: loading, welcome, name, explain, introNow, map, quiz, introYou, photo, result, details, angel, share, return). Screens: `src/screens/`. Shared `Screen` (moves focus to the heading) and helpers: `src/ui.tsx`. All 16 auras on one page: `#preview` (`src/screens/Preview.tsx`).
 - Scoring: `src/lib/score.ts`. Colours: `src/lib/color.ts`. Canvas drawing (portrait with or without photo, share pages, the 8 patterns in `AURA_PATTERNS`): `src/lib/canvas.ts`.
 - Background: `src/Background.tsx` using `src/parts/Grainient.tsx` (third-party, keep its licence header, do not restyle it; configure it through props).

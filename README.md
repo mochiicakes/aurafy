@@ -48,7 +48,6 @@ The question sources are listed in the app (Sources) and in `SPECS.md`.
 | `src/lib/score.ts` | Scoring and aura selection |
 | `src/lib/canvas.ts` | Canvas drawing for the framed portrait and the share pages |
 | `src/content.json` | **All text** shown in the app |
-| `aura-content.md` | Readable copy of the text for editing; can lag behind `content.json` |
 | `backend/` | API: anonymous reading counter (Cloudflare Worker + D1). Not deployed yet |
 | `walk.py` | End-to-end browser test (Playwright) |
 | `CONTRIBUTING.md`, `PLAN.md`, `SPECS.md`, `DEVLOG.md` | Contributor rules, plan, specification, history |

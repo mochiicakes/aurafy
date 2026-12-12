@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import C from '../content.json'
-import { AURA_KEYS, QUIZ, computeAura, sampleAura } from './score'
-import { auraColours, moodHue } from './color'
+import { AURA_KEYS, QUIZ, colourFamily, colourLine, comboKey, comboLines, computeAura, moodLines, sampleAura } from './score'
+import { auraColours, hslHex, moodHue } from './color'
 import { personal } from '../ui'
 
 /* Build an answer list: mood words by quadrant, personality items by axis (answer as given, before reverse scoring). */
@@ -89,6 +89,71 @@ describe('computeAura', () => {
 describe('sampleAura', () => {
   it('gives back the aura it was asked for, for all 16 keys', () => {
     for (const k of AURA_KEYS) expect(sampleAura(k).key).toBe(k)
+  })
+})
+
+describe('combo lines', () => {
+  const combos = C.combos as Record<string, string>
+  it('builds the key from mood group and outgoing/reserved', () => {
+    expect(comboKey(computeAura(answers({ LN: 4 }, { E: 4 })))).toBe('LN-out')
+  })
+  it('adds the bridge line when one is written for the pair', () => {
+    const a = computeAura(QUIZ.map((q) => (q.kind === 'mood' ? (q.quad === 'LN' ? 4 : 0) : q.axis === 'E' ? (q.rev ? 0 : 4) : 2)))
+    expect(comboLines(a)).toContain(combos['LN-out'])
+  })
+  it('explains ties, close calls, mixed moods and empty ratings', () => {
+    const L = C.moodLines as Record<string, string>
+    const words = (C.resultWords as Record<string, string>)
+    // tie decided by the map tap
+    const tie = moodLines(computeAura(answers({ HP: 2, LN: 2 }), 'LN'))
+    expect(tie[0]).toBe(L.tieMap.replace('{tied}', `${words.HP} and ${words.LN}`).replace('{score}', '6').replace('{chosen}', words.LN))
+    // tie decided by the fixed order (tap elsewhere)
+    expect(moodLines(computeAura(answers({ HP: 2, LN: 2 }), 'HN'))[0]).toContain(words.HP)
+    expect(moodLines(computeAura(answers({ HP: 2, LN: 2 }), 'HN'))[0]).toContain('fixed order')
+    // close call: one point apart
+    const a = answers({ HP: 2, LN: 2 }); a[QUIZ.findIndex((q) => q.quad === 'HP')] = 3
+    expect(moodLines(computeAura(a))[0]).toContain('close')
+    // clear lead: nothing to explain
+    expect(moodLines(computeAura(answers({ HP: 4, LN: 1 })))).toEqual([])
+    // nothing rated
+    expect(moodLines(computeAura(answers({})))[0]).toContain('Not at all')
+    // mixed: all groups within 2 points
+    expect(moodLines(computeAura(answers({ HP: 1, HN: 1, LP: 1, LN: 1 }), 'HP'))).toContain(L.mixed)
+  })
+  it('adds the near-middle line only when both traits are 13 to 17', () => {
+    expect(comboLines(computeAura(answers({ HP: 3 }, { E: 2, O: 2 })))).toContain(combos.nearMiddleBoth)
+    // Fully outgoing (reversed items answered the other way): E = 25, O = 15.
+    const outgoing = QUIZ.map((q) => (q.kind === 'mood' ? (q.quad === 'HP' ? 3 : 0) : q.axis === 'E' ? (q.rev ? 0 : 4) : 2))
+    expect(computeAura(outgoing).eSum).toBe(25)
+    expect(comboLines(computeAura(outgoing))).not.toContain(combos.nearMiddleBoth)
+  })
+  it('every aura has all its writing filled in', () => {
+    for (const k of AURA_KEYS) for (const f of ['num', 'meaning', 'msg', 'reveal', 'why', 'reflect', 'next', 'share'])
+      expect((C.auras as Record<string, Record<string, string>>)[k][f], `${k}.${f}`).toBeTruthy()
+  })
+})
+
+describe('aura names', () => {
+  it('falls back to mood group + style name when no per-aura name is set', () => {
+    const a = sampleAura('LN-in-gnd')
+    const own = (C as { auraNames?: Record<string, { first: string; accent: string }> }).auraNames?.['LN-in-gnd']
+    expect(a.name).toBe(own ? `${own.first} ${own.accent}` : `${a.Q.name} ${a.F.name}`)
+  })
+})
+
+describe('colour line', () => {
+  it('names the colour family of the main colour actually on the card', () => {
+    for (const k of AURA_KEYS) {
+      const a = sampleAura(k)
+      expect(colourLine(a)).toContain(`Your main colour is ${colourFamily(a.pal1[0]).name}`)
+      expect(colourLine(a)).toContain(colourFamily(a.pal2[2]).name)
+    }
+  })
+  it('covers the whole colour wheel with no gaps', () => {
+    for (let h = 0; h < 360; h++) expect(colourFamily('#' + [0, 0, 0].join('')).name).toBeTruthy()
+    const names = new Set<string>()
+    for (let h = 0; h < 360; h += 1) names.add(colourFamily(hslHex(h, 90, 55)).name)
+    expect(names.size).toBe(10)
   })
 })
 

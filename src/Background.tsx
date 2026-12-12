@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { animate } from 'motion/react'
 import GrainientRaw from './parts/Grainient'
-import { hslHex, stepPalette } from './lib/color'
+import { hexHue, hslHex, stepPalette } from './lib/color'
 const Grainient = GrainientRaw as any
 
 const toRgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16))
@@ -14,15 +14,9 @@ const mix = (a: string, b: string, k = 0.5) => toHex(toRgb(a).map((v, i) => v + 
 /* Light: a smooth ramp through the four colours.
    Dark: mostly true black, with one glowing band of two neighbouring colours (they sit about 50 degrees apart on the
    wheel). Blending colours from opposite sides of the wheel is what turned grey and muddy, so dark mode never does it. */
-const hueOf = (hex: string) => {
-  const [r, g, b] = toRgb(hex).map((v) => v / 255), mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn
-  if (!d) return 0
-  const h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4
-  return (h * 60 + 360) % 360
-}
 /* The dark tone a colour fades into. Cool colours keep their own hue; warm ones (orange, yellow, lime) would turn
    brown or olive, so they fade into deep navy instead, like amber light on a night sky. */
-const shadow = (hex: string) => { const h = hueOf(hex); return h > 15 && h < 95 ? '#0b1634' : hslHex(h, 78, 13) }
+const shadow = (hex: string) => { const h = hexHue(hex); return h > 15 && h < 95 ? '#0b1634' : hslHex(h, 78, 13) }
 const ramp = (c: string[], dark: boolean) => dark
   ? ['#000000', '#000000', '#000000', shadow(c[0]), c[0], mix(c[1], '#ffffff', 0.22), shadow(c[1]), '#000000']
   : [c[0], mix(c[0], c[1]), c[1], mix(c[1], c[2]), c[2], mix(c[2], c[3]), c[3], mix(c[3], c[0])]

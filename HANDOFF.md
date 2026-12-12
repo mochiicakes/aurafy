@@ -20,7 +20,6 @@ The test scripts need Playwright with Chromium. WebGL flags are inside the scrip
 | Path | What |
 | --- | --- |
 | `src/content.json` | All words: questions, results, messages, UI copy. Name tokens `{, name}` and `{name}` |
-| `aura-content.md` | Generated from `content.json` by `scripts/export_content.py`. Do not edit by hand |
 | `src/App.tsx`, `src/screens/` | Flow and state; the screens. `#preview` shows all 16 auras |
 | `src/Background.tsx`, `src/parts/Grainient.tsx` | Moving aura background (WebGL) |
 | `src/lib/score.ts` | Scoring and the 16 aura types |
@@ -35,7 +34,7 @@ The test scripts need Playwright with Chromium. WebGL flags are inside the scrip
 
 ## Done and checked (this round)
 
-- Result writing, trait bands, one-line word notes rewritten; the old content is in `docs/archive/`.
+- Result writing, trait bands, one-line word notes rewritten. Earlier versions are in git history.
 - 8 aura patterns; contact sheet viewed: distinct shapes, colours change with the result.
 - Nickname shown in: both intro pages, quiz header, result title, reading, message, ending, portrait and share images.
 - Backend schema: tested in SQLite (counter, constraints, cascade delete).
