@@ -133,3 +133,20 @@ Owner feedback and what was done:
 - Dark mode background rebuilt after reference images: mostly true black, one glowing band of two neighbouring colours; warm colours fade into deep navy instead of brown/olive; grain lighter. Dark veil kept at 0.52 to 0.6 for contrast.
 - Light/dark switch now fades (about 1.6 s): veils cross-fade, the second layer fades out to swap its blend mode, page colours transition; instant with reduced motion. Measured: brightness moves smoothly with no jump.
 - Verified: audit 4 light + 4 dark loads, 124 pairs, 0 below target (slider included); 14 unit tests; walk light/dark no errors; hit.py 0 covered.
+
+## Content v2 merge (2026-12-12)
+- Merged `docs/notion/content-v2.json` into `src/content.json`: nested keys replaced one by one, keys missing from the new file kept (`pal`, newer copy keys), `name` dropped from `auras`, `_` notes dropped. Fixed keys untouched: quiz items and scales, `sources`, `basis`, `counterUrl`, `contactEmail`. Angel numbers unchanged (checked). New `copy.whyHeading` = "Why you got this".
+- Wired: `reveal` under the aura name (result); a "Why you got this" panel at the end of the reading with `why`, `colour` and combo lines, followed by the sources under `basisHeading`; `reflect` and `next` as star-bullet lines under the angel message; `share` as the caption on the "Image with a line" share image; all of these also on `#preview`.
+- Combos: `comboKey(a)` = mood + outgoing/reserved (e.g. `LN-out`). `comboLines(a)` adds the bridge line if written, `nearTie` only for an exact tie between the top two mood groups (no near-tie threshold exists), and `nearMiddleBoth` when both trait scores are 13 to 17.
+- Layout: result and angel cards now scale with screen height so the new lines fit (390x844 fits without scrolling; 375x667 angel screen needs a short scroll).
+- Checks: 19 unit tests (5 new for combos and complete aura text), build, `hit.py` 0 covered, `walk.py` light/dark no errors, audit 3+3 loads 0 below target; screenshots of result, reading, angel and share at 375x667 and 390x844, light and dark: no overflow.
+- Not checked: `1-notion-brief.md` and `content-v2.template.json` were not in the repo, so the "Never" list and template validation used the prompt's own list, `docs/WRITING.md` and the PR writing rules instead.
+
+## Names, captions and decision lines (2026-12-12)
+- Notion round 2 applied selectively: `auraNames` (16 two-word names, accent word in italics), 16 share captions, `resultWords`, share fallback lines. Owner decisions made earlier today were kept (nickname, photo, angel label, headings, About, removed email copy, dynamic colour line).
+- 1515 and 2020 meanings rewritten to comfort rather than instruct: "Gentle Company", "Rest and Return".
+- `moodLines()`: explains exact ties (and whether the map tap or the fixed order chose), close calls (1 point), mixed moods (all groups within 2 points) and empty ratings. Replaces the generic `nearTie` combo.
+- Map line no longer names the old group ("Radiant"); it says "your words point to pleasant and energised feelings".
+- Display names come from `auraNames` with a fallback to group + style name; canvas, reading and preview use `first` / `accent`.
+- Only `src/content.json` remains as content: `aura-content.md`, the export script, the archive and the merged Notion JSON were removed.
+- Checks: 22 unit tests, build, `hit.py` 0, `walk.py` light/dark no errors, audit 2+2 loads 0 below target, preview 16 cards at 1280 and 390 with no overflow.

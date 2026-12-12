@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState } from 'react'
 import C from '../content.json'
-import { AURA_KEYS, sampleAura } from '../lib/score'
+import { AURA_KEYS, colourLine, sampleAura, word } from '../lib/score'
 import { AURA_PATTERNS, ctxState, renderCard } from '../lib/canvas'
 import { useDark } from '../lib/useDark'
 import Celestial from '../parts/Celestial'
+import Glint from '../parts/Glint'
 import { em } from '../ui'
 
 /* All 16 auras on one page: the aura card (no photo), name, tagline, short description, angel number, meaning and message.
@@ -57,7 +58,7 @@ export default function Preview() {
           const Q = (C.quads as Record<string, { name: string; corner: string; tagline: string; short: string }>)[quad]
           return (
             <section key={quad} className="mt-12" aria-labelledby={`q-${quad}`}>
-              <h2 id={`q-${quad}`} className="h2">{Q.name} <span className="text-muted text-[0.5em]">{Q.corner}</span></h2>
+              <h2 id={`q-${quad}`} className="h2">{word(quad)} <span className="text-muted text-[0.5em]">{Q.corner}</span></h2>
               <p className="mt-2 max-w-[70ch] text-muted">{Q.short}</p>
               <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
                 {auras.filter((a) => a.p === quad).map((a) => (
@@ -65,14 +66,18 @@ export default function Preview() {
                     {cards[a.key]
                       ? <img src={cards[a.key]} alt={`${a.name} aura card`} className="block aspect-[4/5] w-full shadow-[0_18px_40px_-22px_rgba(20,20,30,0.5)]" />
                       : <div className="aspect-[4/5] w-full animate-pulse bg-line/30" aria-label="Drawing" />}
-                    <h3 className="font-display mt-4 text-[30px] leading-none">{em(`${a.Q.name} *${a.F.name}*`)}</h3>
-                    <p className="mt-1 font-mono text-[12px] text-muted">{a.key}</p>
+                    <h3 className="font-display mt-4 text-[30px] leading-none">{em(`${a.first} *${a.accent}*`)}</h3>
+                    <p className="label mt-2 !text-ink">{[a.p, a.e, a.o].map(word).join(' · ')}</p>
                     <p className="mt-2 text-[15px]">{a.Q.tagline}. {a.F.short}</p>
+                    <p className="mt-2 text-[15px]">{a.A.reveal}</p>
+                    <p className="mt-2 text-[14px] text-muted">{colourLine(a)}</p>
                     <div className="mt-4 flex items-baseline justify-between border-t border-line pt-3">
                       <span className="font-display text-[44px] leading-none">{a.A.num}</span>
                       <span className="label !text-ink">{a.A.meaning}</span>
                     </div>
                     <p className="font-display mt-3 text-[20px] leading-[1.2]">{a.A.msg}</p>
+                    <ul className="mt-3 grid gap-1.5 text-[14px]">{[a.A.reflect, a.A.next].map((t) => <li key={t} className="grid grid-cols-[18px_1fr] items-baseline"><span aria-hidden><Glint h={10} /></span>{t}</li>)}</ul>
+                    <p className="mt-3 text-[14px] text-muted">Share caption: “{a.A.share}”</p>
                     <div className="mt-4 flex gap-1.5" aria-hidden>{[...a.pal1, ...a.pal2].map((c, i) => <span key={i} className="h-3 flex-1" style={{ background: c }} />)}</div>
                   </article>
                 ))}

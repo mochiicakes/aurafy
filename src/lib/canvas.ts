@@ -183,7 +183,7 @@ function corners(x: Ctx, A: Aura) {
   x.font = `500 24px ${SANS}`; spaced(x, 4);
   x.textAlign = 'left'; { const t = [ctxState.name, ctxState.serial ? 'AURA NO. ' + ctxState.serial : ''].filter(Boolean).join(' · ').toUpperCase(); if (t) x.fillText(t, 72, SAFE_T + 30); }
   x.textAlign = 'right'; x.fillText(dateStr(), SW_ - 72, SAFE_T + 30);
-  x.textAlign = 'left'; x.fillText(A.Q.name.toUpperCase() + ' / ' + A.F.name.toUpperCase(), 72, SAFE_B - 20);
+  x.textAlign = 'left'; x.fillText(A.first.toUpperCase() + ' / ' + A.accent.toUpperCase(), 72, SAFE_B - 20);
   x.textAlign = 'right'; x.fillText(ctxState.appName.toUpperCase(), SW_ - 72, SAFE_B - 20);
   spaced(x, 0);
   celestial(x, KIND[A.fk], SW_ - 90, SAFE_T + 100, 26, ink); celestial(x, 'star', 90, SAFE_B - 80, 18, ink);
@@ -197,14 +197,17 @@ function corners(x: Ctx, A: Aura) {
 export function pageImage(A: Aura): HTMLCanvasElement { const [c, x] = storyBase(A); placeCard(x, A, 800, SH_ / 2); return c; }
 export function pageDainty(A: Aura): HTMLCanvasElement {
   const [c, x] = storyBase(A); placeCard(x, A, 700, (SAFE_T + SAFE_B) / 2); corners(x, A);
-  x.fillStyle = INK(); x.font = `italic 400 64px ${SERIF}`; x.textAlign = 'center'; x.fillText(A.F.name, SW_ / 2, SAFE_T + 92); return c;
+  x.fillStyle = INK(); x.font = `italic 400 64px ${SERIF}`; x.textAlign = 'center'; x.fillText(A.accent, SW_ / 2, SAFE_T + 92);
+  /* the share caption, up to two lines, between the card and the bottom labels */
+  x.font = `400 46px ${SERIF}`; let y = 1428; wrap(x, A.A.share, 820).slice(0, 2).forEach((l) => { x.fillText(l, SW_ / 2, y); y += 54; });
+  return c;
 }
 export function pageDesc(A: Aura): HTMLCanvasElement {
   const [c, x] = storyBase(A); const ink = INK();
   x.save(); rr(x, 90, 330, 900, 1180, 56); x.fillStyle = ctxState.dark ? 'rgba(0,0,0,0.5)' : 'rgba(255,255,255,0.5)'; x.fill(); x.strokeStyle = ctxState.dark ? 'rgba(255,255,255,0.5)' : 'rgba(255,255,255,0.85)'; x.lineWidth = 2; x.stroke(); x.restore();
   x.textAlign = 'left'; x.fillStyle = ink;
   x.font = `500 24px ${SANS}`; spaced(x, 5); x.fillText((ctxState.name ? ctxState.name.toUpperCase() + '’S AURA' : 'YOUR AURA'), 150, 420); spaced(x, 0);
-  x.font = `400 120px ${SERIF}`; x.fillText(A.Q.name, 150, 560); x.font = `italic 400 120px ${SERIF}`; x.fillText(A.F.name, 150, 680);
+  x.font = `400 120px ${SERIF}`; x.fillText(A.first, 150, 560); x.font = `italic 400 120px ${SERIF}`; x.fillText(A.accent, 150, 680);
   x.font = `400 40px ${SANS}`; x.fillStyle = INK2(); let y = 770; wrap(x, A.Q.short + ' ' + A.F.short, 780).slice(0, 7).forEach(l => { x.fillText(l, 150, y); y += 54; });
   y += 36; x.font = `500 22px ${SANS}`; spaced(x, 5); x.fillStyle = ink; x.fillText('WHAT CAN HELP', 150, y); spaced(x, 0); y += 56; x.font = `400 40px ${SANS}`; x.fillStyle = INK2();
   [A.Q.helps[0], A.F.helps].forEach(t => { wrap(x, t, 700).forEach((l, i) => { if (i === 0) sparkle(x, 160, y - 14, 8, ink); x.fillText(l, 196, y); y += 54; }); y += 14; });

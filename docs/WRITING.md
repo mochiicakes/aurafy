@@ -9,7 +9,7 @@ The rules the current text follows. Apply them to anything new.
 5. **One small action, under ten minutes.** Every "what can help" item is something you can do today.
 6. **No predictions, no diagnosis, no medical claims.** Words like "often" and "can" are used for general patterns. Aura colours and angel numbers are our own writing; the app says so.
 7. **Safety line.** The low-energy, unpleasant reading includes a line about talking to a doctor or counsellor or a local crisis line. Keep it. Do not name a number: it differs by country.
-8. **Use the nickname** where it feels natural: part intros, reading heading, message, closing. Use the tokens `{name}` and `{, name}` (see `aura-content.md`). Never force it into every sentence.
+8. **Use the nickname** where it feels natural: part intros, reading heading, message, closing. Use the tokens `{name}` (the nickname) and `{, name}` (becomes ", Moki" or nothing). Never force it into every sentence.
 9. **No flattery filler.** Do not tell people they are special. Say something specific or say nothing.
 
-Before and after: the previous text is kept in `docs/archive/content.before-rewrite.json`.
+All text lives in `src/content.json`. Earlier versions are in git history. To read every aura's writing in one place, open the app with `#preview`.
