@@ -197,7 +197,7 @@ function qrTile(x: Ctx, left: number, top: number) {
   const q = qrcode(0, 'M'); q.addData(String((C as { siteUrl?: string }).siteUrl ?? '')); q.make()
   /* QR codes need a clear margin of 4 modules on every side, or scanners cannot find them */
   const n = q.getModuleCount(), cell = Math.floor(TILE / (n + 8)), size = cell * n, off = Math.round((TILE - size) / 2)
-  x.save(); rr(x, left, top, TILE, TILE, 18); x.fillStyle = '#f6f4ec'; x.shadowColor = 'rgba(20,20,40,0.25)'; x.shadowBlur = 24; x.shadowOffsetY = 8; x.fill(); x.restore()
+  x.save(); rr(x, left, top, TILE, TILE, 18); x.fillStyle = '#f6f4ec'; x.shadowColor = 'rgba(20,20,40,0.16)'; x.shadowBlur = 14; x.shadowOffsetY = 4; x.fill(); x.restore()
   x.fillStyle = '#1b1f1d'
   for (let r = 0; r < n; r++) for (let col = 0; col < n; col++) if (q.isDark(r, col)) x.fillRect(left + off + col * cell, top + off + r * cell, cell, cell)
 }
@@ -215,15 +215,16 @@ function bottomBand(x: Ctx) {
 }
 
 /* Decorative frame: sideways meaning and tagline with short hairlines, on the outer edge. */
-function frame(x: Ctx, A: Aura) {
-  const ink = INK()
+/* The frame follows the card: hairlines start and end at the card's top and bottom edges, and the sideways text is
+   centred on the card. */
+function frame(x: Ctx, A: Aura, top: number, bottom: number) {
+  const ink = INK(), mid = (top + bottom) / 2
   x.save(); x.fillStyle = ink; x.font = `400 24px ${SANS}`; spaced(x, 5); x.textAlign = 'center'
-  x.translate(54, SH_ / 2 - 80); x.rotate(-Math.PI / 2); x.fillText(A.A.meaning.toUpperCase() + '  ·  ' + A.A.num, 0, 0); x.restore()
+  x.translate(54, mid); x.rotate(-Math.PI / 2); x.fillText(A.A.meaning.toUpperCase() + '  ·  ' + A.A.num, 0, 0); x.restore()
   x.save(); x.fillStyle = ink; x.font = `400 24px ${SANS}`; spaced(x, 5); x.textAlign = 'center'
-  x.translate(SW_ - 54, SH_ / 2 - 80); x.rotate(Math.PI / 2); x.fillText(A.Q.tagline.toUpperCase(), 0, 0); x.restore()
-  x.strokeStyle = ink; x.lineWidth = 1.5
-  const c = SH_ / 2 - 80;
-  [[54, c - 430, c - 330], [54, c + 330, c + 430], [SW_ - 54, c - 430, c - 330], [SW_ - 54, c + 330, c + 430]].forEach(([lx, a, b]) => { x.beginPath(); x.moveTo(lx, a); x.lineTo(lx, b); x.stroke() })
+  x.translate(SW_ - 54, mid); x.rotate(Math.PI / 2); x.fillText(A.Q.tagline.toUpperCase(), 0, 0); x.restore()
+  x.strokeStyle = ink; x.lineWidth = 1.5;
+  [[54, top, top + 100], [54, bottom - 100, bottom], [SW_ - 54, top, top + 100], [SW_ - 54, bottom - 100, bottom]].forEach(([lx, a, b]) => { x.beginPath(); x.moveTo(lx, a); x.lineTo(lx, b); x.stroke() })
 }
 
 /* Wrap into at most `max` lines, then narrow the width as far as it goes without adding a line, so the lines come out
@@ -242,10 +243,17 @@ export function pageImage(A: Aura): HTMLCanvasElement {
 }
 
 export function pageDainty(A: Aura): HTMLCanvasElement {
-  const [c, x] = storyBase(A); topRow(x); frame(x, A)
-  x.fillStyle = INK(); x.textAlign = 'center'; x.font = `italic 400 64px ${SERIF}`; x.fillText(A.accent, SW_ / 2, TOP_Y + 112)
-  const card = placeCard(x, A, 560, 790)   // 440 to 1140
-  x.font = `400 46px ${SERIF}`; x.textAlign = 'center'; let y = card.py + card.h + 80
+  const [c, x] = storyBase(A); topRow(x)
+  /* full name as the title, accent word in italics, centred as one line */
+  const titleY = TOP_Y + 112; x.fillStyle = INK(); x.textAlign = 'left'
+  x.font = `400 64px ${SERIF}`; const w1 = x.measureText(A.first + ' ').width
+  x.font = `italic 400 64px ${SERIF}`; const w2 = x.measureText(A.accent).width
+  const startX = (SW_ - w1 - w2) / 2
+  x.font = `400 64px ${SERIF}`; x.fillText(A.first, startX, titleY); x.font = `italic 400 64px ${SERIF}`; x.fillText(A.accent, startX + w1, titleY)
+  /* one 64 px rhythm: title, card, caption, band */
+  const card = placeCard(x, A, 520, titleY + 64 + 325)   // 460 to 1110
+  frame(x, A, card.py, card.py + card.h)
+  x.font = `400 46px ${SERIF}`; x.textAlign = 'center'; let y = card.py + card.h + 64 + 36
   balanced(x, A.A.share, 800).slice(0, 2).forEach((l) => { x.fillText(l, SW_ / 2, y); y += 54 })
   bottomBand(x); return c
 }
