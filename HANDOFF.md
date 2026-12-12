@@ -21,7 +21,7 @@ The test scripts need Playwright with Chromium. WebGL flags are inside the scrip
 | --- | --- |
 | `src/content.json` | All words: questions, results, messages, UI copy. Name tokens `{, name}` and `{name}` |
 | `aura-content.md` | Generated from `content.json` by `scripts/export_content.py`. Do not edit by hand |
-| `src/App.tsx` | Flow and screens |
+| `src/App.tsx`, `src/screens/` | Flow and state; the screens. `#preview` shows all 16 auras |
 | `src/Background.tsx`, `src/parts/Grainient.tsx` | Moving aura background (WebGL) |
 | `src/lib/score.ts` | Scoring and the 16 aura types |
 | `src/lib/color.ts` | Colour from mood and traits (whole colour wheel) |
@@ -47,12 +47,12 @@ The test scripts need Playwright with Chromium. WebGL flags are inside the scrip
 | --- | --- |
 | HAAS permission | Not confirmed. Article is CC BY-NC-ND; no stated permission to reuse the scale. Ask the authors before a public or commercial launch |
 | 3 IPIP items | "I feel comfortable around people", "I don't mind being the center of attention", "I am not interested in abstract ideas" not checked on ipip.ori.org |
-| Email sending | Stub. Nothing is sent |
+| Email sending | Not built. The step is removed from the flow |
 | Counter | Deployed at `https://aura-fy-api.aura-fy.workers.dev`, closed until `ALLOWED_ORIGINS` is set. Shows dashes until `counterUrl` is set |
-| Contact email | Placeholder `support@aura-fy.example` |
+| Contact email | Set (`contactEmail` in `content.json`); Contact icon shown |
 | Real devices | Not tested. Only desktop Chromium at phone sizes |
-| Contrast | Measured only on the welcome screen. Other screens not measured |
-| Slider visibility | White (light) / black (dark) on a coloured background is low contrast. Owner has not answered if it should stay |
+| Contrast | Measured on every screen (`scripts/audit.py`, 5 light + 5 dark loads): all text and the slider pass |
+| Slider | Text colour in both modes, borderless with a soft shadow; passes 3:1 |
 | Shader speed | Colour tween per frame may be heavy on old phones. Not profiled |
 | Naming | Name "Aura-fy", domain and trademark not checked |
 | Section names | Quiz parts are "The Now" and "Who I am"; result headings still say "What makes YOU". Owner to decide |

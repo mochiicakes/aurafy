@@ -4,7 +4,13 @@ Reviewed 2026-12-12 against the source in this repository and a local build (`di
 
 Evidence labels: **[browser]** observed in browser, **[source]** confirmed in source, **[judgement]** design judgement, **[verify]** needs verification.
 
-## Decision: Not ready
+## Status after fixes (2026-12-12)
+
+Fixed and checked in the browser (`scripts/audit.py`, `walk.py`, `hit.py`): P0-1 email step removed; P0-2 real contact address set and Contact shown; P0-3 focus moves to each new screen's heading and each question's slider; P1-1 "Continue without a photo"; P1-2 no placeholder counter; P1-3 description and Open Graph text (image waits for hosting); P1-4 Ready merged into Explain; P1-5 dialog keeps Tab inside and returns focus; P1-6 mood map announces its position; P1-7 12 px minimum; P1-8 slider edge above 3:1. P2: share fallback copy fixed, Again clears the nickname. Text contrast measured on every screen: one miss left (angel-screen date in dark mode, 4.29).
+
+Still open: P0-4 HAAS permission and P0-5 real devices (owner and device access). With those closed, the decision moves to **Ready with follow-ups**.
+
+## Decision at review time: Not ready
 
 The core journey works end to end in light and dark mode, on mobile and desktop widths, with no console errors and no network requests. But two public features don't do what they say: the email step accepts an address and sends nothing, and the Contact link goes to a placeholder address. Keyboard and screen-reader users also lose their place on every screen change. All three are small fixes. With them done, plus the HAAS permission and a real-device pass, the app moves to "Ready with follow-ups".
 

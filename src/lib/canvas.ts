@@ -1,19 +1,22 @@
-// @ts-nocheck
 /* Canvas drawing for the framed portrait and the story pages. Ported from the first prototype. */
-export const ctxState: any = { serial: "0000", appName: "Aura-fy", photo: null };
+import type { Aura } from './score';
+
+type Ctx = CanvasRenderingContext2D;
+/* Shared drawing state, set by the app before drawing: nickname, number, photo, share background, random seed. */
+export const ctxState: { serial: string; appName: string; photo: HTMLCanvasElement | null; name?: string; dark?: boolean; seed?: number; pattern?: number } = { serial: '0000', appName: 'Aura-fy', photo: null };
 const SERIF = '"Instrument Serif", Georgia, serif';
 const SANS = '"DM Sans Variable", system-ui, sans-serif';
 const MONO = '"DM Mono", ui-monospace, monospace';
-const pad = (n) => String(n).padStart(2, '0');
+const pad = (n: number) => String(n).padStart(2, '0');
 const SW_ = 1080, SH_ = 1920, SAFE_T = 250, SAFE_B = 1580;
 
-const hex2 = h => { h = h.replace('#', ''); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
-const rgba = (h, a) => { const [r, g, b] = hex2(h); return `rgba(${r},${g},${b},${a})`; };
-export const tint = (h, k) => { const [r, g, b] = hex2(h); const m = v => Math.round(v + (255 - v) * k); return `rgb(${m(r)},${m(g)},${m(b)})`; };
-function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
-function sparkle(ctx, cx, cy, r, color) { const R = [1.6, 0.34, 1.0, 0.34]; ctx.save(); ctx.fillStyle = color; ctx.beginPath(); for (let i = 0; i < 16; i++) { const a = -Math.PI / 2 + i * Math.PI / 8, d = r * R[i % 4]; const x = cx + d * Math.cos(a), y = cy + d * Math.sin(a); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.closePath(); ctx.fill(); ctx.restore(); }
+const hex2 = (h: string): number[] => { h = h.replace('#', ''); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
+const rgba = (h: string, a: number) => { const [r, g, b] = hex2(h); return `rgba(${r},${g},${b},${a})`; };
+export const tint = (h: string, k: number) => { const [r, g, b] = hex2(h); const m = (v: number) => Math.round(v + (255 - v) * k); return `rgb(${m(r)},${m(g)},${m(b)})`; };
+function rr(ctx: Ctx, x: number, y: number, w: number, h: number, r: number) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+function sparkle(ctx: Ctx, cx: number, cy: number, r: number, color: string) { const R = [1.6, 0.34, 1.0, 0.34]; ctx.save(); ctx.fillStyle = color; ctx.beginPath(); for (let i = 0; i < 16; i++) { const a = -Math.PI / 2 + i * Math.PI / 8, d = r * R[i % 4]; const x = cx + d * Math.cos(a), y = cy + d * Math.sin(a); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.closePath(); ctx.fill(); ctx.restore(); }
 export const KIND: Record<string, string> = { 'out-img': 'star', 'out-gnd': 'sun', 'in-img': 'moon', 'in-gnd': 'planet' };
-function celestial(ctx, kind, cx, cy, r, color) {
+function celestial(ctx: Ctx, kind: string, cx: number, cy: number, r: number, color: string) {
   if (kind === 'star' || !kind) return sparkle(ctx, cx, cy, r, color);
   ctx.save(); ctx.fillStyle = color; ctx.strokeStyle = color; ctx.lineCap = 'round';
   if (kind === 'sun') { ctx.beginPath(); ctx.arc(cx, cy, r * 0.45, 0, 7); ctx.fill(); ctx.lineWidth = r * 0.14; for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; ctx.beginPath(); ctx.moveTo(cx + Math.cos(a) * r * 0.72, cy + Math.sin(a) * r * 0.72); ctx.lineTo(cx + Math.cos(a) * r * (i % 2 ? 0.95 : 1.12), cy + Math.sin(a) * r * (i % 2 ? 0.95 : 1.12)); ctx.stroke(); } }
@@ -22,12 +25,12 @@ function celestial(ctx, kind, cx, cy, r, color) {
   else if (kind === 'comet') { const hx = cx + r * 0.5, hy = cy - r * 0.5; ctx.beginPath(); ctx.arc(hx, hy, r * 0.36, 0, 7); ctx.fill(); [[0.14, 1.1, 0], [0.09, 0.9, 0.35], [0.07, 0.75, -0.35]].forEach(([lw, len, off]) => { ctx.lineWidth = r * lw; ctx.beginPath(); ctx.moveTo(hx - r * 0.2 + off * r * 0.3, hy + r * 0.2 + off * r * 0.3); ctx.lineTo(cx - r * len + off * r * 0.4, cy + r * len - off * r * 0.4); ctx.stroke(); }); }
   ctx.restore();
 }
-function spaced(ctx, px) { try { ctx.letterSpacing = px + 'px'; } catch (_) {} }
-function wrap(ctx, text, maxW) { const words = text.split(' '), lines = []; let line = ''; for (const w of words) { const t = line ? line + ' ' + w : w; if (ctx.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t; } if (line) lines.push(line); return lines; }
-let noisePat = null;
-function grain(ctx, W, H, alpha, mode) {
-  if (!noisePat) { const n = document.createElement('canvas'); n.width = n.height = 220; const x = n.getContext('2d'), d = x.createImageData(220, 220); for (let i = 0; i < d.data.length; i += 4) { const v = Math.random() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } x.putImageData(d, 0, 0); noisePat = ctx.createPattern(n, 'repeat'); }
-  ctx.save(); ctx.globalAlpha = alpha; ctx.globalCompositeOperation = mode || 'overlay'; ctx.fillStyle = noisePat; ctx.fillRect(0, 0, W, H); ctx.restore();
+function spaced(ctx: Ctx, px: number) { try { (ctx as Ctx & { letterSpacing: string }).letterSpacing = px + 'px'; } catch (_) { /* older browsers */ } }
+function wrap(ctx: Ctx, text: string, maxW: number) { const words = text.split(' '), lines: string[] = []; let line = ''; for (const w of words) { const t = line ? line + ' ' + w : w; if (ctx.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t; } if (line) lines.push(line); return lines; }
+let noisePat: CanvasPattern | null = null;
+function grain(ctx: Ctx, W: number, H: number, alpha: number, mode?: GlobalCompositeOperation) {
+  if (!noisePat) { const n = document.createElement('canvas'); n.width = n.height = 220; const x = n.getContext('2d')!, d = x.createImageData(220, 220); for (let i = 0; i < d.data.length; i += 4) { const v = Math.random() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } x.putImageData(d, 0, 0); noisePat = ctx.createPattern(n, 'repeat'); }
+  ctx.save(); ctx.globalAlpha = alpha; ctx.globalCompositeOperation = mode || 'overlay'; ctx.fillStyle = noisePat!; ctx.fillRect(0, 0, W, H); ctx.restore();
 }
 const INK = () => (ctxState.dark ? '#eceadf' : '#1c1f1d');
 const INK2 = () => (ctxState.dark ? '#d3dad5' : '#2a312d');
@@ -48,18 +51,18 @@ export const AURA_PATTERNS = [
   { id: 'veil', clouds: [10, 16], reach: [1, 1.3], size: 1.9, plumes: 'none', nPlumes: [0, 0], dust: 90, colour: 'vertical', wash: 9 },
 ];
 
-function auraLayer(w, h, pals, I, seed) {
+function auraLayer(w: number, h: number, pals: string[], I: number, seed: number | string, clear = false) {
   let s = 0; for (const ch of String(seed)) s = (s * 31 + ch.charCodeAt(0)) >>> 0;
   const rand = () => { s = (s + 0x6d2b79f5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   const gauss = () => (rand() + rand() + rand() - 1.5) / 1.5;
-  const between = ([lo, hi]) => lo + rand() * (hi - lo);
+  const between = ([lo, hi]: readonly number[]) => lo + rand() * (hi - lo);
   const P = AURA_PATTERNS[ctxState.pattern ?? Math.floor(rand() * AURA_PATTERNS.length)] ?? AURA_PATTERNS[0];
-  const L = document.createElement('canvas'); L.width = w; L.height = h; const g = L.getContext('2d');
+  const L = document.createElement('canvas'); L.width = w; L.height = h; const g = L.getContext('2d')!;
   const cx = w / 2, cy = h * 0.56, rx = w * 0.36, ry = h * 0.43;
   const reach = between(P.reach), tilt = rand() * 6.283, heavy = rand() * 6.283, flip = rand() < 0.5 ? 1 : -1;
   /* colour for a spot at angle a and distance d: the six colours are spread by the pattern's mode */
-  const pick = (a, d) => {
-    const n = pals.length, k = (v) => pals[Math.max(0, Math.min(n - 1, Math.floor(v * n)))];
+  const pick = (a: number, d: number) => {
+    const n = pals.length, k = (v: number) => pals[Math.max(0, Math.min(n - 1, Math.floor(v * n)))];
     const jitter = (rand() - 0.5) * 0.35;
     if (P.colour === 'split') return k((Math.cos(a) * flip > 0 ? 0 : 0.5) + rand() * 0.5);
     if (P.colour === 'vertical') return k((Math.sin(a) * flip * -0.5 + 0.5) + jitter);
@@ -68,7 +71,7 @@ function auraLayer(w, h, pals, I, seed) {
     return pals[Math.floor(rand() * n)];
   };
   /* how much aura sits at angle a, by pattern */
-  const weight = (a) => {
+  const weight = (a: number) => {
     const noise = (rand() - 0.5) * 0.4;
     switch (P.id) {
       case 'crown': return 0.2 + 1.1 * Math.max(0, -Math.sin(a)) + noise;
@@ -81,7 +84,7 @@ function auraLayer(w, h, pals, I, seed) {
       default: return 0.45 + 0.6 * Math.cos(a - heavy) + noise;
     }
   };
-  const blob = (px, py, r, col, a, sx = 1, sy = 1, rot = 0) => {
+  const blob = (px: number, py: number, r: number, col: string, a: number, sx = 1, sy = 1, rot = 0) => {
     g.save(); g.translate(px, py); g.rotate(rot); g.scale(sx, sy);
     const gr = g.createRadialGradient(0, 0, 0, 0, 0, r); gr.addColorStop(0, rgba(col, a)); gr.addColorStop(0.45, rgba(col, a * 0.55)); gr.addColorStop(1, rgba(col, 0));
     g.fillStyle = gr; g.fillRect(-r, -r, r * 2, r * 2); g.restore();
@@ -115,27 +118,38 @@ function auraLayer(w, h, pals, I, seed) {
   }
   /* keep the middle clear for the face and body */
   g.globalCompositeOperation = 'destination-out'; g.save(); g.translate(cx, cy); g.scale(0.74, 1.12);
-  const k = g.createRadialGradient(0, 0, 0, 0, 0, h * 0.5); k.addColorStop(0, 'rgba(0,0,0,0.9)'); k.addColorStop(0.3, 'rgba(0,0,0,0.6)'); k.addColorStop(0.65, 'rgba(0,0,0,0.2)'); k.addColorStop(1, 'rgba(0,0,0,0)');
+  const k = g.createRadialGradient(0, 0, 0, 0, 0, h * 0.5); /* With a photo the middle clears more, so the face stays visible. */
+  k.addColorStop(0, `rgba(0,0,0,${clear ? 1 : 0.9})`); k.addColorStop(0.3, `rgba(0,0,0,${clear ? 0.88 : 0.6})`); k.addColorStop(0.65, `rgba(0,0,0,${clear ? 0.45 : 0.2})`); k.addColorStop(1, 'rgba(0,0,0,0)');
   g.fillStyle = k; g.fillRect(-w, -h, w * 2, h * 2); g.restore();
   return L;
 }
 
 /* aura portrait on instant-film frame */
-export function renderCard(canvas, photo, A) {
-  const W = 1080, H = 1350, ctx = canvas.getContext('2d');
+export function renderCard(canvas: HTMLCanvasElement, photo: HTMLCanvasElement | null, A: Aura) {
+  const W = 1080, H = 1350, ctx = canvas.getContext('2d')!;
   canvas.width = W; canvas.height = H;
   ctx.fillStyle = '#f6f4ec'; ctx.fillRect(0, 0, W, H);
   const x = 54, y = 54, w = W - 108, h = 1086;
   ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
-  const r = Math.max(w / photo.width, h / photo.height), sw = w / r, sh = h / r;
-  ctx.drawImage(photo, (photo.width - sw) / 2, (photo.height - sh) * 0.3, sw, sh, x, y, w, h);
+  if (photo) {
+    const r = Math.max(w / photo.width, h / photo.height), sw = w / r, sh = h / r;
+    ctx.drawImage(photo, (photo.width - sw) / 2, (photo.height - sh) * 0.3, sw, sh, x, y, w, h);
+  } else {
+    /* No photo: a soft base in the person's own colours, with a warm light where the face would be. */
+    const base = ctx.createLinearGradient(x, y, x, y + h);
+    base.addColorStop(0, tint(A.pal2[0], 0.55)); base.addColorStop(0.5, tint(A.pal1[0], 0.62)); base.addColorStop(1, tint(A.pal1[1], 0.5));
+    ctx.fillStyle = base; ctx.fillRect(x, y, w, h);
+    const glow = ctx.createRadialGradient(x + w / 2, y + h * 0.5, 0, x + w / 2, y + h * 0.5, h * 0.46);
+    glow.addColorStop(0, tint(A.pal1[2], 0.82)); glow.addColorStop(0.55, rgba(A.pal1[2], 0.35)); glow.addColorStop(1, rgba(A.pal1[2], 0));
+    ctx.fillStyle = glow; ctx.fillRect(x, y, w, h);
+  }
   const I = A.intensity, pals = [...A.pal1, ...A.pal2];
-  const layer = auraLayer(w, h, pals, I, ctxState.seed || A.key);
-  ctx.globalAlpha = 1; ctx.drawImage(layer, x, y);
+  const layer = auraLayer(w, h, pals, I, ctxState.seed || A.key, !!photo);
+  ctx.globalAlpha = photo ? 0.85 : 1; ctx.drawImage(layer, x, y);
   ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha = 0.28; ctx.drawImage(layer, x, y);
-    ctx.globalCompositeOperation = 'soft-light'; ctx.globalAlpha = 0.7; ctx.drawImage(layer, x, y);
+    ctx.globalCompositeOperation = 'soft-light'; ctx.globalAlpha = photo ? 0.5 : 0.7; ctx.drawImage(layer, x, y);
   ctx.restore();
-  ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip(); grain(ctx, W, H, 0.22, 'overlay'); ctx.restore();
+  ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip(); grain(ctx, W, H, photo ? 0.09 : 0.16, 'overlay'); ctx.restore();
   /* caption */
   ctx.fillStyle = '#1b1f1d'; ctx.textBaseline = 'alphabetic';
   ctx.font = `400 150px ${SERIF}`; spaced(ctx, -3); ctx.textAlign = 'left'; ctx.fillText(A.A.num, 54, 1290);
@@ -145,26 +159,26 @@ export function renderCard(canvas, photo, A) {
 }
 
 
-function storyBase(A) {
-  const c = document.createElement('canvas'); c.width = SW_; c.height = SH_; const x = c.getContext('2d');
+function storyBase(A: Aura): [HTMLCanvasElement, Ctx] {
+  const c = document.createElement('canvas'); c.width = SW_; c.height = SH_; const x = c.getContext('2d')!;
   if (ctxState.dark) {
     x.fillStyle = '#050505'; x.fillRect(0, 0, SW_, SH_);
-    [[0.85, 0.12, A.pal1[0], 1100], [0.1, 0.55, A.pal2[0], 1000], [0.7, 0.95, A.pal1[1], 1200], [0.3, 0.1, A.pal2[1], 800]].forEach(([px, py, col, r0]) => { const r = x.createRadialGradient(px * SW_, py * SH_, 0, px * SW_, py * SH_, r0); r.addColorStop(0, rgba(col, 0.75)); r.addColorStop(1, rgba(col, 0)); x.fillStyle = r; x.fillRect(0, 0, SW_, SH_); });
+    ([[0.85, 0.12, A.pal1[0], 1100], [0.1, 0.55, A.pal2[0], 1000], [0.7, 0.95, A.pal1[1], 1200], [0.3, 0.1, A.pal2[1], 800]] as [number, number, string, number][]).forEach(([px, py, col, r0]) => { const r = x.createRadialGradient(px * SW_, py * SH_, 0, px * SW_, py * SH_, r0); r.addColorStop(0, rgba(col, 0.75)); r.addColorStop(1, rgba(col, 0)); x.fillStyle = r; x.fillRect(0, 0, SW_, SH_); });
     grain(x, SW_, SH_, 0.18, 'overlay'); return [c, x];
   }
   const g = x.createLinearGradient(0, 0, SW_, SH_); g.addColorStop(0, tint(A.pal1[0], 0.6)); g.addColorStop(0.55, tint(A.pal2[0], 0.62)); g.addColorStop(1, tint(A.pal1[1], 0.55));
   x.fillStyle = g; x.fillRect(0, 0, SW_, SH_);
-  [[0.82, 0.16, tint(A.pal1[2], 0.35)], [0.12, 0.84, tint(A.pal2[2], 0.4)], [0.5, 0.5, tint(A.pal1[0], 0.7)]].forEach(([px, py, col]) => { const r = x.createRadialGradient(px * SW_, py * SH_, 0, px * SW_, py * SH_, 900); r.addColorStop(0, col); r.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = r; x.fillRect(0, 0, SW_, SH_); });
+  ([[0.82, 0.16, tint(A.pal1[2], 0.35)], [0.12, 0.84, tint(A.pal2[2], 0.4)], [0.5, 0.5, tint(A.pal1[0], 0.7)]] as [number, number, string][]).forEach(([px, py, col]) => { const r = x.createRadialGradient(px * SW_, py * SH_, 0, px * SW_, py * SH_, 900); r.addColorStop(0, col); r.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = r; x.fillRect(0, 0, SW_, SH_); });
   grain(x, SW_, SH_, 0.2, 'overlay');
   return [c, x];
 }
-function placeCard(x, A, width, cy) {
+function placeCard(x: Ctx, A: Aura, width: number, cy: number) {
   const card = document.createElement('canvas'); renderCard(card, ctxState.photo, A);
   const w = width, h = width * 1.25, px = (SW_ - w) / 2, py = cy - h / 2;
   x.save(); x.shadowColor = 'rgba(30,20,50,0.35)'; x.shadowBlur = 60; x.shadowOffsetY = 24; x.drawImage(card, px, py, w, h); x.restore();
   return { px, py, w, h };
 }
-function corners(x, A) {
+function corners(x: Ctx, A: Aura) {
   const ink = INK(); x.fillStyle = ink; x.textBaseline = 'alphabetic';
   x.font = `500 24px ${SANS}`; spaced(x, 4);
   x.textAlign = 'left'; { const t = [ctxState.name, ctxState.serial ? 'AURA NO. ' + ctxState.serial : ''].filter(Boolean).join(' · ').toUpperCase(); if (t) x.fillText(t, 72, SAFE_T + 30); }
@@ -180,12 +194,12 @@ function corners(x, A) {
   x.translate(SW_ - 54, SH_ / 2); x.rotate(Math.PI / 2); x.fillText(A.Q.tagline.toUpperCase(), 0, 0); x.restore();
   x.strokeStyle = ink; x.lineWidth = 1.5; [[54, SH_ / 2 - 420, SH_ / 2 - 300], [54, SH_ / 2 + 300, SH_ / 2 + 420], [SW_ - 54, SH_ / 2 - 420, SH_ / 2 - 300], [SW_ - 54, SH_ / 2 + 300, SH_ / 2 + 420]].forEach(([lx, a, b]) => { x.beginPath(); x.moveTo(lx, a); x.lineTo(lx, b); x.stroke(); });
 }
-export function pageImage(A) { const [c, x] = storyBase(A); placeCard(x, A, 800, SH_ / 2); return c; }
-export function pageDainty(A) {
+export function pageImage(A: Aura): HTMLCanvasElement { const [c, x] = storyBase(A); placeCard(x, A, 800, SH_ / 2); return c; }
+export function pageDainty(A: Aura): HTMLCanvasElement {
   const [c, x] = storyBase(A); placeCard(x, A, 700, (SAFE_T + SAFE_B) / 2); corners(x, A);
   x.fillStyle = INK(); x.font = `italic 400 64px ${SERIF}`; x.textAlign = 'center'; x.fillText(A.F.name, SW_ / 2, SAFE_T + 92); return c;
 }
-export function pageDesc(A) {
+export function pageDesc(A: Aura): HTMLCanvasElement {
   const [c, x] = storyBase(A); const ink = INK();
   x.save(); rr(x, 90, 330, 900, 1180, 56); x.fillStyle = ctxState.dark ? 'rgba(0,0,0,0.5)' : 'rgba(255,255,255,0.5)'; x.fill(); x.strokeStyle = ctxState.dark ? 'rgba(255,255,255,0.5)' : 'rgba(255,255,255,0.85)'; x.lineWidth = 2; x.stroke(); x.restore();
   x.textAlign = 'left'; x.fillStyle = ink;
@@ -196,7 +210,7 @@ export function pageDesc(A) {
   [A.Q.helps[0], A.F.helps].forEach(t => { wrap(x, t, 700).forEach((l, i) => { if (i === 0) sparkle(x, 160, y - 14, 8, ink); x.fillText(l, 196, y); y += 54; }); y += 14; });
   celestial(x, KIND[A.fk], SW_ - 160, 400, 40, ink); return c;
 }
-export function pageAngel(A) {
+export function pageAngel(A: Aura): HTMLCanvasElement {
   const [c, x] = storyBase(A); const ink = '#1c1f1d';
   const gx = 140, gy = 330, gw = 800, gh = 1100;
   x.save(); rr(x, gx, gy, gw, gh, 10); x.fillStyle = '#f6f4ec'; x.shadowColor = 'rgba(30,20,50,0.3)'; x.shadowBlur = 50; x.shadowOffsetY = 20; x.fill(); x.restore();

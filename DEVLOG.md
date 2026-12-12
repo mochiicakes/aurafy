@@ -110,3 +110,26 @@ Owner feedback and what was done:
 - Verified locally (`wrangler dev`, local D1): `test/smoke.mjs` all checks pass, including unique numbers under 15 parallel requests and 429 after the limit.
 - D1 database `aura-fy` created in the Cloudflare account. Not done: remote migration, subdomain, `ALLOWED_ORIGINS`, deploy, `counterUrl`.
 - Deployed 2026-12-12: subdomain `aura-fy`, remote migration applied, Worker live at `https://aura-fy-api.aura-fy.workers.dev`. Checked live: health 200, POST from any site 403 (no allowed origins yet), GET 405, count still 0.
+
+## Launch-review fixes and to-do round (2026-12-12)
+- **Flow:** Ready screen merged into Explain (one tap fewer); email step removed until sending exists; photo optional ("Continue without a photo", the card uses a soft base in the person's colours). Photo copy now says the photo does not change the reading.
+- **Accessibility:** focus moves to each new screen's heading and to each question's slider; dialogs trap Tab and return focus; mood map announces its position; header labels at full ink with a soft halo; links in ink; muted text slightly stronger; readability veil a little stronger at the top and bottom edges; Sources list in a panel; slider edge strengthened (colours unchanged).
+- **Trust:** no "Aura no. ––––" placeholder; Contact hidden while the address is a placeholder; Again clears the nickname; share fallback message says image(s) correctly; page description and Open Graph text.
+- **Background:** aura colours are tinted for the current mode at draw time, so toggling light/dark after the photo also blends. Jump check (headless): nothing larger than idle variation.
+- **Code:** `App.tsx` split into `src/screens/` and `src/ui.tsx`; `useDark` in `src/lib/`; `canvas.ts` fully typed (no `@ts-nocheck`); `sampleAura()` in `score.ts`.
+- **Preview:** `#preview` shows all 16 auras: card, name, tagline, angel number, meaning, message, colours; pattern picker; light/dark.
+- **Tests:** `npm test` (vitest, 14 tests: scoring, tie-breaks, reverse items, all 16 auras reachable, colours, tokens). `scripts/audit.py`: contrast on every screen plus focus/dialog/flow checks.
+- Verified: typecheck, build, 14 unit tests, `walk.py` light/dark no errors, `hit.py` 0 covered, audit over 5 light + 5 dark loads: 112 text/screen pairs, 1 below target (angel date, dark, 4.29).
+- Not verified: real devices, screen readers (only DOM focus checked), real camera.
+- Contact email set in `content.json`; the Contact icon now shows.
+
+## Owner design round (2026-12-12)
+- Slider: borderless with a soft low shadow, and now the text colour (dark ink in light mode, cream in dark) instead of white/black. Focus ring shows only for keyboard users.
+- Header: star logo before "Aura-fy"; label halo softened.
+- Back arrow moved to a fixed bottom-left button, mirroring the light/dark button.
+- Counter shown on every screen except the quiz ("No. ––––" under 480 px so it clears the icons); About/Sources/Contact icons on every screen except loading, welcome, nickname and how-it-works, hidden only while content continues below.
+- Angel screen label is just "Your message" (no name; the message already uses it).
+- Photo card: grain lowered (0.22 to 0.09), aura clears more around the middle and sits lighter over the photo.
+- Dark mode background rebuilt after reference images: mostly true black, one glowing band of two neighbouring colours; warm colours fade into deep navy instead of brown/olive; grain lighter. Dark veil kept at 0.52 to 0.6 for contrast.
+- Light/dark switch now fades (about 1.6 s): veils cross-fade, the second layer fades out to swap its blend mode, page colours transition; instant with reduced motion. Measured: brightness moves smoothly with no jump.
+- Verified: audit 4 light + 4 dark loads, 124 pairs, 0 below target (slider included); 14 unit tests; walk light/dark no errors; hit.py 0 covered.

@@ -13,18 +13,16 @@ A short, entertaining self-reflection experience. Not a diagnostic tool. The app
 | 1 | Loading | Shows only the 8-point star and the app name, about 1.7 s |
 | 2 | Welcome | Title with one italic word, one line of text, **Begin** |
 | 3 | Nickname | "What should we call you?". Max 18 characters. **Continue** is disabled while empty. **Skip** continues without a name. The nickname is kept in memory only |
-| 4 | Explainer | "Hello, [name]. Here's what we'll do:" ("Hello." if no nickname), three steps with star bullets, note that this is for fun and not a test |
-| 5 | Ready | "Ready?" then **Start** |
+| 4 | Explainer | "Hello, [name]. Here's what we'll do:" ("Hello." if no nickname), three steps with star bullets, "Find a quiet minute. There are no wrong answers.", note that this is for fun and not a test, then **Start**. (The separate Ready screen was merged in here.) |
 | 6 | The Now intro | Separate page: 12 mood words, answer for this moment |
 | 7 | Mood map | One tap on a 2-axis map (pleasant/unpleasant by energised/calm). Used as a tie-breaker and shown in the reading |
 | 8 | Mood words | 12 questions, 5-stop glow dial each |
 | 9 | Who I am intro | Separate page: 10 statements, answer for most days |
 | 10 | Personality | 10 questions, same dial |
-| 11 | Photo | Camera or upload. Stays on the device |
+| 11 | Photo | Camera or upload, or **Continue without a photo** (the card then uses a soft base in the person's colours). The photo does not change the reading. Stays on the device |
 | 12 | Aura result | Framed portrait with the aura drawn over it, name of the aura, "Name's aura" |
 | 13 | Reading | Two frosted panels: **The Now** and **Who I am**, with "what can help" and "what to watch" |
 | 14 | Angel number | Card with number, meaning and a message |
-| 15 | Email (optional) | Email field plus consent checkbox. Currently a stub |
 | 16 | Share | Three formats (image, image with a few words, 3-page story) and a **Light / Dark** background choice. Share sheet or download |
 | 17 | Closing | A "come back" quote, **Again** restarts, Sources list |
 
@@ -55,19 +53,21 @@ Intensity label: primary score 9 or more = high, 5 to 8 = mid, below 5 = low. Im
 - A soft veil behind the reading area keeps text readable (see section 8).
 - Dark mode keeps black in the base.
 
-**Header and footer labels:** app name top-left, date top-right, reading counter bottom-left (hidden if no number), light/dark toggle bottom-right. Labels fade while content scrolls under or over them.
+**Header and footer labels:** star and app name top-left, date top-right, reading counter bottom-left (hidden if no number), light/dark toggle bottom-right. Labels fade while content scrolls under or over them.
 
-**Back:** an arrow icon button (44 px, `aria-label` "Back"), hidden on the first question.
+**Back:** an arrow icon button (44 px, `aria-label` "Back") fixed in the bottom-left corner during the quiz, mirroring the light/dark button on the right; hidden on the first question.
 
 **Icons:** Phosphor Icons, light weight, through `src/parts/Icons.tsx`. The footer strip never intercepts clicks; only its buttons do.
 
 **Checkbox:** hollow square, tick drawn in the text colour.
 
-**Reading counter:** bottom-left. Shows "Aura no." plus a number when the counter service is configured; shows "Aura no. ––––" (no number) when it is not.
+**Reading counter:** bottom-left on every screen except the quiz (where Back takes that corner). "Aura no. 0042" ("No. 0042" under 480 px wide); dashes until the counter service answers.
 
-**Footer icons (About, Sources, Contact):** shown centred at the bottom only when the screen has at least 260 px of spare height. About and Sources open a dialog; Contact is a `mailto:` link.
+**Footer icons (About, Sources, Contact):** centred at the bottom on every screen except loading, welcome, nickname and how-it-works; hidden only while more content sits below the screen edge. About and Sources open a dialog (focus moves in, Tab stays inside, Escape closes, focus returns to the icon). Contact is a `mailto:` link, shown only when `contactEmail` is a real address.
 
-**Answer slider:** 5 stops; orb handle 52 px; line, ticks, handle outline and handle fill are one colour: **white in light mode, black in dark mode**, each with a faint opposite-colour edge so it stays visible; the 8-point star is a real hole (background shows through); the track stops at the handle's edges so no line crosses the hole; a coloured glow behind it grows with the answer. Drag or tap; keyboard arrows and Enter.
+**Focus:** each new screen moves focus to its heading; each new question moves focus to its slider, whose label includes the question.
+
+**Answer slider:** 5 stops; orb handle 52 px; line, ticks, handle outline and handle fill are one colour, **the text colour** (dark ink in light mode, cream in dark mode), with no outline and a soft low shadow; the 8-point star is a real hole (background shows through); the track stops at the handle's edges; a coloured glow behind it grows with the answer. Drag or tap; keyboard arrows and Enter. The focus ring shows only for keyboard users.
 
 **Quiz header:** the part name (The Now / Who I am) in the display font with generous space above it, a thin progress line, no counter text on screen (a screen-reader-only "Question N of 22").
 

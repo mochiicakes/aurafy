@@ -16,6 +16,8 @@ export default function MoodMap({ pos, onPos }: { pos: MapPos | null; onPos: (p:
     if (d[e.key]) { e.preventDefault(); onPos({ x: Math.max(0, Math.min(1, p.x + d[e.key][0])), y: Math.max(0, Math.min(1, p.y + d[e.key][1])) }) }
   }
   const q = C.quads as any, cp = C.copy
+  /* Spoken position for screen readers, e.g. "Pleasant and energised". Stronger near the edges. */
+  const said = pos && `${Math.abs(pos.x - 0.5) > 0.3 || Math.abs(pos.y - 0.5) > 0.3 ? 'Very ' : ''}${(pos.x >= 0.5 ? cp.mapRight : cp.mapLeft).toLowerCase()} and ${(pos.y < 0.5 ? cp.mapTop : cp.mapBottom).toLowerCase()}`
   const tint = (k: string) => `color-mix(in srgb, ${q[k].pal[0]} 62%, transparent)`
   return (
     <div className="mx-auto w-[max(200px,min(100%,340px,calc(100dvh_-_400px)))]">
@@ -34,6 +36,7 @@ export default function MoodMap({ pos, onPos }: { pos: MapPos | null; onPos: (p:
         <span className="label self-center !text-ink [writing-mode:vertical-rl]">{cp.mapRight}</span>
       </div>
       <p className="label mt-2 text-center !text-ink">{cp.mapBottom}</p>
+      <span className="sr-only" aria-live="polite">{said ? said.charAt(0).toUpperCase() + said.slice(1) : ''}</span>
     </div>
   )
 }

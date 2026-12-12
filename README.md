@@ -22,14 +22,17 @@ The build produces a single HTML file with fonts, styles and scripts inlined. Op
 ## What happens in the app
 
 1. Loading, welcome, **nickname** ("What should we call you?"; can be skipped).
-2. "Hello, [name]. Here's what we'll do:" with three steps, then "ready?".
+2. "Hello, [name]. Here's what we'll do:" with three steps, then **Start**.
 3. **The Now** intro, mood-map tap, 12 mood words.
 4. **Who I am** intro, 10 personality statements.
-5. Photo (camera or upload; the photo stays on the device).
+5. Photo (camera or upload, or continue without one; the photo stays on the device and does not change the reading).
 6. Aura image, reading, angel number and message.
-7. Optional email step (currently a stub, see Known gaps).
-8. Share image: choose image only, image with a few words, or a 3-page story, on a light or dark background. The nickname is printed on the image.
-9. Closing quote.
+7. Share image: choose image only, image with a few words, or a 3-page story, on a light or dark background. The nickname is printed on the image.
+8. Closing quote.
+
+Email is not in the flow until sending exists (see `docs/BACKEND.md`).
+
+**Preview of all 16 auras:** add `#preview` to the address (for example `dist/index.html#preview`) to see every aura's card, name, angel number, meaning and message on one page.
 
 The question sources are listed in the app (Sources) and in `SPECS.md`.
 
@@ -37,7 +40,9 @@ The question sources are listed in the app (Sources) and in `SPECS.md`.
 
 | Path | What it is |
 | --- | --- |
-| `src/App.tsx` | All screens, flow and state |
+| `src/App.tsx` | Flow and state |
+| `src/screens/` | The screens (`Start`, `Quiz`, `Photo`, `Reading`, `Share`) and `Preview` (the `#preview` page) |
+| `src/ui.tsx` | Shared `Screen` wrapper (focus, edge fades), button and text helpers |
 | `src/Background.tsx` | The moving aura background (two Grainient layers, grain, readability veil) |
 | `src/parts/` | `Dial` (answer slider), `MoodMap`, `Glint` (8-point star), `Celestial` (sun, moon, planet, comet, star), `Grainient` (third-party, see licences) |
 | `src/lib/score.ts` | Scoring and aura selection |
@@ -58,15 +63,16 @@ npm run build
 python3 walk.py light
 python3 walk.py dark
 python3 hit.py   # no control may be covered by another element
+npm test         # unit tests (scoring, colours, nickname tokens)
+python3 scripts/audit.py 3   # contrast on every screen + accessibility checks
 ```
 
 It writes screenshots to `shots/`. The script needs WebGL2; it launches Chromium with software rendering flags. It does not test real phones, the real camera, or the Web Share sheet.
 
 ## Known gaps (read before launch)
 
-- **Email is a stub.** `sendReading` in `App.tsx` does nothing. Wire it to a server function; never put a provider key in the client.
-- **Contact email is a placeholder** (`contactEmail` in `content.json` is `support@aura-fy.example`, which cannot receive mail).
-- **Counter is not deployed.** `counterUrl` is empty, so the bottom-left label shows "Aura no. ––––" (no number) instead of a count. See `backend/README.md` for deployment.
+- **No email yet.** The email step was removed from the flow until sending is built (`docs/BACKEND.md`).
+- **Counter is not deployed.** `counterUrl` is empty, so no number is shown. See `backend/README.md` for deployment.
 - **Questionnaire permission.** The 12 mood words are adapted from the HAAS (Roca, Vázquez & Ondé, 2023). Reuse permission on a public site has not been confirmed. Ask the authors before launch. The 10 personality items come from the IPIP, which is public domain.
 - **Name and domain not checked.** No trademark, domain or social-handle search has been done for "Aura-fy".
 - **The aura is drawn over the photo, not around a cut-out of the person.** There is no subject segmentation.

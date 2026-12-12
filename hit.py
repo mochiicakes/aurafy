@@ -11,7 +11,6 @@ async def run():
         for w,h in [(374,465),(374,700),(390,844),(390,1000),(768,600),(1280,560),(1280,900)]:
             pg=await (await b.new_context(viewport={'width':w,'height':h})).new_page()
             await pg.goto((ROOT/'dist'/'index.html').as_uri()); await pg.wait_for_timeout(2400)
-            steps=[None,('Begin',),('fill',),('Continue',),('Start',),('Continue',)]
             seen=[]
             async def chk(tag):
                 nonlocal bad
@@ -21,7 +20,6 @@ async def run():
             await pg.get_by_role('button',name='Begin').click(); await pg.wait_for_timeout(600); await chk('name')
             await pg.fill('#nick','Mochii'); await pg.wait_for_timeout(200)
             await pg.get_by_role('button',name='Continue').click(); await pg.wait_for_timeout(600); await chk('explain')
-            await pg.get_by_role('button',name='Continue').click(); await pg.wait_for_timeout(600); await chk('ready')
             await pg.get_by_role('button',name='Start').click(); await pg.wait_for_timeout(600); await chk('introNow')
             await pg.get_by_role('button',name='Continue').click(); await pg.wait_for_timeout(700); await chk('map')
             await pg.get_by_role('button',name='Switch to dark mode').or_(pg.get_by_role('button',name='Switch to light mode')).click()
