@@ -191,3 +191,9 @@ Owner feedback and what was done:
 ## Share image rhythm (2026-12-13)
 - "Photo with detailing" page: one 64 px gap between title, card, caption and bottom band (card 560 to 520 px); full aura name as the title ("Solar *Prism*"); the side hairlines and sideways text now follow the card's top, bottom and centre; lighter shadow on the QR tile.
 - Checks: QR decodes on all 8 exported pages at full and phone size (16/16); 35 tests; hit.py 0; walk light/dark no errors.
+
+## QR code without a tile, in the middle (2026-12-13)
+- The QR code sits in the middle of the bottom band, straight on the story with no tile: dark in light mode, white in dark mode. "Scan to find yours" and the address are on the right. Size 200 px with a 4-module clear margin.
+- Options compared before choosing (frosted tiles in mode-matched or shared tints, a larger 232 px tile, no tile): a shared light glass with a white dark-mode code measured 2.4:1 and failed in one run, so tinted-glass variants were dropped.
+- No tile, checked over two random readings (16 pages): light mode 8/8 scan at full size, about 15:1 contrast; dark mode 8/8 scan at full size as an inverted (white on dark) code, about 3.6:1 contrast. None decode at thumbnail size with OpenCV. Needs a real-phone check, especially dark mode.
+- Checks: 35 tests, hit.py 0, walk light/dark no errors. Screenshots of every screen at 390x844 and 1440x900, light and dark, plus share images, regenerated in shots/ (git-ignored).

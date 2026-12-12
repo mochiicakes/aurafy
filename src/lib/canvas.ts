@@ -182,7 +182,7 @@ function placeCard(x: Ctx, A: Aura, width: number, cy: number) {
 }
 /* Story layout grid (1080 x 1920). Instagram and TikTok cover roughly the top 250 px and the bottom 340 px with their
    own interface, so everything important sits between SAFE_T and SAFE_B. One side margin, one spacing scale. */
-const M = 96, TOP_Y = SAFE_T + 34, BAND_Y = 1456, TILE = 240
+const M = 96, TOP_Y = SAFE_T + 34, BAND_Y = 1440, TILE = 200
 
 /* Top row: nickname and number on the left, date on the right. */
 function topRow(x: Ctx) {
@@ -192,26 +192,27 @@ function topRow(x: Ctx) {
   spaced(x, 0)
 }
 
-/* QR code for the site, dark on a light tile in both themes so phones can scan it. */
+/* QR code for the site, drawn straight on the story with no tile: dark on a light page, white on a dark page.
+   The 4-module clear margin is kept free of other content so scanners can find the code. */
 function qrTile(x: Ctx, left: number, top: number) {
   const q = qrcode(0, 'M'); q.addData(String((C as { siteUrl?: string }).siteUrl ?? '')); q.make()
-  /* QR codes need a clear margin of 4 modules on every side, or scanners cannot find them */
   const n = q.getModuleCount(), cell = Math.floor(TILE / (n + 8)), size = cell * n, off = Math.round((TILE - size) / 2)
-  x.save(); rr(x, left, top, TILE, TILE, 18); x.fillStyle = '#f6f4ec'; x.shadowColor = 'rgba(20,20,40,0.16)'; x.shadowBlur = 14; x.shadowOffsetY = 4; x.fill(); x.restore()
-  x.fillStyle = '#1b1f1d'
+  /* no tile: the code sits straight on the story, dark on a light page and white on a dark page */
+  x.fillStyle = ctxState.dark ? '#f6f4ec' : '#1b1f1d'
   for (let r = 0; r < n; r++) for (let col = 0; col < n; col++) if (q.isDark(r, col)) x.fillRect(left + off + col * cell, top + off + r * cell, cell, cell)
 }
 
-/* Bottom band, centred on one line: brand mark on the left, "Scan to find yours" and the QR code on the right. */
+/* Bottom band, centred on one line: brand mark on the left, the QR code in the middle, "Scan to find yours" and the
+   site address on the right. */
 function bottomBand(x: Ctx) {
-  const ink = INK(), tileLeft = SW_ - M - TILE, tileTop = BAND_Y - TILE / 2
+  const ink = INK(), tileLeft = (SW_ - TILE) / 2, tileTop = BAND_Y - TILE / 2
+  qrTile(x, tileLeft, tileTop)
   sparkle(x, M + 10, BAND_Y - 9, 12, ink)
   x.fillStyle = ink; x.textBaseline = 'alphabetic'; x.font = `500 24px ${SANS}`; spaced(x, 4); x.textAlign = 'left'
   x.fillText(ctxState.appName.toUpperCase(), M + 40, BAND_Y)
-  x.textAlign = 'right'; x.fillText(C.copy.shareScan.toUpperCase(), tileLeft - 28, BAND_Y - 8)
+  x.font = `500 22px ${SANS}`; spaced(x, 3); x.textAlign = 'right'; x.fillText(C.copy.shareScan.toUpperCase(), SW_ - M, BAND_Y - 8)
   spaced(x, 0); x.font = `400 22px ${SANS}`; x.fillStyle = INK2()
-  x.fillText(String((C as { siteUrl?: string }).siteUrl ?? '').replace(/^https?:\/\//, ''), tileLeft - 28, BAND_Y + 26)
-  qrTile(x, tileLeft, tileTop)
+  x.fillText(String((C as { siteUrl?: string }).siteUrl ?? '').replace(/^https?:\/\//, ''), SW_ - M, BAND_Y + 26)
 }
 
 /* Decorative frame: sideways meaning and tagline with short hairlines, on the outer edge. */
